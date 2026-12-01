@@ -1,0 +1,51 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:assessmentOf a owl:ObjectProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Subject of the assessment." .
+
+fop:dependentOfPerson a owl:ObjectProperty ;
+    rdfs:domain fop:DependentRelationship ;
+    rdfs:range fop:Person ;
+    skos:definition "Person with whom dependency is asserted." .
+
+fop:dependentPerson a owl:ObjectProperty ;
+    rdfs:domain fop:DependentRelationship ;
+    rdfs:range fop:Person ;
+    skos:definition "Person identified as the dependent; ambiguous identities remain unresolved." .
+
+fop:goalFor a owl:ObjectProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Household or party the goal belongs to." ;
+    fop:allowedRangeClass fop:Household,
+        fop:Party .
+
+fop:lifeEventAffects a owl:ObjectProperty ;
+    rdfs:domain fop:LifeEvent ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Record affected by the event." .
+
+fop:profileOfPerson a owl:ObjectProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range fop:Person ;
+    skos:definition "Person described by the profile; household principal must be explicitly identified." .
+
+fop:reviewOf a owl:ObjectProperty ;
+    rdfs:domain fop:PlanReview ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Subject of the planning review." .
+
+<https://finopspartners.io/ontology/wdm/bridge--foundation--planning> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/planning> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--foundation--planning> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,437 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:accountCode a owl:DatatypeProperty ;
+    rdfs:label "account code" ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range xsd:string ;
+    skos:definition "The account number in the client's chart of accounts, such as 4000." .
+
+fop:accountName a owl:DatatypeProperty ;
+    rdfs:label "account name" ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range xsd:string ;
+    skos:definition "The account name in the client's chart of accounts, such as Advisory fee revenue." .
+
+fop:appliesRule a owl:ObjectProperty ;
+    rdfs:label "applies rule" ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range fop:PostingRule ;
+    skos:definition "Posting rule used to generate the entry. Empty for entries made natively in the ERP." .
+
+fop:balanceAccount a owl:ObjectProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "Account the balance belongs to." .
+
+fop:balancePeriod a owl:ObjectProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range fop:AccountingPeriod ;
+    skos:definition "Accounting period the balance is reported for." .
+
+fop:budgetAccount a owl:ObjectProperty ;
+    rdfs:label "budget account" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "GL account the budget amount is set for." .
+
+fop:budgetAmount a owl:DatatypeProperty ;
+    rdfs:label "budget amount" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Budgeted amount for the account, entity, cost center and period, in the entity's base currency." .
+
+fop:budgetPeriod a owl:ObjectProperty ;
+    rdfs:label "budget period" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range fop:AccountingPeriod ;
+    skos:definition "Accounting period the budget amount is set for." .
+
+fop:budgetVersion a owl:DatatypeProperty ;
+    rdfs:label "budget version" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the budget or forecast version, such as FY27 budget or Q2 reforecast." .
+
+fop:carriesAttribution a owl:DatatypeProperty ;
+    rdfs:label "carries attribution" ;
+    rdfs:domain fop:PostingRule ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Whether lines carry advisor, office and product line." .
+
+fop:chartName a owl:DatatypeProperty ;
+    rdfs:domain fop:ChartOfAccounts ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the chart of accounts as the reporting entity knows it." .
+
+fop:creditAccount a owl:ObjectProperty ;
+    rdfs:label "credit account" ;
+    rdfs:domain fop:PostingRule ;
+    rdfs:range fop:GLAccount ;
+    owl:deprecated true ;
+    skos:definition "GL account credited when the rule is applied." .
+
+fop:creditAmount a owl:DatatypeProperty ;
+    rdfs:label "credit amount" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Credit amount on the line, as a positive number. Zero or empty on debit lines." .
+
+fop:debitAccount a owl:ObjectProperty ;
+    rdfs:label "debit account" ;
+    rdfs:domain fop:PostingRule ;
+    rdfs:range fop:GLAccount ;
+    owl:deprecated true ;
+    skos:definition "GL account debited when the rule is applied." .
+
+fop:debitAmount a owl:DatatypeProperty ;
+    rdfs:label "debit amount" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Debit amount on the line, as a positive number. Zero or empty on credit lines." .
+
+fop:dimensionRole a owl:DatatypeProperty ;
+    rdfs:domain fop:LedgerDimensionMap ;
+    rdfs:range xsd:string ;
+    skos:definition "The attribution tag being located. Allowed values: code set dimension_role." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/dimension_role> .
+
+fop:endingBalance a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Ending balance for the period as reported by the ERP, in the entity's base currency." .
+
+fop:entryId a owl:DatatypeProperty ;
+    rdfs:label "entry ID" ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:string ;
+    skos:definition "The ERP's identifier for the journal entry." .
+
+fop:entryPeriod a owl:ObjectProperty ;
+    rdfs:label "entry period" ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range fop:AccountingPeriod ;
+    skos:definition "Accounting period the entry is posted to." .
+
+fop:entrySource a owl:DatatypeProperty ;
+    rdfs:label "entry source" ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:string ;
+    skos:definition "Where the entry came from. Allowed values: code set journal_entry_source." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/journal_entry_source> .
+
+fop:entryState a owl:DatatypeProperty ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:string ;
+    skos:definition "State of the entry in the ERP. Allowed values: code set journal_entry_state. Read from the ERP." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/journal_entry_state> .
+
+fop:erpDimensionName a owl:DatatypeProperty ;
+    rdfs:domain fop:LedgerDimensionMap ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the ERP dimension or field that carries the tag, as the ERP names it." .
+
+fop:glAccountType a owl:DatatypeProperty ;
+    rdfs:label "GL account type" ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range xsd:string ;
+    skos:definition "Type of account. Allowed values: code set gl_account_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/gl_account_type> .
+
+fop:inChart a owl:ObjectProperty ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range fop:ChartOfAccounts ;
+    skos:definition "Chart of accounts this account belongs to." .
+
+fop:journalType a owl:DatatypeProperty ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:string ;
+    skos:definition "The ERP journal or book the entry belongs to, as the ERP names it." .
+
+fop:lineAccount a owl:ObjectProperty ;
+    rdfs:label "line account" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "GL account the line posts to." ;
+    fop:rollUp "Ledger roll-up" .
+
+fop:lineCategory a owl:DatatypeProperty ;
+    rdfs:label "line category" ;
+    rdfs:domain fop:FinancialStatementLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Category of the statement line. Allowed values: code set statement_line_category." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/statement_line_category> .
+
+fop:lineCode a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialStatementLine ;
+    rdfs:range xsd:string ;
+    skos:definition "The firm's code for the statement line, such as BS-100 or IS-100; the business key." .
+
+fop:lineCurrency a owl:DatatypeProperty ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range xsd:string ;
+    skos:definition "ISO 4217 transaction currency of the line as the ERP holds it." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/currency> .
+
+fop:lineMemo a owl:DatatypeProperty ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Free-text description on the line as the ERP holds it." .
+
+fop:lineOf a owl:ObjectProperty ;
+    rdfs:label "line of" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:JournalEntry ;
+    skos:definition "Journal entry the line belongs to." .
+
+fop:mappingBasis a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountMapping ;
+    rdfs:range xsd:string ;
+    skos:definition "Why the source account maps to this target, in the finance owner's words. Free text." .
+
+fop:mappingStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountMapping ;
+    rdfs:range xsd:string ;
+    skos:definition "Approval status of an account mapping. Allowed values: code set mapping_status. A mapping is evidence of a decision by the client's finance owner." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/mapping_status> .
+
+fop:mapsFromAccount a owl:ObjectProperty ;
+    rdfs:domain fop:AccountMapping ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "Account in the client's chart that is being mapped." .
+
+fop:mapsToAccount a owl:ObjectProperty ;
+    rdfs:domain fop:AccountMapping ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "Common account the client's account maps to, where one is used." .
+
+fop:mapsToStatementLine a owl:ObjectProperty ;
+    rdfs:domain fop:AccountMapping ;
+    rdfs:range fop:FinancialStatementLine ;
+    skos:definition "Financial statement line the client's account maps to." .
+
+fop:normalBalance a owl:DatatypeProperty ;
+    rdfs:label "normal balance" ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range xsd:string ;
+    skos:definition "Side on which the account normally carries its balance. Allowed values: code set normal_balance." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/normal_balance> .
+
+fop:parentAccount a owl:ObjectProperty ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range fop:GLAccount ;
+    skos:definition "Roll-up parent of this account within its chart, as the ERP holds it." .
+
+fop:periodCredits a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Total credits posted to the account in the period, as reported by the ERP." .
+
+fop:periodDebits a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Total debits posted to the account in the period, as reported by the ERP." .
+
+fop:periodEnd a owl:DatatypeProperty ;
+    rdfs:label "period end" ;
+    rdfs:domain fop:AccountingPeriod ;
+    rdfs:range xsd:date ;
+    skos:definition "Last day of the fiscal period, inclusive." .
+
+fop:periodName a owl:DatatypeProperty ;
+    rdfs:label "period name" ;
+    rdfs:domain fop:AccountingPeriod ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the fiscal period as the ERP labels it, such as 2026-10 or Q3 FY26." .
+
+fop:periodStart a owl:DatatypeProperty ;
+    rdfs:label "period start" ;
+    rdfs:domain fop:AccountingPeriod ;
+    rdfs:range xsd:date ;
+    skos:definition "First day of the fiscal period, inclusive." .
+
+fop:periodStatus a owl:DatatypeProperty ;
+    rdfs:label "period status" ;
+    rdfs:domain fop:AccountingPeriod ;
+    rdfs:range xsd:string ;
+    skos:definition "Whether the period is open or closed for posting in the ERP." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/period_status> .
+
+fop:postingDate a owl:DatatypeProperty ;
+    rdfs:label "posting date" ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the entry is posted to the ledger." .
+
+fop:presentedOn a owl:ObjectProperty ;
+    rdfs:label "presented on" ;
+    rdfs:domain fop:GLAccount ;
+    rdfs:range fop:FinancialStatementLine ;
+    skos:definition "Financial statement line the account rolls up to." ;
+    fop:rollUp "Ledger roll-up" .
+
+fop:reversalDate a owl:DatatypeProperty ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range xsd:date ;
+    skos:definition "Date on which the ERP reverses this entry, where the ERP holds one. Read from the ERP." .
+
+fop:reversesEntry a owl:ObjectProperty ;
+    rdfs:domain fop:JournalEntry ;
+    rdfs:range fop:JournalEntry ;
+    skos:definition "Earlier entry that this entry reverses, as linked in the ERP." .
+
+fop:ruleEventType a owl:DatatypeProperty ;
+    rdfs:label "rule event type" ;
+    rdfs:domain fop:PostingRule ;
+    rdfs:range xsd:string ;
+    skos:definition "Accounting event type the rule applies to. Allowed values: code set accounting_event_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> .
+
+fop:ruleVersion a owl:DatatypeProperty ;
+    rdfs:label "rule version" ;
+    rdfs:domain fop:PostingRule ;
+    rdfs:range xsd:string ;
+    skos:definition "Version of the posting rule, so entries can be traced to the rule in force when they were generated." .
+
+fop:sortOrder a owl:DatatypeProperty ;
+    rdfs:label "sort order" ;
+    rdfs:domain fop:FinancialStatementLine ;
+    rdfs:range xsd:integer ;
+    skos:definition "Position of the line when the statement is presented, lowest first." .
+
+fop:statementType a owl:DatatypeProperty ;
+    rdfs:label "statement type" ;
+    rdfs:domain fop:FinancialStatementLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Statement the line appears on. Allowed values: code set statement_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/statement_type> .
+
+<https://finopspartners.io/ontology/wdm/finance> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/finance> ;
+    owl:versionInfo "1.0.0" .
+
+fop:ChartOfAccounts a owl:Class ;
+    rdfs:label "Chart Of Accounts" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A named chart of accounts kept by one reporting entity or shared by several. Describes the client's own chart as the ERP holds it; the canonical model does not prescribe one." ;
+    fop:elementKind "reference" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:LedgerDimensionMap a owl:Class ;
+    rdfs:label "Ledger Dimension Map" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Records which dimension or field of a reporting entity's ERP carries each attribution tag (entity, office, advisor, product line, cost center, client). Describes where the ERP keeps a tag; it assigns none." ;
+    fop:elementKind "reference" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:BudgetLine a owl:Class ;
+    rdfs:label "Budget line" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A budgeted amount by entity, cost center, GL account and period, for a named budget version." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Report" ;
+    fop:recordTimeAnchor "budgetPeriod>AccountingPeriod.periodEnd" ;
+    fop:requiredBy fop:BudgetVsActual ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:AccountBalance a owl:Class ;
+    rdfs:label "Account Balance" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Balance of one GL account for one accounting period and reporting entity, as reported by the ERP. Read from the ledger for tie-out; never calculated by the canonical model." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "balancePeriod>AccountingPeriod.periodEnd" .
+
+fop:AccountMapping a owl:Class ;
+    rdfs:label "Account Mapping" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Time-bounded mapping from an account in a client's chart to a common account or financial statement line, with its approval status. Records the mapping; it does not post or reclassify anything." ;
+    fop:elementKind "relationship" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:FinancialStatementLine a owl:Class ;
+    rdfs:label "Financial statement line" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A presentation line on the balance sheet or income statement. Income statement lines carry the category: revenue, compensation or non-compensation." ;
+    fop:elementKind "reference" ;
+    fop:lifecycleStage "Report" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:JournalLine a owl:Class ;
+    rdfs:label "Journal line" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "One debit or credit line. Carries entity, cost center and, where the rule allows, advisor, office and product line. Carries no client keys." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Record" ;
+    fop:recordTimeAnchor "lineOf>JournalEntry.postingDate" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:BudgetVsActual,
+        fop:IncomeStatement,
+        fop:ManagementReporting,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:PostingRule a owl:Class ;
+    rdfs:label "Posting rule" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Turns an accounting event type into a balanced journal entry: debit account, credit account and which attribution dimensions carry through." ;
+    fop:elementKind "rule" ;
+    fop:lifecycleStage "Record" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:AccountingPeriod a owl:Class ;
+    rdfs:label "Accounting period" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A fiscal period with open or closed status." ;
+    fop:elementKind "reference" ;
+    fop:lifecycleStage "Record" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:BudgetVsActual,
+        fop:FormADV_RAUM,
+        fop:IncomeStatement ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:JournalEntry a owl:Class ;
+    rdfs:label "Journal entry" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A balanced entry posted to the ledger for a period, generated from an accounting event or entered natively in the ERP." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Record" ;
+    fop:recordTimeAnchor "postingDate" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:GLAccount a owl:Class ;
+    rdfs:label "GL account" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "An account in the chart of accounts with its type and normal balance." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Record" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:BudgetVsActual,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+

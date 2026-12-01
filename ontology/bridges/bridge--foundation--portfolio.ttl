@@ -1,0 +1,50 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:classificationOf a owl:ObjectProperty ;
+    rdfs:domain fop:HoldingClassification ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Record to which a reported classification applies." .
+
+fop:followsStrategy a owl:ObjectProperty ;
+    rdfs:label "follows strategy" ;
+    rdfs:domain fop:Account ;
+    rdfs:range fop:Strategy ;
+    skos:definition "Investment strategy or model the account is managed to." ;
+    fop:rollUp "Product roll-up" .
+
+fop:positionInAccount a owl:ObjectProperty ;
+    rdfs:label "position in account" ;
+    rdfs:domain fop:Position ;
+    rdfs:range fop:Account ;
+    skos:definition "Account that holds the position." .
+
+fop:targetAllocationOf a owl:ObjectProperty ;
+    rdfs:domain fop:TargetAllocation ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Strategy (model portfolio) or account the target applies to." ;
+    fop:allowedRangeClass fop:Account,
+        fop:Strategy .
+
+fop:transactionOnAccount a owl:ObjectProperty ;
+    rdfs:label "transaction on account" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range fop:Account ;
+    skos:definition "Account the transaction occurred in." .
+
+fop:valuationOf a owl:ObjectProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Record whose value is measured; scope must match valuation type." .
+
+<https://finopspartners.io/ontology/wdm/bridge--foundation--portfolio> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/portfolio> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--foundation--portfolio> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,66 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:compUnderPlan a owl:ObjectProperty ;
+    rdfs:label "compensation under plan" ;
+    rdfs:domain fop:AdvisorCompensation ;
+    rdfs:range fop:CompensationPlan ;
+    skos:definition "Compensation plan used to calculate the payout." .
+
+fop:creditedRevenue a owl:DatatypeProperty ;
+    rdfs:label "credited revenue" ;
+    rdfs:domain fop:AdvisorCompensation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Sum of fees earned on the households the advisor is assigned to, times the advisor's split for that product line, for the period." .
+
+fop:payoutAmount a owl:DatatypeProperty ;
+    rdfs:label "payout amount" ;
+    rdfs:domain fop:AdvisorCompensation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Credited revenue times payout rate." .
+
+fop:payoutRate a owl:DatatypeProperty ;
+    rdfs:label "payout rate" ;
+    rdfs:domain fop:CompensationPlan ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Fraction of credited revenue paid to the advisor, from 0 to 1." .
+
+fop:planName a owl:DatatypeProperty ;
+    rdfs:label "plan name" ;
+    rdfs:domain fop:CompensationPlan ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the compensation plan as the firm knows it." .
+
+<https://finopspartners.io/ontology/wdm/compensation> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/compensation> ;
+    owl:versionInfo "1.0.0" .
+
+fop:AdvisorCompensation a owl:Class ;
+    rdfs:label "Advisor compensation" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Compensation for one advisor for one period: credited revenue, payout rate and payout amount." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Record" ;
+    fop:recordTimeAnchor "compPeriod>AccountingPeriod.periodEnd" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "3 Enterprise" .
+
+fop:CompensationPlan a owl:Class ;
+    rdfs:label "Compensation plan" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "The payout terms for an advisor. Currently a single payout rate on credited revenue; grids and team pools are extensions." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Record" ;
+    fop:requiredBy fop:IncomeStatement ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "3 Enterprise" .
+

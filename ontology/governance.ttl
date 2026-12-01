@@ -1,0 +1,23 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:Report a owl:Class ;
+    rdfs:label "Report" ;
+    skos:definition "A management or regulatory output the model must support." ;
+    fop:elementKind "governance" .
+
+fop:TruthContract a owl:Class ;
+    rdfs:label "Truth contract" ;
+    skos:definition "A testable check that data agrees across layers." ;
+    fop:elementKind "governance" .
+
+<https://finopspartners.io/ontology/wdm/governance> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/governance> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,200 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:actionRecordedAt a owl:DatatypeProperty ;
+    rdfs:domain fop:AdvisorAction ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Time the advisor action was recorded; execution completion requires separate evidence." .
+
+fop:actionType a owl:DatatypeProperty ;
+    rdfs:domain fop:AdvisorAction ;
+    rdfs:range xsd:string ;
+    skos:definition "Type of recorded action. Allowed values: code set advisor_action_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> .
+
+fop:caseClosedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the case was closed." .
+
+fop:caseOpenedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the case was opened." .
+
+fop:caseTargetDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range xsd:date ;
+    skos:definition "Target completion date." .
+
+fop:digitalPlatform a owl:DatatypeProperty ;
+    rdfs:domain fop:DigitalAccessEnrollment ;
+    rdfs:range xsd:string ;
+    skos:definition "Digital platform the party is enrolled in. Allowed values: code set digital_platform." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/digital_platform> .
+
+fop:enrollmentDate a owl:DatatypeProperty ;
+    rdfs:domain fop:DigitalAccessEnrollment ;
+    rdfs:range xsd:date ;
+    skos:definition "Date enrolled." .
+
+fop:enrollmentStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:DigitalAccessEnrollment ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the enrollment. Allowed values: code set enrollment_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/enrollment_status> .
+
+fop:interactionAt a owl:DatatypeProperty ;
+    rdfs:domain fop:Interaction ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Date and time of the interaction." .
+
+fop:interactionScheduledAt a owl:DatatypeProperty ;
+    rdfs:domain fop:Interaction ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Scheduled start, for future or planned interactions." .
+
+fop:interactionStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:Interaction ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the interaction. Allowed values: code set interaction_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/interaction_status> .
+
+fop:interactionType a owl:DatatypeProperty ;
+    rdfs:domain fop:Interaction ;
+    rdfs:range xsd:string ;
+    skos:definition "Interaction category. Allowed values: code set interaction_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/interaction_type> .
+
+fop:mfaEnabled a owl:DatatypeProperty ;
+    rdfs:domain fop:DigitalAccessEnrollment ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Whether multi-factor authentication is set up." .
+
+fop:milestoneCode a owl:DatatypeProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range xsd:string ;
+    skos:definition "Governed step code, such as an onboarding motion step." .
+
+fop:milestoneCompletedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the step was completed." .
+
+fop:milestoneDueDate a owl:DatatypeProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the step is due." .
+
+fop:milestoneOfCase a owl:ObjectProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range fop:ServiceCase ;
+    skos:definition "Case this milestone belongs to." .
+
+fop:milestoneStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the step. Allowed values: code set work_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/work_status> .
+
+fop:nextReviewDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ServicePlan ;
+    rdfs:range xsd:date ;
+    skos:definition "Next scheduled review." .
+
+fop:opportunityType a owl:DatatypeProperty ;
+    rdfs:domain fop:Opportunity ;
+    rdfs:range xsd:string ;
+    skos:definition "Candidate opportunity category; not authorization or suitability confirmation." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/opportunity_type> .
+
+fop:reportingFrequency a owl:DatatypeProperty ;
+    rdfs:domain fop:ServicePlan ;
+    rdfs:range xsd:string ;
+    skos:definition "How often the household receives performance reports. Allowed values: code set frequency." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/frequency> .
+
+fop:reviewFrequency a owl:DatatypeProperty ;
+    rdfs:domain fop:ServicePlan ;
+    rdfs:range xsd:string ;
+    skos:definition "How often the household's plan is reviewed. Allowed values: code set frequency." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/frequency> .
+
+fop:serviceCaseStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the case. Allowed values: code set work_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/work_status> .
+
+fop:serviceCaseType a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range xsd:string ;
+    skos:definition "Category of client service request. Allowed values: code set service_case_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/service_case_type> .
+
+<https://finopspartners.io/ontology/wdm/engagement> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/engagement> ;
+    owl:versionInfo "1.0.0" .
+
+fop:Opportunity a owl:Class ;
+    rdfs:label "Opportunity" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Candidate growth or service opportunity with evidence and review status; does not imply suitability or authority to act." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "recordedAt" .
+
+fop:AdvisorAction a owl:Class ;
+    rdfs:label "Advisor Action" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Recorded advisor action linked to its triggering event and affected record; not an execution instruction." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "actionRecordedAt" .
+
+fop:ServicePlan a owl:Class ;
+    rdfs:label "Service Plan" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Agreed service cadence for a household: review and reporting frequency and next review date." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:DigitalAccessEnrollment a owl:Class ;
+    rdfs:label "Digital Access Enrollment" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Status of a party enrollment in a client portal or digital vault. Credentials are never stored." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "enrollmentDate" .
+
+fop:Interaction a owl:Class ;
+    rdfs:label "Interaction" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Recorded client or prospect interaction, including meeting context and evidence references." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "interactionAt" .
+
+fop:CaseMilestone a owl:Class ;
+    rdfs:label "Case Milestone" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A tracked step within a service case, such as an onboarding phase step, with status and dates." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "milestoneDueDate" .
+
+fop:ServiceCase a owl:Class ;
+    rdfs:label "Service Case" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Client service request with status and subject; operational execution remains in partner platforms." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "recordedAt" .
+

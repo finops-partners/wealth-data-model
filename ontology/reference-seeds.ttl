@@ -1,0 +1,3335 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:BalanceSheet a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "Balance sheet" ;
+    skos:definition "Financial statements: assets, liabilities and equity by reporting entity and period." .
+
+fop:BudgetVsActual a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "Budget versus actual" ;
+    skos:definition "Actual ledger results compared with budget by reporting entity, cost center, GL account and period." .
+
+fop:FM_Commission a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Commission" ;
+    fop:feeMechanicCode "commission" ;
+    fop:isAssetBased false .
+
+fop:FM_FixedAmount a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Fixed amount" ;
+    fop:feeMechanicCode "fixed_amount" ;
+    fop:isAssetBased false .
+
+fop:FM_FlatProject a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Flat project" ;
+    fop:feeMechanicCode "flat_project" ;
+    fop:isAssetBased false .
+
+fop:FM_FlatRate a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Flat rate on assets" ;
+    fop:feeMechanicCode "flat_rate" ;
+    fop:isAssetBased true .
+
+fop:FM_GraduatedBands a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Graduated bands" ;
+    fop:feeMechanicCode "graduated_bands" ;
+    fop:isAssetBased true .
+
+fop:FM_Hourly a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Hourly" ;
+    fop:feeMechanicCode "hourly" ;
+    fop:isAssetBased false .
+
+fop:FM_PercentOfCorpus a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Percent of corpus" ;
+    fop:feeMechanicCode "percent_of_corpus" ;
+    fop:isAssetBased true .
+
+fop:FM_Retainer a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Retainer" ;
+    fop:feeMechanicCode "retainer" ;
+    fop:isAssetBased false .
+
+fop:FM_WholeBalanceAtTier a owl:NamedIndividual,
+        fop:FeeMechanic ;
+    rdfs:label "Whole balance at tier reached" ;
+    fop:feeMechanicCode "whole_balance_at_tier" ;
+    fop:isAssetBased true .
+
+fop:FS_AccruedComp a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Accrued compensation" ;
+    fop:lineCategory "liability" ;
+    fop:lineCode "BS-210" ;
+    fop:sortOrder 40 ;
+    fop:statementType "balance_sheet" .
+
+fop:FS_Cash a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Cash" ;
+    fop:lineCategory "asset" ;
+    fop:lineCode "BS-100" ;
+    fop:sortOrder 10 ;
+    fop:statementType "balance_sheet" .
+
+fop:FS_Comp a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Compensation expense" ;
+    fop:lineCategory "compensation_expense" ;
+    fop:lineCode "IS-200" ;
+    fop:sortOrder 200 ;
+    fop:statementType "income_statement" .
+
+fop:FS_DeferredRevenue a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Deferred advisory fee revenue" ;
+    fop:lineCategory "liability" ;
+    fop:lineCode "BS-200" ;
+    fop:sortOrder 30 ;
+    fop:statementType "balance_sheet" .
+
+fop:FS_FeesReceivable a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Advisory fees receivable" ;
+    fop:lineCategory "asset" ;
+    fop:lineCode "BS-110" ;
+    fop:sortOrder 20 ;
+    fop:statementType "balance_sheet" .
+
+fop:FS_NonComp a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Non-compensation expense" ;
+    fop:lineCategory "non_compensation_expense" ;
+    fop:lineCode "IS-300" ;
+    fop:sortOrder 300 ;
+    fop:statementType "income_statement" .
+
+fop:FS_Revenue a owl:NamedIndividual,
+        fop:FinancialStatementLine ;
+    rdfs:label "Advisory fee revenue, net" ;
+    fop:lineCategory "revenue" ;
+    fop:lineCode "IS-100" ;
+    fop:sortOrder 100 ;
+    fop:statementType "income_statement" .
+
+fop:FormADV_RAUM a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "Form ADV regulatory AUM" ;
+    skos:definition "Form ADV Part 1A Item 5, per SEC registrant: regulatory assets under management (discretionary and non-discretionary), account counts and client counts by client type." .
+
+fop:IncomeStatement a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "Income statement with attribution" ;
+    skos:definition "Revenue, compensation and non-compensation expense by reporting entity and period, consolidated to the holding company, attributable to office, advisor and product line." .
+
+fop:ManagementReporting a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "Management reporting" ;
+    skos:definition "Built on the financial reporting set, with added detail: AUM, flows, revenue yield, advisor productivity and household metrics." .
+
+fop:PL_Alternatives a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Alternatives" ;
+    fop:modelStatus "extension" ;
+    fop:productLineName "Alternatives" .
+
+fop:PL_Estate a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Estate planning" ;
+    fop:modelStatus "candidate" ;
+    fop:productLineName "Estate planning" .
+
+fop:PL_Insurance a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Insurance" ;
+    fop:modelStatus "candidate" ;
+    fop:productLineName "Insurance" .
+
+fop:PL_Lending a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Lending" ;
+    fop:modelStatus "extension" ;
+    fop:productLineName "Lending" .
+
+fop:PL_TaxCFO a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Tax and CFO services" ;
+    fop:modelStatus "core" ;
+    fop:productLineName "Tax and CFO services" .
+
+fop:PL_Trust a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Trust services" ;
+    fop:modelStatus "core" ;
+    fop:productLineName "Trust services" .
+
+fop:PL_WealthAdvisory a owl:NamedIndividual,
+        fop:ProductLine ;
+    rdfs:label "Wealth advisory" ;
+    fop:modelStatus "core" ;
+    fop:productLineName "Wealth advisory" .
+
+fop:SECCompliance a owl:NamedIndividual,
+        fop:Report ;
+    rdfs:label "SEC RIA compliance" ;
+    skos:definition "Investment Advisers Act obligations for each SEC registrant: Form ADV filings and disclosures, Rule 204-2 books and records, the custody rule for fee deduction, and fee billing consistent with client agreements." .
+
+fop:TC01 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC01 Client hierarchy complete" ;
+    fop:assertion "Every active account is fully connected to its household, billing and advisory structure." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Client" .
+
+fop:TC02 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC02 Advisor coverage complete" ;
+    fop:assertion "Every household has clear advisor ownership and complete revenue credit." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Client" .
+
+fop:TC03 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC03 Access within scope" ;
+    fop:assertion "Each person's access to client information matches their role." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Client" .
+
+fop:TC04 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC04 RAUM reconciles" ;
+    fop:assertion "Regulatory assets under management reconcile to the firm's portfolio and custodian records." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Client" .
+
+fop:TC05 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC05 Corporate hierarchy complete" ;
+    fop:assertion "The firm's legal entities, offices and cost centers are fully connected." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Enterprise" .
+
+fop:TC06 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC06 Billing agrees with fee calculations" ;
+    fop:assertion "What clients are billed agrees with the approved fee calculations." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Bill" .
+
+fop:TC07 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC07 Billing agrees with collections" ;
+    fop:assertion "Billed fees are accounted for as collected or outstanding." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Bill to Collect" .
+
+fop:TC08 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC08 Collections agree with the ledger" ;
+    fop:assertion "Cash collected from clients is recorded in the ledger." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Collect to Record" .
+
+fop:TC09 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC09 Revenue agrees with the ledger, by entity" ;
+    fop:assertion "Fees earned are recorded as revenue in the correct legal entity." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Bill to Record" .
+
+fop:TC10 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC10 Attribution complete" ;
+    fop:assertion "All revenue is attributed to an advisor, office and product line." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Record to Report" .
+
+fop:TC11 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC11 Compensation agrees with the ledger" ;
+    fop:assertion "Advisor compensation is recorded in the ledger." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Record to Report" .
+
+fop:TC12 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC12 Entries balance" ;
+    fop:assertion "Every journal entry is balanced." ;
+    fop:checkedIn "Revenue to GL" ;
+    fop:lifecycleStage "Record" .
+
+fop:TC13 a owl:NamedIndividual,
+        fop:TruthContract ;
+    rdfs:label "TC13 Budget maps" ;
+    fop:assertion "Every budget line can be compared with actual results." ;
+    fop:checkedIn "Diagnostic" ;
+    fop:lifecycleStage "Report" .
+
+<https://finopspartners.io/ontology/wdm/codes/access_scope/document_type> a skos:Concept ;
+    skos:definition "Only certain documents, such as tax returns." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/access_scope> ;
+    skos:notation "document_type" ;
+    skos:prefLabel "Document type only" .
+
+<https://finopspartners.io/ontology/wdm/codes/access_scope/full_household> a skos:Concept ;
+    skos:definition "All parties, accounts and documents." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/access_scope> ;
+    skos:notation "full_household" ;
+    skos:prefLabel "Full household" .
+
+<https://finopspartners.io/ontology/wdm/codes/access_scope/product_line> a skos:Concept ;
+    skos:definition "Only one product line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/access_scope> ;
+    skos:notation "product_line" ;
+    skos:prefLabel "Product line only" .
+
+<https://finopspartners.io/ontology/wdm/codes/access_scope/read_only_service> a skos:Concept ;
+    skos:definition "Read-only servicing view." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/access_scope> ;
+    skos:notation "read_only_service" ;
+    skos:prefLabel "Read-only service view" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/authorized_agent> a skos:Concept ;
+    skos:definition "Agent with trading or inquiry authority." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "authorized_agent" ;
+    skos:prefLabel "Authorized agent" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/beneficiary> a skos:Concept ;
+    skos:definition "Designated beneficiary." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "beneficiary" ;
+    skos:prefLabel "Beneficiary" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/custodian_for_minor> a skos:Concept ;
+    skos:definition "Custodian of a UTMA or UGMA account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "custodian_for_minor" ;
+    skos:prefLabel "Custodian for minor" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/grantor> a skos:Concept ;
+    skos:definition "Grantor of a trust." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "grantor" ;
+    skos:prefLabel "Grantor" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/joint_owner> a skos:Concept ;
+    skos:definition "One of several owners." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "joint_owner" ;
+    skos:prefLabel "Joint owner" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/owner> a skos:Concept ;
+    skos:definition "Sole owner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "owner" ;
+    skos:prefLabel "Owner" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/power_of_attorney> a skos:Concept ;
+    skos:definition "Attorney-in-fact under a POA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "power_of_attorney" ;
+    skos:prefLabel "Power of attorney" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type/trustee> a skos:Concept ;
+    skos:definition "Trustee of a trust account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_role_type> ;
+    skos:notation "trustee" ;
+    skos:prefLabel "Trustee" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_status/closed> a skos:Concept ;
+    skos:definition "Closed at the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_status> ;
+    skos:notation "closed" ;
+    skos:prefLabel "Closed" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_status/open> a skos:Concept ;
+    skos:definition "Open and active." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_status> ;
+    skos:notation "open" ;
+    skos:prefLabel "Open" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_status/pending> a skos:Concept ;
+    skos:definition "Opened but not yet funded or approved." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_status> ;
+    skos:notation "pending" ;
+    skos:prefLabel "Pending" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_status/restricted> a skos:Concept ;
+    skos:definition "Open with restrictions, such as a freeze." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/account_status> ;
+    skos:notation "restricted" ;
+    skos:prefLabel "Restricted" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/comp_accrued> a skos:Concept ;
+    skos:definition "Advisor compensation accrued." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "comp_accrued" ;
+    skos:prefLabel "Compensation accrued" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/comp_paid> a skos:Concept ;
+    skos:definition "Advisor compensation paid." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "comp_paid" ;
+    skos:prefLabel "Compensation paid" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/fee_adjusted> a skos:Concept ;
+    skos:definition "Credit or correction to a fee." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "fee_adjusted" ;
+    skos:prefLabel "Fee adjusted" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/fee_billed_advance> a skos:Concept ;
+    skos:definition "Advance fee billed; creates deferred revenue." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "fee_billed_advance" ;
+    skos:prefLabel "Fee billed in advance" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/fee_billed_arrears> a skos:Concept ;
+    skos:definition "Arrears fee billed; earned on billing." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "fee_billed_arrears" ;
+    skos:prefLabel "Fee billed in arrears" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/fee_collected> a skos:Concept ;
+    skos:definition "Cash received against fees." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "fee_collected" ;
+    skos:prefLabel "Fee collected" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/fee_earned> a skos:Concept ;
+    skos:definition "Revenue recognized for the period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "fee_earned" ;
+    skos:prefLabel "Fee earned" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/refund> a skos:Concept ;
+    skos:definition "Fee returned to the client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "refund" ;
+    skos:prefLabel "Refund" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type/service_charge_billed> a skos:Concept ;
+    skos:definition "Non-AUM service charge (tax, trust, estate, insurance) invoiced; earned at invoice unless the agreement bills it in advance." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> ;
+    skos:notation "service_charge_billed" ;
+    skos:prefLabel "Service charge billed" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose/business> a skos:Concept ;
+    skos:definition "Place of business." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/address_purpose> ;
+    skos:notation "business" ;
+    skos:prefLabel "Business" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose/legal> a skos:Concept ;
+    skos:definition "Address of record." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/address_purpose> ;
+    skos:notation "legal" ;
+    skos:prefLabel "Legal" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose/mailing> a skos:Concept ;
+    skos:definition "Where mail is sent." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/address_purpose> ;
+    skos:notation "mailing" ;
+    skos:prefLabel "Mailing" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose/residence> a skos:Concept ;
+    skos:definition "Where the party lives." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/address_purpose> ;
+    skos:notation "residence" ;
+    skos:prefLabel "Residence" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose/seasonal> a skos:Concept ;
+    skos:definition "Address used for part of the year." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/address_purpose> ;
+    skos:notation "seasonal" ;
+    skos:prefLabel "Seasonal" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/banking_institution> a skos:Concept ;
+    skos:definition "Banks and thrifts." ;
+    skos:exactMatch "5.D(c)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "banking_institution" ;
+    skos:prefLabel "Banking or thrift institutions" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/business_development_company> a skos:Concept ;
+    skos:definition "BDCs." ;
+    skos:exactMatch "5.D(e)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "business_development_company" ;
+    skos:prefLabel "Business development companies" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/charitable_organization> a skos:Concept ;
+    skos:definition "Charities and foundations." ;
+    skos:exactMatch "5.D(h)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "charitable_organization" ;
+    skos:prefLabel "Charitable organizations" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/corporation_other> a skos:Concept ;
+    skos:definition "Businesses not listed above." ;
+    skos:exactMatch "5.D(m)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "corporation_other" ;
+    skos:prefLabel "Corporations or other businesses" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/government_entity> a skos:Concept ;
+    skos:definition "Including government pension plans." ;
+    skos:exactMatch "5.D(i)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "government_entity" ;
+    skos:prefLabel "State or municipal government entities" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/high_net_worth_individual> a skos:Concept ;
+    skos:definition "Natural persons who are qualified clients." ;
+    skos:exactMatch "5.D(b)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "high_net_worth_individual" ;
+    skos:prefLabel "High net worth individuals" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/individual> a skos:Concept ;
+    skos:definition "Natural persons below the qualified client threshold." ;
+    skos:exactMatch "5.D(a)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "individual" ;
+    skos:prefLabel "Individuals (other than high net worth)" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/insurance_company> a skos:Concept ;
+    skos:definition "Insurance companies." ;
+    skos:exactMatch "5.D(k)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "insurance_company" ;
+    skos:prefLabel "Insurance companies" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/investment_adviser> a skos:Concept ;
+    skos:definition "Other advisers as clients." ;
+    skos:exactMatch "5.D(j)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "investment_adviser" ;
+    skos:prefLabel "Other investment advisers" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/investment_company> a skos:Concept ;
+    skos:definition "Registered investment companies." ;
+    skos:exactMatch "5.D(d)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "investment_company" ;
+    skos:prefLabel "Investment companies" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/other> a skos:Concept ;
+    skos:definition "Clients not in any category above, such as trusts or estates where not classified elsewhere." ;
+    skos:exactMatch "5.D(n)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/pension_plan> a skos:Concept ;
+    skos:definition "Plans, but not plan participants or government plans." ;
+    skos:exactMatch "5.D(g)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "pension_plan" ;
+    skos:prefLabel "Pension and profit sharing plans" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/pooled_investment_vehicle> a skos:Concept ;
+    skos:definition "Pooled vehicles other than investment companies and BDCs." ;
+    skos:exactMatch "5.D(f)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "pooled_investment_vehicle" ;
+    skos:prefLabel "Pooled investment vehicles" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type/sovereign_wealth_fund> a skos:Concept ;
+    skos:definition "Sovereign and official institutions." ;
+    skos:exactMatch "5.D(l)" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/adv_client_type> ;
+    skos:notation "sovereign_wealth_fund" ;
+    skos:prefLabel "Sovereign wealth funds and foreign official institutions" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/beneficiary_review> a skos:Concept ;
+    skos:definition "Reviewed beneficiary designations." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "beneficiary_review" ;
+    skos:prefLabel "Beneficiary review" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/document_request> a skos:Concept ;
+    skos:definition "Requested documents." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "document_request" ;
+    skos:prefLabel "Document request" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/other> a skos:Concept ;
+    skos:definition "Any other action." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/outreach_call> a skos:Concept ;
+    skos:definition "Called the client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "outreach_call" ;
+    skos:prefLabel "Outreach call" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/plan_update> a skos:Concept ;
+    skos:definition "Updated the financial plan." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "plan_update" ;
+    skos:prefLabel "Plan update" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type/rebalance_review> a skos:Concept ;
+    skos:definition "Reviewed allocation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/advisor_action_type> ;
+    skos:notation "rebalance_review" ;
+    skos:prefLabel "Rebalance review" .
+
+<https://finopspartners.io/ontology/wdm/codes/agreement_status/draft> a skos:Concept ;
+    skos:definition "Being prepared." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/agreement_status> ;
+    skos:notation "draft" ;
+    skos:prefLabel "Draft" .
+
+<https://finopspartners.io/ontology/wdm/codes/agreement_status/executed> a skos:Concept ;
+    skos:definition "Signed by all parties." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/agreement_status> ;
+    skos:notation "executed" ;
+    skos:prefLabel "Executed" .
+
+<https://finopspartners.io/ontology/wdm/codes/agreement_status/sent> a skos:Concept ;
+    skos:definition "Sent for signature." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/agreement_status> ;
+    skos:notation "sent" ;
+    skos:prefLabel "Sent" .
+
+<https://finopspartners.io/ontology/wdm/codes/agreement_status/terminated> a skos:Concept ;
+    skos:definition "Ended." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/agreement_status> ;
+    skos:notation "terminated" ;
+    skos:prefLabel "Terminated" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status/accepted> a skos:Concept ;
+    skos:definition "Approved by the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/application_status> ;
+    skos:notation "accepted" ;
+    skos:prefLabel "Accepted" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status/draft> a skos:Concept ;
+    skos:definition "Being prepared." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/application_status> ;
+    skos:notation "draft" ;
+    skos:prefLabel "Draft" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status/nigo> a skos:Concept ;
+    skos:definition "Returned by the custodian for correction." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/application_status> ;
+    skos:notation "nigo" ;
+    skos:prefLabel "Not in good order" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status/rejected> a skos:Concept ;
+    skos:definition "Declined by the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/application_status> ;
+    skos:notation "rejected" ;
+    skos:prefLabel "Rejected" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status/submitted> a skos:Concept ;
+    skos:definition "Sent to the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/application_status> ;
+    skos:notation "submitted" ;
+    skos:prefLabel "Submitted" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/cash_flow_need> a skos:Concept ;
+    skos:definition "Income need." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "cash_flow_need" ;
+    skos:prefLabel "Cash flow need" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/insurance_coverage_gap> a skos:Concept ;
+    skos:definition "Shortfall in coverage." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "insurance_coverage_gap" ;
+    skos:prefLabel "Insurance coverage gap" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/investment_objective> a skos:Concept ;
+    skos:definition "Stated objective." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "investment_objective" ;
+    skos:prefLabel "Investment objective" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/liquidity_need> a skos:Concept ;
+    skos:definition "Need for cash." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "liquidity_need" ;
+    skos:prefLabel "Liquidity need" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/risk_tolerance> a skos:Concept ;
+    skos:definition "Willingness to take risk." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "risk_tolerance" ;
+    skos:prefLabel "Risk tolerance" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/tax_complexity> a skos:Concept ;
+    skos:definition "Complexity of tax situation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "tax_complexity" ;
+    skos:prefLabel "Tax complexity" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type/time_horizon> a skos:Concept ;
+    skos:definition "Investment horizon." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assessment_type> ;
+    skos:notation "time_horizon" ;
+    skos:prefLabel "Time horizon" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_reason/grandfathered> a skos:Concept ;
+    skos:definition "Kept on an older schedule." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_reason> ;
+    skos:notation "grandfathered" ;
+    skos:prefLabel "Grandfathered" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_reason/negotiated> a skos:Concept ;
+    skos:definition "Client-specific terms." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_reason> ;
+    skos:notation "negotiated" ;
+    skos:prefLabel "Negotiated" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_reason/new_client> a skos:Concept ;
+    skos:definition "Standard schedule for a new client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_reason> ;
+    skos:notation "new_client" ;
+    skos:prefLabel "New client" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_reason/tier_refresh> a skos:Concept ;
+    skos:definition "Moved after a schedule change." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_reason> ;
+    skos:notation "tier_refresh" ;
+    skos:prefLabel "Tier refresh" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/co_advisor> a skos:Concept ;
+    skos:definition "Shares advice responsibility." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "co_advisor" ;
+    skos:prefLabel "Co-advisor" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/lead_advisor> a skos:Concept ;
+    skos:definition "The one lead advisor." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "lead_advisor" ;
+    skos:prefLabel "Lead advisor" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/service_associate> a skos:Concept ;
+    skos:definition "Servicing staff." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "service_associate" ;
+    skos:prefLabel "Service associate" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/specialist_cfo> a skos:Concept ;
+    skos:definition "CFO services." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "specialist_cfo" ;
+    skos:prefLabel "CFO services specialist" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/specialist_tax> a skos:Concept ;
+    skos:definition "Tax specialist." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "specialist_tax" ;
+    skos:prefLabel "Tax specialist" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role/specialist_trust> a skos:Concept ;
+    skos:definition "Trust officer." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/assignment_role> ;
+    skos:notation "specialist_trust" ;
+    skos:prefLabel "Trust officer" .
+
+<https://finopspartners.io/ontology/wdm/codes/authorization_status/active> a skos:Concept ;
+    skos:definition "In force." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/authorization_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/authorization_status/pending> a skos:Concept ;
+    skos:definition "Signed but not yet in force." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/authorization_status> ;
+    skos:notation "pending" ;
+    skos:prefLabel "Pending" .
+
+<https://finopspartners.io/ontology/wdm/codes/authorization_status/revoked> a skos:Concept ;
+    skos:definition "Withdrawn by the client or the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/authorization_status> ;
+    skos:notation "revoked" ;
+    skos:prefLabel "Revoked" .
+
+<https://finopspartners.io/ontology/wdm/codes/beneficiary_level/contingent> a skos:Concept ;
+    skos:definition "Receives assets if no primary beneficiary survives." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/beneficiary_level> ;
+    skos:notation "contingent" ;
+    skos:prefLabel "Contingent" .
+
+<https://finopspartners.io/ontology/wdm/codes/beneficiary_level/primary> a skos:Concept ;
+    skos:definition "Receives assets first." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/beneficiary_level> ;
+    skos:notation "primary" ;
+    skos:prefLabel "Primary" .
+
+<https://finopspartners.io/ontology/wdm/codes/billing_timing/advance> a skos:Concept ;
+    skos:definition "Billed at the start of the period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/billing_timing> ;
+    skos:notation "advance" ;
+    skos:prefLabel "In advance" .
+
+<https://finopspartners.io/ontology/wdm/codes/billing_timing/arrears> a skos:Concept ;
+    skos:definition "Billed at the end of the period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/billing_timing> ;
+    skos:notation "arrears" ;
+    skos:prefLabel "In arrears" .
+
+<https://finopspartners.io/ontology/wdm/codes/billing_timing/on_completion> a skos:Concept ;
+    skos:definition "Billed when a project completes." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/billing_timing> ;
+    skos:notation "on_completion" ;
+    skos:prefLabel "On completion" .
+
+<https://finopspartners.io/ontology/wdm/codes/birth_date_precision/full_date> a skos:Concept ;
+    skos:definition "The full date is known and verified." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/birth_date_precision> ;
+    skos:notation "full_date" ;
+    skos:prefLabel "Full date" .
+
+<https://finopspartners.io/ontology/wdm/codes/birth_date_precision/year> a skos:Concept ;
+    skos:definition "Only the birth year is known." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/birth_date_precision> ;
+    skos:notation "year" ;
+    skos:prefLabel "Year only" .
+
+<https://finopspartners.io/ontology/wdm/codes/birth_date_precision/year_month> a skos:Concept ;
+    skos:definition "Year and month are known." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/birth_date_precision> ;
+    skos:notation "year_month" ;
+    skos:prefLabel "Year and month" .
+
+<https://finopspartners.io/ontology/wdm/codes/calc_status/approved> a skos:Concept ;
+    skos:definition "Approved for billing." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/calc_status> ;
+    skos:notation "approved" ;
+    skos:prefLabel "Approved" .
+
+<https://finopspartners.io/ontology/wdm/codes/calc_status/draft> a skos:Concept ;
+    skos:definition "Calculated, not approved." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/calc_status> ;
+    skos:notation "draft" ;
+    skos:prefLabel "Draft" .
+
+<https://finopspartners.io/ontology/wdm/codes/calc_status/superseded> a skos:Concept ;
+    skos:definition "Replaced by a recalculation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/calc_status> ;
+    skos:notation "superseded" ;
+    skos:prefLabel "Superseded" .
+
+<https://finopspartners.io/ontology/wdm/codes/cash_sweep_option/bank_deposit> a skos:Concept ;
+    skos:definition "Cash swept to one or more FDIC-insured banks." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> ;
+    skos:notation "bank_deposit" ;
+    skos:prefLabel "Bank deposit sweep" .
+
+<https://finopspartners.io/ontology/wdm/codes/cash_sweep_option/free_credit> a skos:Concept ;
+    skos:definition "Cash held as a free credit balance at the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> ;
+    skos:notation "free_credit" ;
+    skos:prefLabel "Free credit balance" .
+
+<https://finopspartners.io/ontology/wdm/codes/cash_sweep_option/money_market_fund> a skos:Concept ;
+    skos:definition "Cash swept to a money market fund." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> ;
+    skos:notation "money_market_fund" ;
+    skos:prefLabel "Money market fund" .
+
+<https://finopspartners.io/ontology/wdm/codes/cash_sweep_option/none> a skos:Concept ;
+    skos:definition "No sweep." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> ;
+    skos:notation "none" ;
+    skos:prefLabel "None" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status/open> a skos:Concept ;
+    skos:definition "Not yet due or unpaid within terms." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/collection_status> ;
+    skos:notation "open" ;
+    skos:prefLabel "Open" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status/overdue> a skos:Concept ;
+    skos:definition "Past due date and unpaid." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/collection_status> ;
+    skos:notation "overdue" ;
+    skos:prefLabel "Overdue" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status/paid> a skos:Concept ;
+    skos:definition "Fully paid." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/collection_status> ;
+    skos:notation "paid" ;
+    skos:prefLabel "Paid" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status/partially_paid> a skos:Concept ;
+    skos:definition "Some cash applied." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/collection_status> ;
+    skos:notation "partially_paid" ;
+    skos:prefLabel "Partially paid" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status/written_off> a skos:Concept ;
+    skos:definition "Written off as uncollectible." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/collection_status> ;
+    skos:notation "written_off" ;
+    skos:prefLabel "Written off" .
+
+<https://finopspartners.io/ontology/wdm/codes/contact_point_type/email> a skos:Concept ;
+    skos:definition "Email address." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/contact_point_type> ;
+    skos:notation "email" ;
+    skos:prefLabel "Email" .
+
+<https://finopspartners.io/ontology/wdm/codes/contact_point_type/home_phone> a skos:Concept ;
+    skos:definition "Home number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/contact_point_type> ;
+    skos:notation "home_phone" ;
+    skos:prefLabel "Home phone" .
+
+<https://finopspartners.io/ontology/wdm/codes/contact_point_type/mobile_phone> a skos:Concept ;
+    skos:definition "Mobile number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/contact_point_type> ;
+    skos:notation "mobile_phone" ;
+    skos:prefLabel "Mobile phone" .
+
+<https://finopspartners.io/ontology/wdm/codes/contact_point_type/work_phone> a skos:Concept ;
+    skos:definition "Work number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/contact_point_type> ;
+    skos:notation "work_phone" ;
+    skos:prefLabel "Work phone" .
+
+<https://finopspartners.io/ontology/wdm/codes/converged_fee_status/active> a skos:Concept ;
+    skos:definition "In force." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/converged_fee_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/converged_fee_status/ended> a skos:Concept ;
+    skos:definition "No longer in force." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/converged_fee_status> ;
+    skos:notation "ended" ;
+    skos:prefLabel "Ended" .
+
+<https://finopspartners.io/ontology/wdm/codes/converged_fee_status/proposed> a skos:Concept ;
+    skos:definition "Under discussion." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/converged_fee_status> ;
+    skos:notation "proposed" ;
+    skos:prefLabel "Proposed" .
+
+<https://finopspartners.io/ontology/wdm/codes/country> a skos:ConceptScheme ;
+    dcterms:source "ISO 3166-1 alpha-2" ;
+    skos:definition "ISO 3166-1 alpha-2 country code." ;
+    skos:prefLabel "Country" .
+
+<https://finopspartners.io/ontology/wdm/codes/country_subdivision> a skos:ConceptScheme ;
+    dcterms:source "ISO 3166-2" ;
+    skos:definition "ISO 3166-2 subdivision code, such as US-NY." ;
+    skos:prefLabel "Country subdivision" .
+
+<https://finopspartners.io/ontology/wdm/codes/currency> a skos:ConceptScheme ;
+    dcterms:source "ISO 4217" ;
+    skos:definition "ISO 4217 three-letter currency code." ;
+    skos:prefLabel "Currency" .
+
+<https://finopspartners.io/ontology/wdm/codes/data_classification/confidential> a skos:Concept ;
+    skos:definition "Client or firm confidential; access on a need-to-know basis." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/data_classification> ;
+    skos:notation "confidential" ;
+    skos:prefLabel "Confidential" .
+
+<https://finopspartners.io/ontology/wdm/codes/data_classification/internal> a skos:Concept ;
+    skos:definition "For firm staff only." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/data_classification> ;
+    skos:notation "internal" ;
+    skos:prefLabel "Internal" .
+
+<https://finopspartners.io/ontology/wdm/codes/data_classification/public> a skos:Concept ;
+    skos:definition "May be shared outside the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/data_classification> ;
+    skos:notation "public" ;
+    skos:prefLabel "Public" .
+
+<https://finopspartners.io/ontology/wdm/codes/data_classification/restricted> a skos:Concept ;
+    skos:definition "Highest sensitivity, such as full tax IDs or ID document numbers; masked by default." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/data_classification> ;
+    skos:notation "restricted" ;
+    skos:prefLabel "Restricted" .
+
+<https://finopspartners.io/ontology/wdm/codes/delivery_method/electronic> a skos:Concept ;
+    skos:definition "Delivered electronically with consent." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/delivery_method> ;
+    skos:notation "electronic" ;
+    skos:prefLabel "Electronic" .
+
+<https://finopspartners.io/ontology/wdm/codes/delivery_method/in_person> a skos:Concept ;
+    skos:definition "Handed over in person." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/delivery_method> ;
+    skos:notation "in_person" ;
+    skos:prefLabel "In person" .
+
+<https://finopspartners.io/ontology/wdm/codes/delivery_method/mail> a skos:Concept ;
+    skos:definition "Delivered by mail." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/delivery_method> ;
+    skos:notation "mail" ;
+    skos:prefLabel "Mail" .
+
+<https://finopspartners.io/ontology/wdm/codes/digital_platform/client_portal> a skos:Concept ;
+    skos:definition "Web portal." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/digital_platform> ;
+    skos:notation "client_portal" ;
+    skos:prefLabel "Client portal" .
+
+<https://finopspartners.io/ontology/wdm/codes/digital_platform/digital_vault> a skos:Concept ;
+    skos:definition "Document vault." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/digital_platform> ;
+    skos:notation "digital_vault" ;
+    skos:prefLabel "Digital vault" .
+
+<https://finopspartners.io/ontology/wdm/codes/digital_platform/mobile_app> a skos:Concept ;
+    skos:definition "Mobile application." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/digital_platform> ;
+    skos:notation "mobile_app" ;
+    skos:prefLabel "Mobile app" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/advisor> a skos:Concept ;
+    skos:definition "Advisor." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "advisor" ;
+    skos:prefLabel "Advisor" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/client> a skos:Concept ;
+    skos:definition "Client; avoided on journal lines by design." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "client" ;
+    skos:prefLabel "Client" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/cost_center> a skos:Concept ;
+    skos:definition "Cost center." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "cost_center" ;
+    skos:prefLabel "Cost center" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/entity> a skos:Concept ;
+    skos:definition "Reporting entity." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "entity" ;
+    skos:prefLabel "Entity" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/office> a skos:Concept ;
+    skos:definition "Office." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "office" ;
+    skos:prefLabel "Office" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role/product_line> a skos:Concept ;
+    skos:definition "Product line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/dimension_role> ;
+    skos:notation "product_line" ;
+    skos:prefLabel "Product line" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type/adv_part_2a> a skos:Concept ;
+    skos:definition "Firm brochure." ;
+    skos:exactMatch "Form ADV Part 2A" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/disclosure_type> ;
+    skos:notation "adv_part_2a" ;
+    skos:prefLabel "Form ADV Part 2A" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type/adv_part_2b> a skos:Concept ;
+    skos:definition "Brochure supplement." ;
+    skos:exactMatch "Form ADV Part 2B" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/disclosure_type> ;
+    skos:notation "adv_part_2b" ;
+    skos:prefLabel "Form ADV Part 2B" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type/form_crs> a skos:Concept ;
+    skos:definition "Client relationship summary." ;
+    skos:exactMatch "Form CRS" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/disclosure_type> ;
+    skos:notation "form_crs" ;
+    skos:prefLabel "Form CRS" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type/other> a skos:Concept ;
+    skos:definition "Any other governed disclosure." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/disclosure_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type/privacy_notice> a skos:Concept ;
+    skos:definition "Reg S-P privacy notice." ;
+    skos:exactMatch "Regulation S-P" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/disclosure_type> ;
+    skos:notation "privacy_notice" ;
+    skos:prefLabel "Privacy notice" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_availability/found> a skos:Concept ;
+    skos:definition "Evidence that the document exists." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_availability> ;
+    skos:notation "found" ;
+    skos:prefLabel "Found" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_availability/not_applicable> a skos:Concept ;
+    skos:definition "Not needed for this party." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_availability> ;
+    skos:notation "not_applicable" ;
+    skos:prefLabel "Not applicable" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_availability/not_found> a skos:Concept ;
+    skos:definition "Searched for and not found." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_availability> ;
+    skos:notation "not_found" ;
+    skos:prefLabel "Not found" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_availability/unknown> a skos:Concept ;
+    skos:definition "Not yet checked." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_availability> ;
+    skos:notation "unknown" ;
+    skos:prefLabel "Unknown" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status/executed> a skos:Concept ;
+    skos:definition "Signed by all parties." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_status> ;
+    skos:notation "executed" ;
+    skos:prefLabel "Executed" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status/expired> a skos:Concept ;
+    skos:definition "No longer valid." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_status> ;
+    skos:notation "expired" ;
+    skos:prefLabel "Expired" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status/received> a skos:Concept ;
+    skos:definition "Received by the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_status> ;
+    skos:notation "received" ;
+    skos:prefLabel "Received" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status/requested> a skos:Concept ;
+    skos:definition "Asked for." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_status> ;
+    skos:notation "requested" ;
+    skos:prefLabel "Requested" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status/superseded> a skos:Concept ;
+    skos:definition "Replaced by a newer version." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_status> ;
+    skos:notation "superseded" ;
+    skos:prefLabel "Superseded" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/account_application> a skos:Concept ;
+    skos:definition "Custodian account application." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "account_application" ;
+    skos:prefLabel "Account application" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/adv_delivery_record> a skos:Concept ;
+    skos:definition "Evidence of Form ADV delivery." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "adv_delivery_record" ;
+    skos:prefLabel "ADV delivery record" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/advisory_agreement> a skos:Concept ;
+    skos:definition "Signed investment advisory agreement." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "advisory_agreement" ;
+    skos:prefLabel "Advisory agreement" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/beneficiary_designation> a skos:Concept ;
+    skos:definition "Beneficiary form." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "beneficiary_designation" ;
+    skos:prefLabel "Beneficiary designation" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/custodial_statement> a skos:Concept ;
+    skos:definition "Statement from a custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "custodial_statement" ;
+    skos:prefLabel "Custodial statement" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/equity_comp_schedule> a skos:Concept ;
+    skos:definition "Vesting or grant schedule." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "equity_comp_schedule" ;
+    skos:prefLabel "Equity compensation schedule" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/government_id> a skos:Concept ;
+    skos:definition "Identity document." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "government_id" ;
+    skos:prefLabel "Government ID" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/healthcare_directive> a skos:Concept ;
+    skos:definition "Advance healthcare directive." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "healthcare_directive" ;
+    skos:prefLabel "Healthcare directive" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/insurance_policy> a skos:Concept ;
+    skos:definition "Policy document." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "insurance_policy" ;
+    skos:prefLabel "Insurance policy" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/ips> a skos:Concept ;
+    skos:definition "IPS." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "ips" ;
+    skos:prefLabel "Investment policy statement" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/other> a skos:Concept ;
+    skos:definition "Any other document." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/pay_stub> a skos:Concept ;
+    skos:definition "Evidence of income." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "pay_stub" ;
+    skos:prefLabel "Pay stub" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/power_of_attorney> a skos:Concept ;
+    skos:definition "POA instrument." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "power_of_attorney" ;
+    skos:prefLabel "Power of attorney" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/privacy_notice> a skos:Concept ;
+    skos:definition "Reg S-P privacy notice." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "privacy_notice" ;
+    skos:prefLabel "Privacy notice" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/proof_of_address> a skos:Concept ;
+    skos:definition "Evidence of residence." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "proof_of_address" ;
+    skos:prefLabel "Proof of address" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/sloa> a skos:Concept ;
+    skos:definition "Standing letter of authorization." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "sloa" ;
+    skos:prefLabel "SLOA form" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/tax_return> a skos:Concept ;
+    skos:definition "Filed tax return." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "tax_return" ;
+    skos:prefLabel "Tax return" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/transfer_form> a skos:Concept ;
+    skos:definition "TIF." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "transfer_form" ;
+    skos:prefLabel "Transfer initiation form" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/trust_agreement> a skos:Concept ;
+    skos:definition "Trust instrument." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "trust_agreement" ;
+    skos:prefLabel "Trust agreement" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type/will> a skos:Concept ;
+    skos:definition "Last will and testament." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/document_type> ;
+    skos:notation "will" ;
+    skos:prefLabel "Will" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/employed> a skos:Concept ;
+    skos:definition "Employed by another." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "employed" ;
+    skos:prefLabel "Employed" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/not_employed> a skos:Concept ;
+    skos:definition "Not currently working." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "not_employed" ;
+    skos:prefLabel "Not employed" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/other> a skos:Concept ;
+    skos:definition "Any other status." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/retired> a skos:Concept ;
+    skos:definition "Retired from work." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "retired" ;
+    skos:prefLabel "Retired" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/self_employed> a skos:Concept ;
+    skos:definition "Works for themselves." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "self_employed" ;
+    skos:prefLabel "Self-employed" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status/student> a skos:Concept ;
+    skos:definition "In education." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/employment_status> ;
+    skos:notation "student" ;
+    skos:prefLabel "Student" .
+
+<https://finopspartners.io/ontology/wdm/codes/engagement_type/combination> a skos:Concept ;
+    skos:definition "More than one of the above." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/engagement_type> ;
+    skos:notation "combination" ;
+    skos:prefLabel "Combination" .
+
+<https://finopspartners.io/ontology/wdm/codes/engagement_type/comprehensive_planning> a skos:Concept ;
+    skos:definition "Full planning engagement." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/engagement_type> ;
+    skos:notation "comprehensive_planning" ;
+    skos:prefLabel "Comprehensive planning" .
+
+<https://finopspartners.io/ontology/wdm/codes/engagement_type/modular_project> a skos:Concept ;
+    skos:definition "Defined project." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/engagement_type> ;
+    skos:notation "modular_project" ;
+    skos:prefLabel "Modular project" .
+
+<https://finopspartners.io/ontology/wdm/codes/engagement_type/ongoing_investment_management> a skos:Concept ;
+    skos:definition "Continuous management." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/engagement_type> ;
+    skos:notation "ongoing_investment_management" ;
+    skos:prefLabel "Ongoing investment management" .
+
+<https://finopspartners.io/ontology/wdm/codes/enrollment_status/active> a skos:Concept ;
+    skos:definition "In use." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/enrollment_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/enrollment_status/enrolled> a skos:Concept ;
+    skos:definition "Account created." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/enrollment_status> ;
+    skos:notation "enrolled" ;
+    skos:prefLabel "Enrolled" .
+
+<https://finopspartners.io/ontology/wdm/codes/enrollment_status/invited> a skos:Concept ;
+    skos:definition "Invitation sent." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/enrollment_status> ;
+    skos:notation "invited" ;
+    skos:prefLabel "Invited" .
+
+<https://finopspartners.io/ontology/wdm/codes/enrollment_status/locked> a skos:Concept ;
+    skos:definition "Access locked." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/enrollment_status> ;
+    skos:notation "locked" ;
+    skos:prefLabel "Locked" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/alternatives> a skos:Concept ;
+    skos:definition "Alternative investments." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "alternatives" ;
+    skos:prefLabel "Alternatives" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/holding_company> a skos:Concept ;
+    skos:definition "Top of the corporate hierarchy." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "holding_company" ;
+    skos:prefLabel "Holding company" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/insurance> a skos:Concept ;
+    skos:definition "Insurance agency." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "insurance" ;
+    skos:prefLabel "Insurance" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/management_company> a skos:Concept ;
+    skos:definition "Shared services company." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "management_company" ;
+    skos:prefLabel "Management company" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/sec_registered_adviser> a skos:Concept ;
+    skos:definition "Books wealth advisory fees." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "sec_registered_adviser" ;
+    skos:prefLabel "SEC-registered adviser" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/tax_cfo_services> a skos:Concept ;
+    skos:definition "Tax and CFO services." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "tax_cfo_services" ;
+    skos:prefLabel "Tax and CFO services" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role/trust_company> a skos:Concept ;
+    skos:definition "Trust services." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/entity_role> ;
+    skos:notation "trust_company" ;
+    skos:prefLabel "Trust company" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/commission> a skos:Concept ;
+    skos:definition "Transaction-based commission." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "commission" ;
+    skos:prefLabel "Commission" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/fixed_amount> a skos:Concept ;
+    skos:definition "A set amount per period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "fixed_amount" ;
+    skos:prefLabel "Fixed amount" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/flat_project> a skos:Concept ;
+    skos:definition "One fee for a defined project." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "flat_project" ;
+    skos:prefLabel "Flat project" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/flat_rate> a skos:Concept ;
+    skos:definition "One rate on all assets." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "flat_rate" ;
+    skos:prefLabel "Flat rate on assets" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/graduated_bands> a skos:Concept ;
+    skos:definition "Each band of assets is charged at its own rate." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "graduated_bands" ;
+    skos:prefLabel "Graduated bands" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/hourly> a skos:Concept ;
+    skos:definition "Time-based fee." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "hourly" ;
+    skos:prefLabel "Hourly" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/percent_of_corpus> a skos:Concept ;
+    skos:definition "Percent of a trust corpus." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "percent_of_corpus" ;
+    skos:prefLabel "Percent of corpus" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/retainer> a skos:Concept ;
+    skos:definition "Recurring retainer for services." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "retainer" ;
+    skos:prefLabel "Retainer" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic/whole_balance_at_tier> a skos:Concept ;
+    skos:definition "The whole balance is charged at the rate of the highest tier reached." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> ;
+    skos:notation "whole_balance_at_tier" ;
+    skos:prefLabel "Whole balance at tier reached" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/annual> a skos:Concept ;
+    skos:definition "Once a year." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "annual" ;
+    skos:prefLabel "Annual" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/as_requested> a skos:Concept ;
+    skos:definition "When requested." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "as_requested" ;
+    skos:prefLabel "As requested" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/monthly> a skos:Concept ;
+    skos:definition "Every month." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "monthly" ;
+    skos:prefLabel "Monthly" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/one_time> a skos:Concept ;
+    skos:definition "Happens once." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "one_time" ;
+    skos:prefLabel "One time" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/quarterly> a skos:Concept ;
+    skos:definition "Every quarter." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "quarterly" ;
+    skos:prefLabel "Quarterly" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency/semiannual> a skos:Concept ;
+    skos:definition "Twice a year." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/frequency> ;
+    skos:notation "semiannual" ;
+    skos:prefLabel "Semiannual" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type/asset> a skos:Concept ;
+    skos:definition "Asset account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/gl_account_type> ;
+    skos:notation "asset" ;
+    skos:prefLabel "Asset" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type/equity> a skos:Concept ;
+    skos:definition "Equity account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/gl_account_type> ;
+    skos:notation "equity" ;
+    skos:prefLabel "Equity" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type/expense> a skos:Concept ;
+    skos:definition "Expense account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/gl_account_type> ;
+    skos:notation "expense" ;
+    skos:prefLabel "Expense" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type/liability> a skos:Concept ;
+    skos:definition "Liability account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/gl_account_type> ;
+    skos:notation "liability" ;
+    skos:prefLabel "Liability" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type/revenue> a skos:Concept ;
+    skos:definition "Revenue account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/gl_account_type> ;
+    skos:notation "revenue" ;
+    skos:prefLabel "Revenue" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/education> a skos:Concept ;
+    skos:definition "Education funding." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "education" ;
+    skos:prefLabel "Education" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/home_purchase> a skos:Concept ;
+    skos:definition "Buying a home." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "home_purchase" ;
+    skos:prefLabel "Home purchase" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/legacy> a skos:Concept ;
+    skos:definition "Gifts and bequests." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "legacy" ;
+    skos:prefLabel "Legacy" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/liquidity_reserve> a skos:Concept ;
+    skos:definition "Emergency or cash reserve." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "liquidity_reserve" ;
+    skos:prefLabel "Liquidity reserve" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/other> a skos:Concept ;
+    skos:definition "Any other goal." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type/retirement> a skos:Concept ;
+    skos:definition "Retirement income." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/goal_type> ;
+    skos:notation "retirement" ;
+    skos:prefLabel "Retirement" .
+
+<https://finopspartners.io/ontology/wdm/codes/holding_period/long_term> a skos:Concept ;
+    skos:definition "Held more than one year." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/holding_period> ;
+    skos:notation "long_term" ;
+    skos:prefLabel "Long term" .
+
+<https://finopspartners.io/ontology/wdm/codes/holding_period/short_term> a skos:Concept ;
+    skos:definition "Held one year or less." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/holding_period> ;
+    skos:notation "short_term" ;
+    skos:prefLabel "Short term" .
+
+<https://finopspartners.io/ontology/wdm/codes/household_status/active> a skos:Concept ;
+    skos:definition "Current client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/household_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/household_status/prospect> a skos:Concept ;
+    skos:definition "Not yet a client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/household_status> ;
+    skos:notation "prospect" ;
+    skos:prefLabel "Prospect" .
+
+<https://finopspartners.io/ontology/wdm/codes/household_status/terminated> a skos:Concept ;
+    skos:definition "Former client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/household_status> ;
+    skos:notation "terminated" ;
+    skos:prefLabel "Terminated" .
+
+<https://finopspartners.io/ontology/wdm/codes/id_document_type/drivers_license> a skos:Concept ;
+    skos:definition "Driver's license." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/id_document_type> ;
+    skos:notation "drivers_license" ;
+    skos:prefLabel "Driver's license" .
+
+<https://finopspartners.io/ontology/wdm/codes/id_document_type/other> a skos:Concept ;
+    skos:definition "Any other government ID." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/id_document_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/id_document_type/passport> a skos:Concept ;
+    skos:definition "Passport." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/id_document_type> ;
+    skos:notation "passport" ;
+    skos:prefLabel "Passport" .
+
+<https://finopspartners.io/ontology/wdm/codes/id_document_type/state_id> a skos:Concept ;
+    skos:definition "State-issued ID card." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/id_document_type> ;
+    skos:notation "state_id" ;
+    skos:prefLabel "State ID" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type/ach> a skos:Concept ;
+    skos:definition "ACH transfer." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/instruction_type> ;
+    skos:notation "ach" ;
+    skos:prefLabel "ACH" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type/fee_deduction> a skos:Concept ;
+    skos:definition "Standing authorization for the custodian to debit advisory fees from the account and pay them to the adviser; the most common way wealth managers collect fees." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/instruction_type> ;
+    skos:notation "fee_deduction" ;
+    skos:prefLabel "Fee deduction" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type/journal> a skos:Concept ;
+    skos:definition "Journal between accounts at the same custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/instruction_type> ;
+    skos:notation "journal" ;
+    skos:prefLabel "Journal" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type/sloa> a skos:Concept ;
+    skos:definition "Standing letter of authorization to a third party." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/instruction_type> ;
+    skos:notation "sloa" ;
+    skos:prefLabel "SLOA" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type/wire> a skos:Concept ;
+    skos:definition "Wire transfer." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/instruction_type> ;
+    skos:notation "wire" ;
+    skos:prefLabel "Wire" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_status/cancelled> a skos:Concept ;
+    skos:definition "Called off." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_status> ;
+    skos:notation "cancelled" ;
+    skos:prefLabel "Cancelled" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_status/completed> a skos:Concept ;
+    skos:definition "Held." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_status> ;
+    skos:notation "completed" ;
+    skos:prefLabel "Completed" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_status/no_show> a skos:Concept ;
+    skos:definition "Client did not attend." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_status> ;
+    skos:notation "no_show" ;
+    skos:prefLabel "No-show" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_status/scheduled> a skos:Concept ;
+    skos:definition "Planned." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_status> ;
+    skos:notation "scheduled" ;
+    skos:prefLabel "Scheduled" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/ad_hoc> a skos:Concept ;
+    skos:definition "Unscheduled contact." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "ad_hoc" ;
+    skos:prefLabel "Ad hoc" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/check_in_30_day> a skos:Concept ;
+    skos:definition "Check-in after 30 days." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "check_in_30_day" ;
+    skos:prefLabel "30-day check-in" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/check_in_90_day> a skos:Concept ;
+    skos:definition "Check-in after 90 days." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "check_in_90_day" ;
+    skos:prefLabel "90-day check-in" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/discovery_meeting> a skos:Concept ;
+    skos:definition "Fact-finding meeting." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "discovery_meeting" ;
+    skos:prefLabel "Discovery meeting" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/portal_walkthrough> a skos:Concept ;
+    skos:definition "Portal training." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "portal_walkthrough" ;
+    skos:prefLabel "Portal walkthrough" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/review_meeting> a skos:Concept ;
+    skos:definition "Periodic review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "review_meeting" ;
+    skos:prefLabel "Review meeting" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type/welcome_call> a skos:Concept ;
+    skos:definition "First call after signing." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/interaction_type> ;
+    skos:notation "welcome_call" ;
+    skos:prefLabel "Welcome call" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_source/erp_native> a skos:Concept ;
+    skos:definition "Created in the ERP, such as from payables." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_source> ;
+    skos:notation "erp_native" ;
+    skos:prefLabel "ERP native" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_source/manual> a skos:Concept ;
+    skos:definition "Keyed manually." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_source> ;
+    skos:notation "manual" ;
+    skos:prefLabel "Manual" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_source/posting_rules> a skos:Concept ;
+    skos:definition "Generated from an accounting event." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_source> ;
+    skos:notation "posting_rules" ;
+    skos:prefLabel "FinOps posting rules" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_state/draft> a skos:Concept ;
+    skos:definition "Not yet posted." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_state> ;
+    skos:notation "draft" ;
+    skos:prefLabel "Draft" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_state/posted> a skos:Concept ;
+    skos:definition "Posted to the ledger." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_state> ;
+    skos:notation "posted" ;
+    skos:prefLabel "Posted" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_state/reversed> a skos:Concept ;
+    skos:definition "Reversed by another entry." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/journal_entry_state> ;
+    skos:notation "reversed" ;
+    skos:prefLabel "Reversed" .
+
+<https://finopspartners.io/ontology/wdm/codes/jurisdiction> a skos:ConceptScheme ;
+    dcterms:source "ISO 3166-1 / ISO 3166-2" ;
+    skos:definition "ISO 3166-1 alpha-2 country code, or ISO 3166-2 code for a state or province." ;
+    skos:prefLabel "Jurisdiction" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/disputed> a skos:Concept ;
+    skos:definition "Contradicted by another assertion; unresolved." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "disputed" ;
+    skos:prefLabel "Disputed" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/estimated> a skos:Concept ;
+    skos:definition "Estimated by a person or a method with stated uncertainty." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "estimated" ;
+    skos:prefLabel "Estimated" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/extracted> a skos:Concept ;
+    skos:definition "Extracted from a document or unstructured source." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "extracted" ;
+    skos:prefLabel "Extracted" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/inferred> a skos:Concept ;
+    skos:definition "Inferred by a rule from other data." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "inferred" ;
+    skos:prefLabel "Inferred" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/modeled> a skos:Concept ;
+    skos:definition "Produced by a model under a stated scenario." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "modeled" ;
+    skos:prefLabel "Modeled" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/observed> a skos:Concept ;
+    skos:definition "Read directly from a source record." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "observed" ;
+    skos:prefLabel "Observed" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status/unknown> a skos:Concept ;
+    skos:definition "Provenance not known." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/knowledge_status> ;
+    skos:notation "unknown" ;
+    skos:prefLabel "Unknown" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/birth_adoption> a skos:Concept ;
+    skos:definition "New child." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "birth_adoption" ;
+    skos:prefLabel "Birth or adoption" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/business_sale> a skos:Concept ;
+    skos:definition "Sold a business." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "business_sale" ;
+    skos:prefLabel "Business sale" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/death> a skos:Concept ;
+    skos:definition "Death of a person." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "death" ;
+    skos:prefLabel "Death" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/divorce> a skos:Concept ;
+    skos:definition "Divorced." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "divorce" ;
+    skos:prefLabel "Divorce" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/inheritance> a skos:Concept ;
+    skos:definition "Received an inheritance." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "inheritance" ;
+    skos:prefLabel "Inheritance" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/job_change> a skos:Concept ;
+    skos:definition "Changed employment." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "job_change" ;
+    skos:prefLabel "Job change" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/marriage> a skos:Concept ;
+    skos:definition "Got married." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "marriage" ;
+    skos:prefLabel "Marriage" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/other> a skos:Concept ;
+    skos:definition "Any other event." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/relocation> a skos:Concept ;
+    skos:definition "Moved." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "relocation" ;
+    skos:prefLabel "Relocation" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type/retirement> a skos:Concept ;
+    skos:definition "Retired." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/life_event_type> ;
+    skos:notation "retirement" ;
+    skos:prefLabel "Retirement" .
+
+<https://finopspartners.io/ontology/wdm/codes/management_status/closed> a skos:Concept ;
+    skos:definition "No longer managed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/management_status> ;
+    skos:notation "closed" ;
+    skos:prefLabel "Closed" .
+
+<https://finopspartners.io/ontology/wdm/codes/management_status/held_away> a skos:Concept ;
+    skos:definition "Tracked but not managed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/management_status> ;
+    skos:notation "held_away" ;
+    skos:prefLabel "Held away" .
+
+<https://finopspartners.io/ontology/wdm/codes/management_status/managed> a skos:Concept ;
+    skos:definition "Managed by the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/management_status> ;
+    skos:notation "managed" ;
+    skos:prefLabel "Managed" .
+
+<https://finopspartners.io/ontology/wdm/codes/management_status/pending_transfer_in> a skos:Concept ;
+    skos:definition "Being transferred to the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/management_status> ;
+    skos:notation "pending_transfer_in" ;
+    skos:prefLabel "Pending transfer in" .
+
+<https://finopspartners.io/ontology/wdm/codes/mapping_status/approved> a skos:Concept ;
+    skos:definition "Approved by the finance owner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/mapping_status> ;
+    skos:notation "approved" ;
+    skos:prefLabel "Approved" .
+
+<https://finopspartners.io/ontology/wdm/codes/mapping_status/proposed> a skos:Concept ;
+    skos:definition "Awaiting the finance owner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/mapping_status> ;
+    skos:notation "proposed" ;
+    skos:prefLabel "Proposed" .
+
+<https://finopspartners.io/ontology/wdm/codes/mapping_status/retired> a skos:Concept ;
+    skos:definition "No longer used." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/mapping_status> ;
+    skos:notation "retired" ;
+    skos:prefLabel "Retired" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/divorced> a skos:Concept ;
+    skos:definition "Divorced." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "divorced" ;
+    skos:prefLabel "Divorced" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/domestic_partnership> a skos:Concept ;
+    skos:definition "In a registered partnership." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "domestic_partnership" ;
+    skos:prefLabel "Domestic partnership" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/married> a skos:Concept ;
+    skos:definition "Currently married." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "married" ;
+    skos:prefLabel "Married" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/separated> a skos:Concept ;
+    skos:definition "Legally separated." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "separated" ;
+    skos:prefLabel "Separated" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/single> a skos:Concept ;
+    skos:definition "Never married." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "single" ;
+    skos:prefLabel "Single" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status/widowed> a skos:Concept ;
+    skos:definition "Spouse deceased." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    skos:notation "widowed" ;
+    skos:prefLabel "Widowed" .
+
+<https://finopspartners.io/ontology/wdm/codes/match_status/auto_matched> a skos:Concept ;
+    skos:definition "Matched by rule." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/match_status> ;
+    skos:notation "auto_matched" ;
+    skos:prefLabel "Auto-matched" .
+
+<https://finopspartners.io/ontology/wdm/codes/match_status/manually_matched> a skos:Concept ;
+    skos:definition "Matched by a person." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/match_status> ;
+    skos:notation "manually_matched" ;
+    skos:prefLabel "Manually matched" .
+
+<https://finopspartners.io/ontology/wdm/codes/match_status/unmatched> a skos:Concept ;
+    skos:definition "Not yet matched." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/match_status> ;
+    skos:notation "unmatched" ;
+    skos:prefLabel "Unmatched" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/dependent> a skos:Concept ;
+    skos:definition "Dependent person." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "dependent" ;
+    skos:prefLabel "Dependent" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/entity> a skos:Concept ;
+    skos:definition "A business or other entity served as part of the household." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "entity" ;
+    skos:prefLabel "Entity" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/head> a skos:Concept ;
+    skos:definition "Primary member of the household." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "head" ;
+    skos:prefLabel "Head of household" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/other_family> a skos:Concept ;
+    skos:definition "Relative who is not a dependent." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "other_family" ;
+    skos:prefLabel "Other family member" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/spouse_partner> a skos:Concept ;
+    skos:definition "Spouse or life partner of the head." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "spouse_partner" ;
+    skos:prefLabel "Spouse or partner" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role/trust> a skos:Concept ;
+    skos:definition "A trust served as part of the household." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/member_role> ;
+    skos:notation "trust" ;
+    skos:prefLabel "Trust" .
+
+<https://finopspartners.io/ontology/wdm/codes/model_status/candidate> a skos:Concept ;
+    skos:definition "Candidate pending a decision." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/model_status> ;
+    skos:notation "candidate" ;
+    skos:prefLabel "Candidate" .
+
+<https://finopspartners.io/ontology/wdm/codes/model_status/core> a skos:Concept ;
+    skos:definition "Modeled in the core." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/model_status> ;
+    skos:notation "core" ;
+    skos:prefLabel "Core" .
+
+<https://finopspartners.io/ontology/wdm/codes/model_status/extension> a skos:Concept ;
+    skos:definition "Modeled as an extension." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/model_status> ;
+    skos:notation "extension" ;
+    skos:prefLabel "Extension" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/beneficiary_issue> a skos:Concept ;
+    skos:definition "Beneficiary designation is incomplete or shares do not total 100%." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "beneficiary_issue" ;
+    skos:prefLabel "Beneficiary issue" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/identity_mismatch> a skos:Concept ;
+    skos:definition "Name, date of birth or tax ID does not match records." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "identity_mismatch" ;
+    skos:prefLabel "Identity mismatch" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/incomplete_field> a skos:Concept ;
+    skos:definition "A required field is blank or illegible." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "incomplete_field" ;
+    skos:prefLabel "Incomplete field" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/missing_document> a skos:Concept ;
+    skos:definition "A required supporting document is missing." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "missing_document" ;
+    skos:prefLabel "Missing document" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/missing_signature> a skos:Concept ;
+    skos:definition "A required signature is missing." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "missing_signature" ;
+    skos:prefLabel "Missing signature" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/other> a skos:Concept ;
+    skos:definition "Any other reason." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason/registration_mismatch> a skos:Concept ;
+    skos:definition "Title or registration type does not match the documents." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/nigo_reason> ;
+    skos:notation "registration_mismatch" ;
+    skos:prefLabel "Registration mismatch" .
+
+<https://finopspartners.io/ontology/wdm/codes/normal_balance/credit> a skos:Concept ;
+    skos:definition "Normally a credit balance." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/normal_balance> ;
+    skos:notation "credit" ;
+    skos:prefLabel "Credit" .
+
+<https://finopspartners.io/ontology/wdm/codes/normal_balance/debit> a skos:Concept ;
+    skos:definition "Normally a debit balance." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/normal_balance> ;
+    skos:notation "debit" ;
+    skos:prefLabel "Debit" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/consolidation> a skos:Concept ;
+    skos:definition "Bring held-away assets in." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "consolidation" ;
+    skos:prefLabel "Consolidation" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/estate_review> a skos:Concept ;
+    skos:definition "Review estate plan." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "estate_review" ;
+    skos:prefLabel "Estate review" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/insurance_review> a skos:Concept ;
+    skos:definition "Review coverage." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "insurance_review" ;
+    skos:prefLabel "Insurance review" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/other> a skos:Concept ;
+    skos:definition "Any other opportunity." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/planning> a skos:Concept ;
+    skos:definition "Planning engagement." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "planning" ;
+    skos:prefLabel "Planning" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/referral> a skos:Concept ;
+    skos:definition "Referral to or from the client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "referral" ;
+    skos:prefLabel "Referral" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/rollover> a skos:Concept ;
+    skos:definition "Retirement plan rollover." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "rollover" ;
+    skos:prefLabel "Rollover" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type/tax_planning> a skos:Concept ;
+    skos:definition "Tax engagement." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/opportunity_type> ;
+    skos:notation "tax_planning" ;
+    skos:prefLabel "Tax planning" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type/corporation> a skos:Concept ;
+    skos:definition "C or S corporation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> ;
+    skos:notation "corporation" ;
+    skos:prefLabel "Corporation" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type/foundation> a skos:Concept ;
+    skos:definition "Private foundation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> ;
+    skos:notation "foundation" ;
+    skos:prefLabel "Foundation" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type/llc> a skos:Concept ;
+    skos:definition "Limited liability company." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> ;
+    skos:notation "llc" ;
+    skos:prefLabel "LLC" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type/other> a skos:Concept ;
+    skos:definition "Any other legal form." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type/partnership> a skos:Concept ;
+    skos:definition "General or limited partnership." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> ;
+    skos:notation "partnership" ;
+    skos:prefLabel "Partnership" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/accountant> a skos:Concept ;
+    skos:definition "Tax or accounting adviser." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "accountant" ;
+    skos:prefLabel "Accountant" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/attorney> a skos:Concept ;
+    skos:definition "Legal counsel." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "attorney" ;
+    skos:prefLabel "Attorney" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/domestic_partner> a skos:Concept ;
+    skos:definition "Unmarried life partner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "domestic_partner" ;
+    skos:prefLabel "Domestic partner" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/guardian> a skos:Concept ;
+    skos:definition "Legal guardian or conservator." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "guardian" ;
+    skos:prefLabel "Guardian" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/other> a skos:Concept ;
+    skos:definition "Any other relationship." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/spouse> a skos:Concept ;
+    skos:definition "Married partner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "spouse" ;
+    skos:prefLabel "Spouse" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type/trusted_contact> a skos:Concept ;
+    skos:definition "Trusted contact person (FINRA Rule 4512)." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> ;
+    skos:notation "trusted_contact" ;
+    skos:prefLabel "Trusted contact" .
+
+<https://finopspartners.io/ontology/wdm/codes/payment_method/ach> a skos:Concept ;
+    skos:definition "Paid by ACH debit." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/payment_method> ;
+    skos:notation "ach" ;
+    skos:prefLabel "ACH" .
+
+<https://finopspartners.io/ontology/wdm/codes/payment_method/card> a skos:Concept ;
+    skos:definition "Paid by card." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/payment_method> ;
+    skos:notation "card" ;
+    skos:prefLabel "Card" .
+
+<https://finopspartners.io/ontology/wdm/codes/payment_method/custodian_deduction> a skos:Concept ;
+    skos:definition "Deducted from the account by the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/payment_method> ;
+    skos:notation "custodian_deduction" ;
+    skos:prefLabel "Custodian deduction" .
+
+<https://finopspartners.io/ontology/wdm/codes/payment_method/invoice> a skos:Concept ;
+    skos:definition "Invoiced to the client." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/payment_method> ;
+    skos:notation "invoice" ;
+    skos:prefLabel "Invoice" .
+
+<https://finopspartners.io/ontology/wdm/codes/period_status/closed> a skos:Concept ;
+    skos:definition "Closed; no further posting." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/period_status> ;
+    skos:notation "closed" ;
+    skos:prefLabel "Closed" .
+
+<https://finopspartners.io/ontology/wdm/codes/period_status/open> a skos:Concept ;
+    skos:definition "Open for posting." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/period_status> ;
+    skos:notation "open" ;
+    skos:prefLabel "Open" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/ach> a skos:Concept ;
+    skos:definition "ACH payment." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "ach" ;
+    skos:prefLabel "ACH" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/card> a skos:Concept ;
+    skos:definition "Card payment." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "card" ;
+    skos:prefLabel "Card" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/carrier_commission> a skos:Concept ;
+    skos:definition "Commission from an insurance carrier." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "carrier_commission" ;
+    skos:prefLabel "Carrier commission" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/check> a skos:Concept ;
+    skos:definition "Check." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "check" ;
+    skos:prefLabel "Check" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/custodian_remittance> a skos:Concept ;
+    skos:definition "Fee remittance from a custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "custodian_remittance" ;
+    skos:prefLabel "Custodian remittance" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method/wire> a skos:Concept ;
+    skos:definition "Wire payment." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/receipt_method> ;
+    skos:notation "wire" ;
+    skos:prefLabel "Wire" .
+
+<https://finopspartners.io/ontology/wdm/codes/record_status/active> a skos:Concept ;
+    skos:definition "The current version of the record." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/record_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/record_status/deleted> a skos:Concept ;
+    skos:definition "Logically deleted; kept for audit." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/record_status> ;
+    skos:notation "deleted" ;
+    skos:prefLabel "Deleted" .
+
+<https://finopspartners.io/ontology/wdm/codes/record_status/superseded> a skos:Concept ;
+    skos:definition "Replaced by a later version; kept for history." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/record_status> ;
+    skos:notation "superseded" ;
+    skos:prefLabel "Superseded" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/community_property> a skos:Concept ;
+    skos:definition "Community property registration." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "community_property" ;
+    skos:prefLabel "Community property" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/corporate> a skos:Concept ;
+    skos:definition "Registered to a corporation." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "corporate" ;
+    skos:prefLabel "Corporate" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/estate> a skos:Concept ;
+    skos:definition "Registered to an estate." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "estate" ;
+    skos:prefLabel "Estate" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/individual> a skos:Concept ;
+    skos:definition "Single owner." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "individual" ;
+    skos:prefLabel "Individual" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_inherited> a skos:Concept ;
+    skos:definition "Beneficiary IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_inherited" ;
+    skos:prefLabel "Inherited IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_rollover> a skos:Concept ;
+    skos:definition "Rollover IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_rollover" ;
+    skos:prefLabel "Rollover IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_roth> a skos:Concept ;
+    skos:definition "Roth IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_roth" ;
+    skos:prefLabel "Roth IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_sep> a skos:Concept ;
+    skos:definition "SEP IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_sep" ;
+    skos:prefLabel "SEP IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_simple> a skos:Concept ;
+    skos:definition "SIMPLE IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_simple" ;
+    skos:prefLabel "SIMPLE IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/ira_traditional> a skos:Concept ;
+    skos:definition "Traditional IRA." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "ira_traditional" ;
+    skos:prefLabel "Traditional IRA" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/joint_tic> a skos:Concept ;
+    skos:definition "Joint tenants in common." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "joint_tic" ;
+    skos:prefLabel "Joint tenants in common" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/joint_wros> a skos:Concept ;
+    skos:definition "Joint tenants WROS." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "joint_wros" ;
+    skos:prefLabel "Joint with rights of survivorship" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/other> a skos:Concept ;
+    skos:definition "Any other registration." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/partnership> a skos:Concept ;
+    skos:definition "Registered to a partnership or LLC." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "partnership" ;
+    skos:prefLabel "Partnership or LLC" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/retirement_plan> a skos:Concept ;
+    skos:definition "Qualified plan account such as a 401(k)." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "retirement_plan" ;
+    skos:prefLabel "Retirement plan" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/trust> a skos:Concept ;
+    skos:definition "Registered to a trust." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "trust" ;
+    skos:prefLabel "Trust" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type/utma_ugma> a skos:Concept ;
+    skos:definition "Custodial account for a minor." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/registration_type> ;
+    skos:notation "utma_ugma" ;
+    skos:prefLabel "UTMA/UGMA" .
+
+<https://finopspartners.io/ontology/wdm/codes/retirement_status/not_retired> a skos:Concept ;
+    skos:definition "Still working." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/retirement_status> ;
+    skos:notation "not_retired" ;
+    skos:prefLabel "Not retired" .
+
+<https://finopspartners.io/ontology/wdm/codes/retirement_status/partially_retired> a skos:Concept ;
+    skos:definition "Working reduced hours." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/retirement_status> ;
+    skos:notation "partially_retired" ;
+    skos:prefLabel "Partially retired" .
+
+<https://finopspartners.io/ontology/wdm/codes/retirement_status/retired> a skos:Concept ;
+    skos:definition "Fully retired." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/retirement_status> ;
+    skos:notation "retired" ;
+    skos:prefLabel "Retired" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/comprehensive> a skos:Concept ;
+    skos:definition "Full plan review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "comprehensive" ;
+    skos:prefLabel "Comprehensive" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/estate> a skos:Concept ;
+    skos:definition "Estate plan review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "estate" ;
+    skos:prefLabel "Estate" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/insurance> a skos:Concept ;
+    skos:definition "Insurance review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "insurance" ;
+    skos:prefLabel "Insurance" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/investment> a skos:Concept ;
+    skos:definition "Investment review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "investment" ;
+    skos:prefLabel "Investment" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/retirement> a skos:Concept ;
+    skos:definition "Retirement review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "retirement" ;
+    skos:prefLabel "Retirement" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type/tax> a skos:Concept ;
+    skos:definition "Tax review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/review_type> ;
+    skos:notation "tax" ;
+    skos:prefLabel "Tax" .
+
+<https://finopspartners.io/ontology/wdm/codes/scope_inclusion/excluded> a skos:Concept ;
+    skos:definition "Out of scope." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/scope_inclusion> ;
+    skos:notation "excluded" ;
+    skos:prefLabel "Excluded" .
+
+<https://finopspartners.io/ontology/wdm/codes/scope_inclusion/included> a skos:Concept ;
+    skos:definition "In scope." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/scope_inclusion> ;
+    skos:notation "included" ;
+    skos:prefLabel "Included" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_result/clear> a skos:Concept ;
+    skos:definition "No match." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_result> ;
+    skos:notation "clear" ;
+    skos:prefLabel "Clear" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_result/confirmed_match> a skos:Concept ;
+    skos:definition "Match confirmed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_result> ;
+    skos:notation "confirmed_match" ;
+    skos:prefLabel "Confirmed match" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_result/potential_match> a skos:Concept ;
+    skos:definition "Possible match under review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_result> ;
+    skos:notation "potential_match" ;
+    skos:prefLabel "Potential match" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_type/adverse_media> a skos:Concept ;
+    skos:definition "Negative news screening." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_type> ;
+    skos:notation "adverse_media" ;
+    skos:prefLabel "Adverse media" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_type/pep> a skos:Concept ;
+    skos:definition "Politically exposed person screening." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_type> ;
+    skos:notation "pep" ;
+    skos:prefLabel "PEP" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_type/sanctions_ofac> a skos:Concept ;
+    skos:definition "Sanctions list screening." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/screening_type> ;
+    skos:notation "sanctions_ofac" ;
+    skos:prefLabel "Sanctions (OFAC)" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/account_maintenance> a skos:Concept ;
+    skos:definition "Changes to an account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "account_maintenance" ;
+    skos:prefLabel "Account maintenance" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/complaint> a skos:Concept ;
+    skos:definition "Client complaint; may be a books-and-records item." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "complaint" ;
+    skos:prefLabel "Complaint" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/document_request> a skos:Concept ;
+    skos:definition "Request for documents." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "document_request" ;
+    skos:prefLabel "Document request" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/money_movement> a skos:Concept ;
+    skos:definition "Moving cash or assets." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "money_movement" ;
+    skos:prefLabel "Money movement" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/onboarding> a skos:Concept ;
+    skos:definition "New client onboarding." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "onboarding" ;
+    skos:prefLabel "Onboarding" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type/other> a skos:Concept ;
+    skos:definition "Any other request." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/service_case_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/advisor> a skos:Concept ;
+    skos:definition "Investment adviser representative serving clients." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "advisor" ;
+    skos:prefLabel "Advisor" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/compliance_officer> a skos:Concept ;
+    skos:definition "Compliance staff, including the CCO." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "compliance_officer" ;
+    skos:prefLabel "Compliance officer" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/operations_associate> a skos:Concept ;
+    skos:definition "Operations staff." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "operations_associate" ;
+    skos:prefLabel "Operations associate" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/other> a skos:Concept ;
+    skos:definition "Any other role." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/service_associate> a skos:Concept ;
+    skos:definition "Client service staff." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "service_associate" ;
+    skos:prefLabel "Service associate" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role/supervisor> a skos:Concept ;
+    skos:definition "Designated supervisor." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_role> ;
+    skos:notation "supervisor" ;
+    skos:prefLabel "Supervisor" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_status/active> a skos:Concept ;
+    skos:definition "Currently working." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_status> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_status/on_leave> a skos:Concept ;
+    skos:definition "Temporarily away." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_status> ;
+    skos:notation "on_leave" ;
+    skos:prefLabel "On leave" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_status/terminated> a skos:Concept ;
+    skos:definition "No longer with the firm." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/staff_status> ;
+    skos:notation "terminated" ;
+    skos:prefLabel "Terminated" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/asset> a skos:Concept ;
+    skos:definition "Asset line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "asset" ;
+    skos:prefLabel "Asset" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/compensation_expense> a skos:Concept ;
+    skos:definition "Compensation line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "compensation_expense" ;
+    skos:prefLabel "Compensation expense" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/equity> a skos:Concept ;
+    skos:definition "Equity line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "equity" ;
+    skos:prefLabel "Equity" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/liability> a skos:Concept ;
+    skos:definition "Liability line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "liability" ;
+    skos:prefLabel "Liability" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/non_compensation_expense> a skos:Concept ;
+    skos:definition "Other operating expense line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "non_compensation_expense" ;
+    skos:prefLabel "Non-compensation expense" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category/revenue> a skos:Concept ;
+    skos:definition "Revenue line." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_line_category> ;
+    skos:notation "revenue" ;
+    skos:prefLabel "Revenue" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_type/balance_sheet> a skos:Concept ;
+    skos:definition "Statement of financial position." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_type> ;
+    skos:notation "balance_sheet" ;
+    skos:prefLabel "Balance sheet" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_type/income_statement> a skos:Concept ;
+    skos:definition "Statement of operations." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/statement_type> ;
+    skos:notation "income_statement" ;
+    skos:prefLabel "Income statement" .
+
+<https://finopspartners.io/ontology/wdm/codes/suitability_result/not_suitable> a skos:Concept ;
+    skos:definition "Does not fit." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/suitability_result> ;
+    skos:notation "not_suitable" ;
+    skos:prefLabel "Not suitable" .
+
+<https://finopspartners.io/ontology/wdm/codes/suitability_result/suitable> a skos:Concept ;
+    skos:definition "Strategy fits the client profile." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/suitability_result> ;
+    skos:notation "suitable" ;
+    skos:prefLabel "Suitable" .
+
+<https://finopspartners.io/ontology/wdm/codes/suitability_result/suitable_with_conditions> a skos:Concept ;
+    skos:definition "Fits with stated conditions." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/suitability_result> ;
+    skos:notation "suitable_with_conditions" ;
+    skos:prefLabel "Suitable with conditions" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_identifier_type/ein> a skos:Concept ;
+    skos:definition "US employer identification number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> ;
+    skos:notation "ein" ;
+    skos:prefLabel "EIN" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_identifier_type/foreign_tin> a skos:Concept ;
+    skos:definition "Non-US tax identification number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> ;
+    skos:notation "foreign_tin" ;
+    skos:prefLabel "Foreign TIN" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_identifier_type/itin> a skos:Concept ;
+    skos:definition "US individual taxpayer identification number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> ;
+    skos:notation "itin" ;
+    skos:prefLabel "ITIN" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_identifier_type/ssn> a skos:Concept ;
+    skos:definition "US Social Security number." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> ;
+    skos:notation "ssn" ;
+    skos:prefLabel "SSN" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_status/tax_deferred> a skos:Concept ;
+    skos:definition "Taxed on withdrawal." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_status> ;
+    skos:notation "tax_deferred" ;
+    skos:prefLabel "Tax-deferred" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_status/tax_exempt> a skos:Concept ;
+    skos:definition "Not taxed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_status> ;
+    skos:notation "tax_exempt" ;
+    skos:prefLabel "Tax-exempt" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_status/taxable> a skos:Concept ;
+    skos:definition "Taxed currently." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/tax_status> ;
+    skos:notation "taxable" ;
+    skos:prefLabel "Taxable" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/buy> a skos:Concept ;
+    skos:definition "Purchase of a security." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "buy" ;
+    skos:prefLabel "Buy" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/contribution> a skos:Concept ;
+    skos:definition "Money or assets into the account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "contribution" ;
+    skos:prefLabel "Contribution" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/fee_debit> a skos:Concept ;
+    skos:definition "Advisory fee deducted by the custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "fee_debit" ;
+    skos:prefLabel "Fee debit" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/income> a skos:Concept ;
+    skos:definition "Dividend or interest." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "income" ;
+    skos:prefLabel "Income" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/journal> a skos:Concept ;
+    skos:definition "Movement between accounts at the same custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "journal" ;
+    skos:prefLabel "Journal" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/sell> a skos:Concept ;
+    skos:definition "Sale of a security." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "sell" ;
+    skos:prefLabel "Sell" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/transfer_in> a skos:Concept ;
+    skos:definition "Assets received from another institution." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "transfer_in" ;
+    skos:prefLabel "Transfer in" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/transfer_out> a skos:Concept ;
+    skos:definition "Assets sent to another institution." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "transfer_out" ;
+    skos:prefLabel "Transfer out" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type/withdrawal> a skos:Concept ;
+    skos:definition "Money or assets out of the account." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transaction_type> ;
+    skos:notation "withdrawal" ;
+    skos:prefLabel "Withdrawal" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/acat_full> a skos:Concept ;
+    skos:definition "Full transfer through ACATS." ;
+    skos:exactMatch "ACATS full" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "acat_full" ;
+    skos:prefLabel "ACAT full" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/acat_partial> a skos:Concept ;
+    skos:definition "Partial transfer through ACATS." ;
+    skos:exactMatch "ACATS partial" ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "acat_partial" ;
+    skos:prefLabel "ACAT partial" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/check> a skos:Concept ;
+    skos:definition "Cash by check." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "check" ;
+    skos:prefLabel "Check" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/dtc> a skos:Concept ;
+    skos:definition "Delivery through DTC." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "dtc" ;
+    skos:prefLabel "DTC" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/non_acat> a skos:Concept ;
+    skos:definition "Transfer outside ACATS." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "non_acat" ;
+    skos:prefLabel "Non-ACAT" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method/wire> a skos:Concept ;
+    skos:definition "Cash by wire." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_method> ;
+    skos:notation "wire" ;
+    skos:prefLabel "Wire" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/account_not_found> a skos:Concept ;
+    skos:definition "The delivering account number is wrong or closed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "account_not_found" ;
+    skos:prefLabel "Account not found" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/client_cancelled> a skos:Concept ;
+    skos:definition "The client withdrew the request." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "client_cancelled" ;
+    skos:prefLabel "Client cancelled" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/missing_signature> a skos:Concept ;
+    skos:definition "The transfer form is not signed by all owners." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "missing_signature" ;
+    skos:prefLabel "Missing signature" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/non_transferable_asset> a skos:Concept ;
+    skos:definition "An asset cannot move in kind." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "non_transferable_asset" ;
+    skos:prefLabel "Non-transferable asset" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/other> a skos:Concept ;
+    skos:definition "Any other reason." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/ssn_mismatch> a skos:Concept ;
+    skos:definition "Tax IDs at the two institutions do not match." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "ssn_mismatch" ;
+    skos:prefLabel "Tax ID mismatch" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason/title_mismatch> a skos:Concept ;
+    skos:definition "Account titles at the two institutions do not match." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> ;
+    skos:notation "title_mismatch" ;
+    skos:prefLabel "Title mismatch" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status/completed> a skos:Concept ;
+    skos:definition "Assets received." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_status> ;
+    skos:notation "completed" ;
+    skos:prefLabel "Completed" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status/in_progress> a skos:Concept ;
+    skos:definition "In flight." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_status> ;
+    skos:notation "in_progress" ;
+    skos:prefLabel "In progress" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status/prepared> a skos:Concept ;
+    skos:definition "Paperwork prepared." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_status> ;
+    skos:notation "prepared" ;
+    skos:prefLabel "Prepared" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status/rejected> a skos:Concept ;
+    skos:definition "Rejected by either side." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_status> ;
+    skos:notation "rejected" ;
+    skos:prefLabel "Rejected" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status/submitted> a skos:Concept ;
+    skos:definition "Submitted to the receiving custodian." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/transfer_status> ;
+    skos:notation "submitted" ;
+    skos:prefLabel "Submitted" .
+
+<https://finopspartners.io/ontology/wdm/codes/trust_type/irrevocable> a skos:Concept ;
+    skos:definition "Cannot be revoked by the grantor." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/trust_type> ;
+    skos:notation "irrevocable" ;
+    skos:prefLabel "Irrevocable" .
+
+<https://finopspartners.io/ontology/wdm/codes/trust_type/other> a skos:Concept ;
+    skos:definition "Any other trust type." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/trust_type> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other" .
+
+<https://finopspartners.io/ontology/wdm/codes/trust_type/revocable> a skos:Concept ;
+    skos:definition "Grantor can amend or revoke." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/trust_type> ;
+    skos:notation "revocable" ;
+    skos:prefLabel "Revocable" .
+
+<https://finopspartners.io/ontology/wdm/codes/trust_type/testamentary> a skos:Concept ;
+    skos:definition "Created under a will." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/trust_type> ;
+    skos:notation "testamentary" ;
+    skos:prefLabel "Testamentary" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_basis/average_daily_balance> a skos:Concept ;
+    skos:definition "Average of daily values over the period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_basis> ;
+    skos:notation "average_daily_balance" ;
+    skos:prefLabel "Average daily balance" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_basis/period_end_value> a skos:Concept ;
+    skos:definition "Value on the last day of the prior or current period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_basis> ;
+    skos:notation "period_end_value" ;
+    skos:prefLabel "Period-end value" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_basis/period_start_value> a skos:Concept ;
+    skos:definition "Value on the first day of the period." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_basis> ;
+    skos:notation "period_start_value" ;
+    skos:prefLabel "Period-start value" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/account_aum> a skos:Concept ;
+    skos:definition "Assets under management for one account under the firm AUM policy." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "account_aum" ;
+    skos:prefLabel "Account AUM" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/account_raum> a skos:Concept ;
+    skos:definition "Regulatory AUM per Form ADV Item 5.F instructions." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "account_raum" ;
+    skos:prefLabel "Account RAUM" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/household_aum> a skos:Concept ;
+    skos:definition "Assets under management for a household." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "household_aum" ;
+    skos:prefLabel "Household AUM" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/market_value> a skos:Concept ;
+    skos:definition "Market value as reported by the custodian or PMS." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "market_value" ;
+    skos:prefLabel "Market value" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/net_worth> a skos:Concept ;
+    skos:definition "Household net worth." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "net_worth" ;
+    skos:prefLabel "Net worth" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type/taxable_estate_estimate> a skos:Concept ;
+    skos:definition "Estimated taxable estate." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/valuation_type> ;
+    skos:notation "taxable_estate_estimate" ;
+    skos:prefLabel "Taxable estate estimate" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_method/both> a skos:Concept ;
+    skos:definition "Both methods used." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_method> ;
+    skos:notation "both" ;
+    skos:prefLabel "Both" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_method/documentary> a skos:Concept ;
+    skos:definition "Verified using documents." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_method> ;
+    skos:notation "documentary" ;
+    skos:prefLabel "Documentary" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_method/non_documentary> a skos:Concept ;
+    skos:definition "Verified using independent sources." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_method> ;
+    skos:notation "non_documentary" ;
+    skos:prefLabel "Non-documentary" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_result/exception> a skos:Concept ;
+    skos:definition "Escalated for review." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_result> ;
+    skos:notation "exception" ;
+    skos:prefLabel "Exception" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_result/failed> a skos:Concept ;
+    skos:definition "Could not verify." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_result> ;
+    skos:notation "failed" ;
+    skos:prefLabel "Failed" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_result/pending> a skos:Concept ;
+    skos:definition "In progress." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_result> ;
+    skos:notation "pending" ;
+    skos:prefLabel "Pending" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_result/verified> a skos:Concept ;
+    skos:definition "Identity verified." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/verification_result> ;
+    skos:notation "verified" ;
+    skos:prefLabel "Verified" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/blocked> a skos:Concept ;
+    skos:definition "Waiting on something." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "blocked" ;
+    skos:prefLabel "Blocked" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/closed> a skos:Concept ;
+    skos:definition "Closed without further work." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "closed" ;
+    skos:prefLabel "Closed" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/complete> a skos:Concept ;
+    skos:definition "Done." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "complete" ;
+    skos:prefLabel "Complete" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/in_progress> a skos:Concept ;
+    skos:definition "Being worked." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "in_progress" ;
+    skos:prefLabel "In progress" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/not_applicable> a skos:Concept ;
+    skos:definition "Not needed." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "not_applicable" ;
+    skos:prefLabel "Not applicable" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/not_started> a skos:Concept ;
+    skos:definition "Not yet begun." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "not_started" ;
+    skos:prefLabel "Not started" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status/open> a skos:Concept ;
+    skos:definition "Opened, not yet in progress." ;
+    skos:inScheme <https://finopspartners.io/ontology/wdm/codes/work_status> ;
+    skos:notation "open" ;
+    skos:prefLabel "Open" .
+
+<https://finopspartners.io/ontology/wdm/reference-seeds> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/compensation>,
+        <https://finopspartners.io/ontology/wdm/engagement>,
+        <https://finopspartners.io/ontology/wdm/evidence>,
+        <https://finopspartners.io/ontology/wdm/finance>,
+        <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/governance>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/organization>,
+        <https://finopspartners.io/ontology/wdm/planning>,
+        <https://finopspartners.io/ontology/wdm/portfolio>,
+        <https://finopspartners.io/ontology/wdm/regulatory>,
+        <https://finopspartners.io/ontology/wdm/relationships>,
+        <https://finopspartners.io/ontology/wdm/revenue>,
+        <https://finopspartners.io/ontology/wdm/servicing> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/reference-seeds> ;
+    owl:versionInfo "1.0.0" .
+
+<https://finopspartners.io/ontology/wdm/codes/beneficiary_level> a skos:ConceptScheme ;
+    skos:definition "Priority of a beneficiary designation." ;
+    skos:prefLabel "Beneficiary level" .
+
+<https://finopspartners.io/ontology/wdm/codes/holding_period> a skos:ConceptScheme ;
+    dcterms:source "IRC section 1222" ;
+    skos:definition "Tax holding period of a lot." ;
+    skos:prefLabel "Holding period" .
+
+<https://finopspartners.io/ontology/wdm/codes/normal_balance> a skos:ConceptScheme ;
+    skos:definition "Side on which an account normally carries its balance." ;
+    skos:prefLabel "Normal balance" .
+
+<https://finopspartners.io/ontology/wdm/codes/period_status> a skos:ConceptScheme ;
+    skos:definition "Whether an accounting period is open for posting." ;
+    skos:prefLabel "Period status" .
+
+<https://finopspartners.io/ontology/wdm/codes/scope_inclusion> a skos:ConceptScheme ;
+    skos:definition "Whether a service is in scope." ;
+    skos:prefLabel "Scope inclusion" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_type> a skos:ConceptScheme ;
+    skos:definition "Financial statement." ;
+    skos:prefLabel "Statement type" .
+
+<https://finopspartners.io/ontology/wdm/codes/authorization_status> a skos:ConceptScheme ;
+    skos:definition "Status of a standing authorization or instruction." ;
+    skos:prefLabel "Authorization status" .
+
+<https://finopspartners.io/ontology/wdm/codes/billing_timing> a skos:ConceptScheme ;
+    skos:definition "When a fee is billed relative to the service period." ;
+    skos:prefLabel "Billing timing" .
+
+<https://finopspartners.io/ontology/wdm/codes/birth_date_precision> a skos:ConceptScheme ;
+    skos:definition "How much of a date of birth is known." ;
+    skos:prefLabel "Birth date precision" .
+
+<https://finopspartners.io/ontology/wdm/codes/calc_status> a skos:ConceptScheme ;
+    skos:definition "Approval status of a fee calculation." ;
+    skos:prefLabel "Fee calculation status" .
+
+<https://finopspartners.io/ontology/wdm/codes/converged_fee_status> a skos:ConceptScheme ;
+    skos:definition "Status of a combined-fee arrangement as the source reports it." ;
+    skos:prefLabel "Combined fee arrangement status" .
+
+<https://finopspartners.io/ontology/wdm/codes/delivery_method> a skos:ConceptScheme ;
+    skos:definition "How a disclosure was delivered." ;
+    skos:prefLabel "Delivery method" .
+
+<https://finopspartners.io/ontology/wdm/codes/digital_platform> a skos:ConceptScheme ;
+    skos:definition "Digital platform a client is enrolled in." ;
+    skos:prefLabel "Digital platform" .
+
+<https://finopspartners.io/ontology/wdm/codes/household_status> a skos:ConceptScheme ;
+    skos:definition "Status of the client relationship." ;
+    skos:prefLabel "Household status" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_source> a skos:ConceptScheme ;
+    skos:definition "Where a journal entry came from." ;
+    skos:prefLabel "Journal entry source" .
+
+<https://finopspartners.io/ontology/wdm/codes/journal_entry_state> a skos:ConceptScheme ;
+    skos:definition "State of a journal entry in the ERP." ;
+    skos:prefLabel "Journal entry state" .
+
+<https://finopspartners.io/ontology/wdm/codes/mapping_status> a skos:ConceptScheme ;
+    skos:definition "Approval status of an account mapping." ;
+    skos:prefLabel "Mapping status" .
+
+<https://finopspartners.io/ontology/wdm/codes/match_status> a skos:ConceptScheme ;
+    skos:definition "How a receipt was matched to fees or invoices." ;
+    skos:prefLabel "Cash match status" .
+
+<https://finopspartners.io/ontology/wdm/codes/model_status> a skos:ConceptScheme ;
+    skos:definition "Whether a product line is part of the core model or an extension." ;
+    skos:prefLabel "Product line model status" .
+
+<https://finopspartners.io/ontology/wdm/codes/record_status> a skos:ConceptScheme ;
+    skos:definition "Technical lifecycle of a record version in the canonical store." ;
+    skos:prefLabel "Record status" .
+
+<https://finopspartners.io/ontology/wdm/codes/retirement_status> a skos:ConceptScheme ;
+    skos:definition "Reported retirement status." ;
+    skos:prefLabel "Retirement status" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_result> a skos:ConceptScheme ;
+    skos:definition "Outcome of a screening." ;
+    skos:prefLabel "Screening result" .
+
+<https://finopspartners.io/ontology/wdm/codes/screening_type> a skos:ConceptScheme ;
+    skos:definition "Kind of party screening." ;
+    skos:prefLabel "Screening type" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_status> a skos:ConceptScheme ;
+    skos:definition "Employment or affiliation status." ;
+    skos:prefLabel "Staff status" .
+
+<https://finopspartners.io/ontology/wdm/codes/suitability_result> a skos:ConceptScheme ;
+    skos:definition "Outcome of a suitability determination." ;
+    skos:prefLabel "Suitability result" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_status> a skos:ConceptScheme ;
+    skos:definition "Tax treatment of an account." ;
+    skos:prefLabel "Tax status" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_basis> a skos:ConceptScheme ;
+    skos:definition "Asset value a fee is calculated on." ;
+    skos:prefLabel "Valuation basis" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_method> a skos:ConceptScheme ;
+    skos:definition "Customer identification method." ;
+    skos:prefLabel "Verification method" .
+
+<https://finopspartners.io/ontology/wdm/codes/access_scope> a skos:ConceptScheme ;
+    skos:definition "What an assignee can see for a household." ;
+    skos:prefLabel "Access scope" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_status> a skos:ConceptScheme ;
+    skos:definition "Status of an account at the custodian." ;
+    skos:prefLabel "Account status" .
+
+<https://finopspartners.io/ontology/wdm/codes/agreement_status> a skos:ConceptScheme ;
+    skos:definition "Status of a service agreement." ;
+    skos:prefLabel "Agreement status" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_reason> a skos:ConceptScheme ;
+    skos:definition "Why a schedule was assigned." ;
+    skos:prefLabel "Fee schedule assignment reason" .
+
+<https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> a skos:ConceptScheme ;
+    skos:definition "Vehicle that holds uninvested cash." ;
+    skos:prefLabel "Cash sweep option" .
+
+<https://finopspartners.io/ontology/wdm/codes/contact_point_type> a skos:ConceptScheme ;
+    skos:definition "Kind of contact point." ;
+    skos:prefLabel "Contact point type" .
+
+<https://finopspartners.io/ontology/wdm/codes/data_classification> a skos:ConceptScheme ;
+    dcterms:source "SOC 2 confidentiality criteria (classification is firm-defined)" ;
+    skos:definition "Confidentiality class used by downstream access controls." ;
+    skos:prefLabel "Data classification" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_availability> a skos:ConceptScheme ;
+    skos:definition "Whether evidence of a document was found." ;
+    skos:prefLabel "Document availability" .
+
+<https://finopspartners.io/ontology/wdm/codes/engagement_type> a skos:ConceptScheme ;
+    skos:definition "Kind of advisory engagement." ;
+    skos:prefLabel "Engagement type" .
+
+<https://finopspartners.io/ontology/wdm/codes/enrollment_status> a skos:ConceptScheme ;
+    skos:definition "Status of a digital enrollment." ;
+    skos:prefLabel "Enrollment status" .
+
+<https://finopspartners.io/ontology/wdm/codes/id_document_type> a skos:ConceptScheme ;
+    skos:definition "Type of identity document checked." ;
+    skos:prefLabel "ID document type" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_status> a skos:ConceptScheme ;
+    skos:definition "Status of an interaction." ;
+    skos:prefLabel "Interaction status" .
+
+<https://finopspartners.io/ontology/wdm/codes/management_status> a skos:ConceptScheme ;
+    skos:definition "The firm's management relationship to an account." ;
+    skos:prefLabel "Management status" .
+
+<https://finopspartners.io/ontology/wdm/codes/payment_method> a skos:ConceptScheme ;
+    skos:definition "How fees are collected." ;
+    skos:prefLabel "Fee payment method" .
+
+<https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> a skos:ConceptScheme ;
+    skos:definition "Kind of government tax identifier." ;
+    skos:prefLabel "Tax identifier type" .
+
+<https://finopspartners.io/ontology/wdm/codes/trust_type> a skos:ConceptScheme ;
+    skos:definition "Kind of trust." ;
+    skos:prefLabel "Trust type" .
+
+<https://finopspartners.io/ontology/wdm/codes/verification_result> a skos:ConceptScheme ;
+    skos:definition "Outcome of identity verification." ;
+    skos:prefLabel "Verification result" .
+
+<https://finopspartners.io/ontology/wdm/codes/address_purpose> a skos:ConceptScheme ;
+    skos:definition "Purpose of an address." ;
+    skos:prefLabel "Address purpose" .
+
+<https://finopspartners.io/ontology/wdm/codes/application_status> a skos:ConceptScheme ;
+    skos:definition "Status of an account application." ;
+    skos:prefLabel "Application status" .
+
+<https://finopspartners.io/ontology/wdm/codes/collection_status> a skos:ConceptScheme ;
+    skos:definition "Collection lifecycle of an invoice." ;
+    skos:prefLabel "Collection status" .
+
+<https://finopspartners.io/ontology/wdm/codes/disclosure_type> a skos:ConceptScheme ;
+    dcterms:source "SEC Form ADV, Form CRS, Regulation S-P" ;
+    skos:definition "Regulatory disclosure delivered to a client." ;
+    skos:prefLabel "Disclosure type" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_status> a skos:ConceptScheme ;
+    skos:definition "Lifecycle status of a client document." ;
+    skos:prefLabel "Document status" .
+
+<https://finopspartners.io/ontology/wdm/codes/gl_account_type> a skos:ConceptScheme ;
+    skos:definition "Type of general ledger account." ;
+    skos:prefLabel "GL account type" .
+
+<https://finopspartners.io/ontology/wdm/codes/instruction_type> a skos:ConceptScheme ;
+    skos:definition "Kind of standing money movement instruction." ;
+    skos:prefLabel "Money movement instruction type" .
+
+<https://finopspartners.io/ontology/wdm/codes/organization_entity_type> a skos:ConceptScheme ;
+    skos:definition "Legal form of an organization." ;
+    skos:prefLabel "Organization entity type" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_status> a skos:ConceptScheme ;
+    skos:definition "Status of an asset transfer." ;
+    skos:prefLabel "Transfer status" .
+
+<https://finopspartners.io/ontology/wdm/codes/advisor_action_type> a skos:ConceptScheme ;
+    skos:definition "Type of recorded advisor action." ;
+    skos:prefLabel "Advisor action type" .
+
+<https://finopspartners.io/ontology/wdm/codes/assignment_role> a skos:ConceptScheme ;
+    skos:definition "Role of an assignee on a household." ;
+    skos:prefLabel "Assignment role" .
+
+<https://finopspartners.io/ontology/wdm/codes/dimension_role> a skos:ConceptScheme ;
+    skos:definition "Attribution tag located in an ERP dimension." ;
+    skos:prefLabel "Attribution dimension" .
+
+<https://finopspartners.io/ontology/wdm/codes/employment_status> a skos:ConceptScheme ;
+    skos:definition "Reported employment status." ;
+    skos:prefLabel "Employment status" .
+
+<https://finopspartners.io/ontology/wdm/codes/frequency> a skos:ConceptScheme ;
+    skos:definition "How often something recurs." ;
+    skos:prefLabel "Frequency" .
+
+<https://finopspartners.io/ontology/wdm/codes/goal_type> a skos:ConceptScheme ;
+    skos:definition "Category of financial goal." ;
+    skos:prefLabel "Goal type" .
+
+<https://finopspartners.io/ontology/wdm/codes/marital_status> a skos:ConceptScheme ;
+    skos:definition "Reported marital status." ;
+    skos:prefLabel "Marital status" .
+
+<https://finopspartners.io/ontology/wdm/codes/member_role> a skos:ConceptScheme ;
+    skos:definition "Role of a party within a household." ;
+    skos:prefLabel "Household member role" .
+
+<https://finopspartners.io/ontology/wdm/codes/receipt_method> a skos:ConceptScheme ;
+    skos:definition "How cash arrived." ;
+    skos:prefLabel "Receipt method" .
+
+<https://finopspartners.io/ontology/wdm/codes/review_type> a skos:ConceptScheme ;
+    skos:definition "Category of planning review." ;
+    skos:prefLabel "Planning review type" .
+
+<https://finopspartners.io/ontology/wdm/codes/service_case_type> a skos:ConceptScheme ;
+    skos:definition "Category of service request." ;
+    skos:prefLabel "Service case type" .
+
+<https://finopspartners.io/ontology/wdm/codes/staff_role> a skos:ConceptScheme ;
+    skos:definition "Role of a staff member at the firm." ;
+    skos:prefLabel "Staff role" .
+
+<https://finopspartners.io/ontology/wdm/codes/statement_line_category> a skos:ConceptScheme ;
+    skos:definition "Category of a statement line." ;
+    skos:prefLabel "Statement line category" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_method> a skos:ConceptScheme ;
+    dcterms:source "NSCC ACATS" ;
+    skos:definition "How assets move between institutions." ;
+    skos:prefLabel "Transfer method" .
+
+<https://finopspartners.io/ontology/wdm/codes/valuation_type> a skos:ConceptScheme ;
+    skos:definition "Measure a valuation represents." ;
+    skos:prefLabel "Valuation type" .
+
+<https://finopspartners.io/ontology/wdm/codes/assessment_type> a skos:ConceptScheme ;
+    skos:definition "Governed type of client assessment." ;
+    skos:prefLabel "Assessment type" .
+
+<https://finopspartners.io/ontology/wdm/codes/entity_role> a skos:ConceptScheme ;
+    skos:definition "Business role of a reporting entity." ;
+    skos:prefLabel "Entity role" .
+
+<https://finopspartners.io/ontology/wdm/codes/interaction_type> a skos:ConceptScheme ;
+    skos:definition "Category of client interaction." ;
+    skos:prefLabel "Interaction type" .
+
+<https://finopspartners.io/ontology/wdm/codes/knowledge_status> a skos:ConceptScheme ;
+    skos:definition "How an asserted value is known." ;
+    skos:prefLabel "Knowledge status" .
+
+<https://finopspartners.io/ontology/wdm/codes/nigo_reason> a skos:ConceptScheme ;
+    skos:definition "Why a custodian returned an application not in good order." ;
+    skos:prefLabel "NIGO reason" .
+
+<https://finopspartners.io/ontology/wdm/codes/party_relationship_type> a skos:ConceptScheme ;
+    skos:definition "Type of relationship between two parties." ;
+    skos:prefLabel "Party relationship type" .
+
+<https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> a skos:ConceptScheme ;
+    dcterms:source "NSCC ACATS reject reasons (map custodian codes to these)" ;
+    skos:definition "Why an asset transfer was rejected." ;
+    skos:prefLabel "Transfer rejection reason" .
+
+<https://finopspartners.io/ontology/wdm/codes/work_status> a skos:ConceptScheme ;
+    skos:definition "Status of a case or a step." ;
+    skos:prefLabel "Work status" .
+
+<https://finopspartners.io/ontology/wdm/codes/account_role_type> a skos:ConceptScheme ;
+    skos:definition "Role a party holds on an account." ;
+    skos:prefLabel "Account role type" .
+
+<https://finopspartners.io/ontology/wdm/codes/opportunity_type> a skos:ConceptScheme ;
+    skos:definition "Category of candidate opportunity." ;
+    skos:prefLabel "Opportunity type" .
+
+<https://finopspartners.io/ontology/wdm/codes/accounting_event_type> a skos:ConceptScheme ;
+    skos:definition "Business event to be booked; matches posting rule event types." ;
+    skos:prefLabel "Accounting event type" .
+
+<https://finopspartners.io/ontology/wdm/codes/fee_mechanic> a skos:ConceptScheme ;
+    skos:definition "Governed calculation mechanic of a fee." ;
+    skos:prefLabel "Fee mechanic" .
+
+<https://finopspartners.io/ontology/wdm/codes/transaction_type> a skos:ConceptScheme ;
+    skos:definition "Kind of account movement." ;
+    skos:prefLabel "Transaction type" .
+
+<https://finopspartners.io/ontology/wdm/codes/life_event_type> a skos:ConceptScheme ;
+    skos:definition "Category of life event." ;
+    skos:prefLabel "Life event type" .
+
+<https://finopspartners.io/ontology/wdm/codes/adv_client_type> a skos:ConceptScheme ;
+    dcterms:source "SEC Form ADV Part 1A, Item 5.D" ;
+    skos:definition "Client category as reported in Form ADV Part 1A, Item 5.D." ;
+    skos:prefLabel "Form ADV client type" .
+
+<https://finopspartners.io/ontology/wdm/codes/registration_type> a skos:ConceptScheme ;
+    skos:definition "How an account is registered with the custodian." ;
+    skos:prefLabel "Registration type" .
+
+<https://finopspartners.io/ontology/wdm/codes/document_type> a skos:ConceptScheme ;
+    skos:definition "Governed type of client document." ;
+    skos:prefLabel "Document type" .
+

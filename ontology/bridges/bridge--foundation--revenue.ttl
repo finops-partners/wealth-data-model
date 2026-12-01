@@ -1,0 +1,64 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:adjustmentApprovedBy a owl:ObjectProperty ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range fop:StaffMember ;
+    skos:definition "Staff member who approved the fee adjustment. Required when adjustmentAmount is present and not zero. Sourced from the billing system or PMS." .
+
+fop:agreementForHousehold a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range fop:Household ;
+    skos:definition "Household receiving the agreed service." .
+
+fop:billToParty a owl:ObjectProperty ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range fop:Party ;
+    skos:definition "Party billed, when not the household client (for example a trust or business)." .
+
+fop:billingAuthorizationFor a owl:ObjectProperty ;
+    rdfs:domain fop:BillingAuthorization ;
+    rdfs:range fop:Account ;
+    skos:definition "Account the authorization applies to." .
+
+fop:billingAuthorizationSignedBy a owl:ObjectProperty ;
+    rdfs:domain fop:BillingAuthorization ;
+    rdfs:range fop:Party ;
+    skos:definition "Party who signed." .
+
+fop:calculatedForAccount a owl:ObjectProperty ;
+    rdfs:label "calculated for account" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range fop:Account ;
+    skos:definition "Account the fee is calculated for." .
+
+fop:groupOfHousehold a owl:ObjectProperty ;
+    rdfs:label "group of household" ;
+    rdfs:domain fop:BillingGroup ;
+    rdfs:range fop:Household ;
+    skos:definition "Household the billing group belongs to." ;
+    fop:rollUp "Client roll-up" .
+
+fop:inBillingGroup a owl:ObjectProperty ;
+    rdfs:label "in billing group" ;
+    rdfs:domain fop:Account ;
+    rdfs:range fop:BillingGroup ;
+    skos:definition "Billing group whose fee schedule and breakpoints apply to the account." ;
+    fop:rollUp "Client roll-up" .
+
+fop:receivedFromParty a owl:ObjectProperty ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range fop:Party ;
+    skos:definition "Party that paid: a client, a related entity or a non-client payer. For custodian fee remittances, the owners of the debited accounts; for bank receipts, the remitter resolved to a party. Unresolved payers remain exceptions, never defaulted." .
+
+<https://finopspartners.io/ontology/wdm/bridge--foundation--revenue> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/revenue> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--foundation--revenue> ;
+    owl:versionInfo "1.0.0" .
+

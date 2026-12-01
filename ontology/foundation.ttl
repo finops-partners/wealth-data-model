@@ -1,0 +1,801 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:accountDisplayName a owl:DatatypeProperty ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Display label for a financial account; not an identifier." ;
+    fop:dataSensitivity "PII" .
+
+fop:accountId a owl:DatatypeProperty ;
+    rdfs:label "account ID" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "The account number as the custodian or PMS identifies it. Held masked outside restricted views; the canonical key is canonicalId." ;
+    fop:dataSensitivity "restricted-PII" .
+
+fop:accountJurisdiction a owl:ObjectProperty ;
+    rdfs:label "account jurisdiction" ;
+    rdfs:domain fop:Account ;
+    rdfs:range fop:Jurisdiction ;
+    skos:definition "Jurisdiction whose law governs the account, such as the state for a UTMA or a non-US jurisdiction for an offshore account." .
+
+fop:accountStatus a owl:DatatypeProperty ;
+    rdfs:label "account status" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Lifecycle status of the account at the custodian. Allowed values: code set account_status. The firm's management relationship is in managementStatus." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/account_status> .
+
+fop:accountTitle a owl:DatatypeProperty ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal account title as registered with the custodian." ;
+    fop:dataSensitivity "PII" .
+
+fop:addressCity a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-provided city name." .
+
+fop:addressCountry a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-provided country code, with governed coding scheme." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/country> .
+
+fop:addressLine1 a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Street address line 1." ;
+    fop:dataSensitivity "PII" .
+
+fop:addressLine2 a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Street address line 2." ;
+    fop:dataSensitivity "PII" .
+
+fop:addressOf a owl:ObjectProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Party or account the address belongs to." ;
+    fop:allowedRangeClass fop:Account,
+        fop:Party .
+
+fop:addressPurpose a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Purpose such as mailing or residence; not a tax conclusion." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/address_purpose> .
+
+fop:addressRegion a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-provided state or region code; country must be separately qualified." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/country_subdivision> .
+
+fop:advClientType a owl:DatatypeProperty ;
+    rdfs:label "ADV client type" ;
+    rdfs:domain fop:Party ;
+    rdfs:range xsd:string ;
+    skos:definition "Form ADV Item 5.D category. Allowed values: code set adv_client_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/adv_client_type> .
+
+fop:advisorId a owl:DatatypeProperty ;
+    rdfs:label "advisor ID" ;
+    rdfs:domain fop:Advisor ;
+    rdfs:range xsd:string ;
+    skos:definition "The firm's identifier for the advisor, unique within the firm." .
+
+fop:advisorStatus a owl:DatatypeProperty ;
+    rdfs:label "advisor status" ;
+    rdfs:domain fop:Advisor ;
+    rdfs:range xsd:string ;
+    skos:definition "Employment or affiliation status of the advisor. Allowed values: code set staff_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/staff_status> .
+
+fop:amountCurrency a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:string ;
+    skos:definition "Default currency of the monetary attributes on this record, as an ISO 4217 code. Precedence: an attribute's own currency field wins, then this, then the account's baseCurrency." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/currency> .
+
+fop:assertedDatatype a owl:DatatypeProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range xsd:anyURI ;
+    skos:definition "Datatype of the asserted lexical value." .
+
+fop:assertedProperty a owl:DatatypeProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range xsd:anyURI ;
+    skos:definition "IRI of the property whose value is asserted." .
+
+fop:assertedValue a owl:DatatypeProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range xsd:string ;
+    skos:definition "Lossless lexical assertion value; datatype and unit must accompany numeric or temporal assertions." .
+
+fop:assertionMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range xsd:string ;
+    skos:definition "Method and version that produced the assertion, including rule or model version when applicable. Free text." .
+
+fop:assertionSubject a owl:ObjectProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Record about which the assertion is made." .
+
+fop:baseCurrency a owl:DatatypeProperty ;
+    rdfs:label "base currency" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Currency the account is valued and reported in, as an ISO 4217 code." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/currency> .
+
+fop:beneficiaryDesignationLevel a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountRole ;
+    rdfs:range xsd:string ;
+    skos:definition "Priority of a beneficiary designation. Allowed values: code set beneficiary_level." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/beneficiary_level> .
+
+fop:beneficiaryShare a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountRole ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Beneficiary's share of the account, as a fraction from 0 to 1." .
+
+fop:birthDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:date ;
+    skos:definition "Full verified date of birth. Restricted personal data; birthYear remains for partial sources." ;
+    fop:dataSensitivity "restricted-PII" .
+
+fop:birthDatePrecision a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Precision of birth information such as year or full-date." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/birth_date_precision> .
+
+fop:birthYear a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:gYear ;
+    skos:definition "Known birth year only; do not manufacture month/day." ;
+    fop:dataSensitivity "PII" .
+
+fop:canonicalId a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:string ;
+    skos:definition "Opaque identifier for the canonical record, assigned in the client's environment and unique across the deployment. Source identifiers are kept separately in SourceIdentifier." .
+
+fop:cashSweepOption a owl:DatatypeProperty ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Cash sweep vehicle or program the account uses. Allowed values: code set cash_sweep_option." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/cash_sweep_option> .
+
+fop:citizenshipCountry a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "ISO 3166 country of citizenship." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/country> ;
+    fop:dataSensitivity "PII" .
+
+fop:closeDate a owl:DatatypeProperty ;
+    rdfs:label "close date" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the custodian closed the account. Empty while the account is open." .
+
+fop:contactPointOf a owl:ObjectProperty ;
+    rdfs:domain fop:ContactPoint ;
+    rdfs:range fop:Party ;
+    skos:definition "Party reached through this contact point." .
+
+fop:contactPointType a owl:DatatypeProperty ;
+    rdfs:domain fop:ContactPoint ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of contact point. Allowed values: code set contact_point_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/contact_point_type> .
+
+fop:contactPointValue a owl:DatatypeProperty ;
+    rdfs:domain fop:ContactPoint ;
+    rdfs:range xsd:string ;
+    skos:definition "The address or number. Personal data." ;
+    fop:dataSensitivity "PII" .
+
+fop:crdNumber a owl:DatatypeProperty ;
+    rdfs:label "CRD number" ;
+    rdfs:domain fop:Advisor ;
+    rdfs:range xsd:string ;
+    skos:definition "FINRA Central Registration Depository number of the advisor's investment adviser representative registration." .
+
+fop:custodianCode a owl:DatatypeProperty ;
+    rdfs:label "custodian code" ;
+    rdfs:domain fop:Custodian ;
+    rdfs:range xsd:string ;
+    skos:definition "Short code identifying the custodian, such as SCHW or FIDO, governed by a code list." .
+
+fop:dataClassification a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:string ;
+    skos:definition "Highest confidentiality class of the record, computed from the control categories of the record's own elements; never set by hand." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/data_classification> .
+
+fop:domiciledIn a owl:ObjectProperty ;
+    rdfs:label "domiciled in" ;
+    rdfs:domain fop:Party ;
+    rdfs:range fop:Jurisdiction ;
+    skos:definition "Client domicile." .
+
+fop:employerName a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Current employer as reported." ;
+    fop:dataSensitivity "PII" .
+
+fop:formationDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Organization ;
+    rdfs:range xsd:date ;
+    skos:definition "Date of formation." .
+
+fop:formationJurisdiction a owl:ObjectProperty ;
+    rdfs:domain fop:Organization ;
+    rdfs:range fop:Jurisdiction ;
+    skos:definition "Jurisdiction of formation." .
+
+fop:hasSourceEvidence a owl:ObjectProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range fop:SourceRecord ;
+    skos:definition "Source evidence supporting the record or field-level assertion." .
+
+fop:heldAtCustodian a owl:ObjectProperty ;
+    rdfs:label "held at custodian" ;
+    rdfs:domain fop:Account ;
+    rdfs:range fop:Custodian ;
+    skos:definition "Qualified custodian that holds the account's assets." .
+
+fop:householdId a owl:DatatypeProperty ;
+    rdfs:label "household ID" ;
+    rdfs:domain fop:Household ;
+    rdfs:range xsd:string ;
+    skos:definition "The firm's identifier for the household, unique within the firm." .
+
+fop:householdName a owl:DatatypeProperty ;
+    rdfs:label "household name" ;
+    rdfs:domain fop:Household ;
+    rdfs:range xsd:string ;
+    skos:definition "Display name of the household, such as the Smith Family. Not an identifier." ;
+    fop:dataSensitivity "PII" .
+
+fop:householdStatus a owl:DatatypeProperty ;
+    rdfs:label "household status" ;
+    rdfs:domain fop:Household ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the relationship. Allowed values: code set household_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/household_status> .
+
+fop:identifiesRecord a owl:ObjectProperty ;
+    rdfs:domain fop:SourceIdentifier ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Canonical record associated with this qualified source identifier." .
+
+fop:inScenario a owl:ObjectProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range fop:Scenario ;
+    skos:definition "Scenario context; absence does not establish that data is observed." .
+
+fop:isDiscretionary a owl:DatatypeProperty ;
+    rdfs:label "is discretionary" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:boolean ;
+    skos:definition "True when the firm has discretionary authority to trade the account. Drives the discretionary / non-discretionary split of regulatory AUM." .
+
+fop:isPrimaryContactPoint a owl:DatatypeProperty ;
+    rdfs:domain fop:ContactPoint ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Preferred contact point of this type." .
+
+fop:isPrimaryMember a owl:DatatypeProperty ;
+    rdfs:domain fop:HouseholdMembership ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Whether this member is the household's primary contact for the membership period. At most one current primary per household is a starter rule, not a global constraint." .
+
+fop:isRAUMEligible a owl:DatatypeProperty ;
+    rdfs:label "is RAUM eligible" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:boolean ;
+    skos:definition "True when the account receives continuous and regular supervisory or management services, so it counts toward regulatory AUM (Form ADV Item 5.F)." .
+
+fop:jurisdictionCode a owl:DatatypeProperty ;
+    rdfs:label "jurisdiction code" ;
+    rdfs:domain fop:Jurisdiction ;
+    rdfs:range xsd:string ;
+    skos:definition "ISO 3166 country or US state code." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/jurisdiction> .
+
+fop:knowledgeStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:Assertion ;
+    rdfs:range xsd:string ;
+    skos:definition "How an asserted value is known. Allowed values: code set knowledge_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/knowledge_status> .
+
+fop:legalFamilyName a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal family name as on government ID." ;
+    fop:dataSensitivity "PII" .
+
+fop:legalGivenName a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal given name as on government ID." ;
+    fop:dataSensitivity "PII" .
+
+fop:legalMiddleName a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal middle name(s)." ;
+    fop:dataSensitivity "PII" .
+
+fop:managementStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Whether and how the firm manages the account. Allowed values: code set management_status. Distinct from the custodian's accountStatus." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/management_status> .
+
+fop:memberOfHousehold a owl:ObjectProperty ;
+    rdfs:label "member of household" ;
+    rdfs:domain fop:Party ;
+    rdfs:range fop:Household ;
+    skos:definition "Household the party currently belongs to. A derived view of the current HouseholdMembership, not a separate source of truth." ;
+    fop:derivedView "HouseholdMembership: the membership current today" ;
+    fop:rollUp "Client roll-up" .
+
+fop:memberRole a owl:DatatypeProperty ;
+    rdfs:domain fop:HouseholdMembership ;
+    rdfs:range xsd:string ;
+    skos:definition "Role of the party in this household for this membership period, from a governed list. Allowed values: code set member_role. A role in the household is not a role on any account and confers no authority." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/member_role> .
+
+fop:membershipHousehold a owl:ObjectProperty ;
+    rdfs:domain fop:HouseholdMembership ;
+    rdfs:range fop:Household ;
+    skos:definition "Household in which membership applies." .
+
+fop:membershipParty a owl:ObjectProperty ;
+    rdfs:domain fop:HouseholdMembership ;
+    rdfs:range fop:Party ;
+    skos:definition "Party participating in a household membership." .
+
+fop:nameSuffix a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Suffix such as Jr. or III." ;
+    fop:dataSensitivity "PII" .
+
+fop:observationEnd a owl:DatatypeProperty ;
+    rdfs:domain fop:ObservationPeriod ;
+    rdfs:range xsd:date ;
+    skos:definition "Last date of the observation interval, inclusive." .
+
+fop:observationPeriodLabel a owl:DatatypeProperty ;
+    rdfs:domain fop:ObservationPeriod ;
+    rdfs:range xsd:string ;
+    skos:definition "Source observation period label such as 2025-Q3." .
+
+fop:observationStart a owl:DatatypeProperty ;
+    rdfs:domain fop:ObservationPeriod ;
+    rdfs:range xsd:date ;
+    skos:definition "Inclusive first date of the observation interval." .
+
+fop:observedInPeriod a owl:ObjectProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range fop:ObservationPeriod ;
+    skos:definition "Observation interval of this record version." .
+
+fop:occupation a owl:DatatypeProperty ;
+    rdfs:domain fop:Person ;
+    rdfs:range xsd:string ;
+    skos:definition "Occupation as reported." ;
+    fop:dataSensitivity "PII" .
+
+fop:openDate a owl:DatatypeProperty ;
+    rdfs:label "open date" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the custodian opened the account." .
+
+fop:organizationEntityType a owl:DatatypeProperty ;
+    rdfs:domain fop:Organization ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal form of the organization. Allowed values: code set organization_entity_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/organization_entity_type> .
+
+fop:organizationLegalName a owl:DatatypeProperty ;
+    rdfs:domain fop:Organization ;
+    rdfs:range xsd:string ;
+    skos:definition "Registered legal name." .
+
+fop:partyId a owl:DatatypeProperty ;
+    rdfs:label "party ID" ;
+    rdfs:domain fop:Party ;
+    rdfs:range xsd:string ;
+    skos:definition "The firm's identifier for the party, unique within the firm." .
+
+fop:partyName a owl:DatatypeProperty ;
+    rdfs:label "party name" ;
+    rdfs:domain fop:Party ;
+    rdfs:range xsd:string ;
+    skos:definition "Display name of the party. For a person, the full name; for a trust or organization, its legal name. Not an identifier." ;
+    fop:dataSensitivity "PII" .
+
+fop:partyRelationshipType a owl:DatatypeProperty ;
+    rdfs:domain fop:PartyRelationship ;
+    rdfs:range xsd:string ;
+    skos:definition "Type of relationship. Allowed values: code set party_relationship_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/party_relationship_type> .
+
+fop:postalCode a owl:DatatypeProperty ;
+    rdfs:domain fop:Address ;
+    rdfs:range xsd:string ;
+    skos:definition "Postal or ZIP code." ;
+    fop:dataSensitivity "PII" .
+
+fop:recordStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:string ;
+    skos:definition "Technical lifecycle status of this record version in the canonical store. Allowed values: code set record_status. Business status is held in each class's own status attribute." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/record_status> .
+
+fop:recordedAt a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Time this record version was recorded; historical versions must not be silently overwritten." .
+
+fop:registrationType a owl:DatatypeProperty ;
+    rdfs:label "registration type" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "How the account is registered with the custodian. Allowed values: code set registration_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/registration_type> .
+
+fop:relationshipFromParty a owl:ObjectProperty ;
+    rdfs:domain fop:PartyRelationship ;
+    rdfs:range fop:Party ;
+    skos:definition "Party who designates or holds the relationship." .
+
+fop:relationshipToParty a owl:ObjectProperty ;
+    rdfs:domain fop:PartyRelationship ;
+    rdfs:range fop:Party ;
+    skos:definition "Related party, such as the trusted contact." .
+
+fop:roleOnAccount a owl:ObjectProperty ;
+    rdfs:label "role on account" ;
+    rdfs:domain fop:AccountRole ;
+    rdfs:range fop:Account ;
+    skos:definition "Account on which the party holds the role." .
+
+fop:rolePlayedBy a owl:ObjectProperty ;
+    rdfs:label "role played by" ;
+    rdfs:domain fop:AccountRole ;
+    rdfs:range fop:Party ;
+    skos:definition "Party that holds the role on the account." .
+
+fop:roleType a owl:DatatypeProperty ;
+    rdfs:label "role type" ;
+    rdfs:domain fop:AccountRole ;
+    rdfs:range xsd:string ;
+    skos:definition "Role a party holds on an account. Allowed values: code set account_role_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/account_role_type> .
+
+fop:sourceLocator a owl:DatatypeProperty ;
+    rdfs:domain fop:SourceRecord ;
+    rdfs:range xsd:string ;
+    skos:definition "Source record locator or evidence reference; do not embed credentials." .
+
+fop:sourceObjectType a owl:DatatypeProperty ;
+    rdfs:domain fop:SourceIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Source object type or export table qualifying the source identifier." .
+
+fop:sourceSystemId a owl:DatatypeProperty ;
+    rdfs:domain fop:SourceIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Identifier of the application or feed the identifier came from." .
+
+fop:sourceTenantId a owl:DatatypeProperty ;
+    rdfs:domain fop:SourceIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Source tenant or firm boundary qualifying the source identifier." .
+
+fop:sourceValue a owl:DatatypeProperty ;
+    rdfs:domain fop:SourceIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Original identifier represented as a string without losing leading zeros." .
+
+fop:staffRole a owl:DatatypeProperty ;
+    rdfs:domain fop:StaffMember ;
+    rdfs:range xsd:string ;
+    skos:definition "Role of the staff member at the firm. Allowed values: code set staff_role." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/staff_role> .
+
+fop:taxIdentifierIssuingCountry a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "ISO 3166 issuing country." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/country> .
+
+fop:taxIdentifierLast4 a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Last four digits of the identifier, for matching and display." ;
+    fop:dataSensitivity "PII" .
+
+fop:taxIdentifierOf a owl:ObjectProperty ;
+    rdfs:domain fop:TaxIdentifier ;
+    rdfs:range fop:Party ;
+    skos:definition "Party identified." .
+
+fop:taxIdentifierType a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of tax identifier. Allowed values: code set tax_identifier_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/tax_identifier_type> .
+
+fop:taxIdentifierValue a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxIdentifier ;
+    rdfs:range xsd:string ;
+    skos:definition "Full identifier. Restricted personal data." ;
+    fop:dataSensitivity "restricted-PII" .
+
+fop:taxStatus a owl:DatatypeProperty ;
+    rdfs:label "tax status" ;
+    rdfs:domain fop:Account ;
+    rdfs:range xsd:string ;
+    skos:definition "Tax treatment of the account. Allowed values: code set tax_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/tax_status> .
+
+fop:trustEstablishedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Trust ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the trust was established." .
+
+fop:trustGoverningJurisdiction a owl:ObjectProperty ;
+    rdfs:domain fop:Trust ;
+    rdfs:range fop:Jurisdiction ;
+    skos:definition "Governing law of the trust." .
+
+fop:trustName a owl:DatatypeProperty ;
+    rdfs:domain fop:Trust ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal name of the trust." ;
+    fop:dataSensitivity "PII" .
+
+fop:trustType a owl:DatatypeProperty ;
+    rdfs:domain fop:Trust ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of trust. Allowed values: code set trust_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/trust_type> .
+
+fop:validFrom a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Inclusive start of real-world validity; distinct from when recorded." .
+
+fop:validTo a owl:DatatypeProperty ;
+    rdfs:domain fop:CanonicalRecord ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "Exclusive end of validity, if known; must follow validFrom." .
+
+<https://finopspartners.io/ontology/wdm/foundation> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/foundation> ;
+    owl:versionInfo "1.0.0" .
+
+fop:Scenario a owl:Class ;
+    rdfs:label "Scenario" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Explicit context for hypothetical or modeled facts; excluded from actuals unless specifically requested." ;
+    fop:elementKind "provenance" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:Custodian a owl:Class ;
+    rdfs:label "Custodian" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Organization ;
+    skos:definition "The qualified custodian holding the account assets and, for debited fees, remitting the fee." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM,
+        fop:SECCompliance ;
+    fop:sensitivity "Reference" ;
+    fop:tier "Reference" .
+
+fop:SourceRecord a owl:Class ;
+    rdfs:label "Source Record" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Evidence of a source observation or extraction, including source locator and recorded time; content access is governed externally." ;
+    fop:elementKind "provenance" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:StaffMember a owl:Class ;
+    rdfs:label "Staff Member" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Person ;
+    skos:definition "A person employed or contracted by the firm, whether or not they advise clients: advisors, operations, compliance and service staff." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:Advisor a owl:Class ;
+    rdfs:label "Advisor" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Person,
+        fop:StaffMember ;
+    skos:definition "A firm employee or affiliated adviser credited with account revenue and paid under a compensation plan." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "1 Client" .
+
+fop:PartyRelationship a owl:Class ;
+    rdfs:label "Party Relationship" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A typed, time-bounded relationship between two parties, such as spouse, trusted contact, attorney or accountant. It confers no account authority." ;
+    fop:elementKind "relationship" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:ContactPoint a owl:Class ;
+    rdfs:label "Contact Point" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A way to reach a party, such as an email address or phone number, with type and primary flag. Contact values are personal data." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "validFrom" .
+
+fop:HouseholdMembership a owl:Class ;
+    rdfs:label "Household Membership" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Time-bounded membership of a party in a household. Membership confers neither legal ownership nor authority." ;
+    fop:elementKind "relationship" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:ObservationPeriod a owl:Class ;
+    rdfs:label "Observation Period" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Interval for an observation or billing source extract; separate from a general-ledger accounting period." ;
+    fop:elementKind "reference" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:Trust a owl:Class ;
+    rdfs:label "Trust" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Party ;
+    skos:definition "A trust or estate acting as a client or account owner." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+
+fop:AccountRole a owl:Class ;
+    rdfs:label "Account role" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Links a party to an account in a stated role: owner, joint owner, trustee, beneficiary, grantor or authorized agent." ;
+    fop:elementKind "relationship" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM,
+        fop:SECCompliance ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+
+fop:Household a owl:Class ;
+    rdfs:label "Household" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "The relationship unit: parties served together. Top of the client roll-up and the usual basis for fee breakpoint aggregation." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+
+fop:Jurisdiction a owl:Class ;
+    rdfs:label "Jurisdiction" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Country or US state. Used for client domicile, account jurisdiction and entity registration." ;
+    fop:elementKind "reference" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM ;
+    fop:sensitivity "Reference" ;
+    fop:tier "Reference" .
+
+fop:Organization a owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Party ;
+    skos:definition "A non-natural party other than a trust: corporation, partnership, foundation, charity or retirement plan." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "1 Client" .
+
+fop:SourceIdentifier a owl:Class ;
+    rdfs:label "Source Identifier" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Identifier qualified by source system, tenant and source object type, linked to one canonical record. Ambiguous matches require review." ;
+    fop:elementKind "identifier" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:TaxIdentifier a owl:Class ;
+    rdfs:label "Tax Identifier" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A government tax identifier of a party (SSN, ITIN, EIN or foreign TIN). The full value is restricted personal data; the last four digits support matching." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "validFrom" .
+
+fop:Assertion a owl:Class ;
+    rdfs:label "Assertion" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A field-level assertion about a record, with source, knowledge status, method and time. Multiple conflicting assertions may coexist." ;
+    fop:elementKind "provenance" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:Address a owl:Class ;
+    rdfs:label "Address" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "An address of a specified record, with purpose and valid time. An address does not establish legal domicile or tax jurisdiction." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "validFrom" .
+
+fop:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf fop:CanonicalRecord,
+        fop:Party ;
+    skos:definition "A natural person." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+
+fop:Party a owl:Class ;
+    rdfs:label "Party" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Any person, trust or organization the firm serves or deals with. Carries the Form ADV client type." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM,
+        fop:ManagementReporting,
+        fop:SECCompliance ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+
+fop:Account a owl:Class ;
+    rdfs:label "Account" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "An advisory account held at a custodian. Advised by one SEC registrant for regulatory AUM. The lowest grain for billing and positions." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:FormADV_RAUM,
+        fop:IncomeStatement,
+        fop:ManagementReporting,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "1 Client" .
+
+fop:CanonicalRecord a owl:Class ;
+    rdfs:label "Canonical Record" ;
+    skos:definition "Identifiable record with provenance and time metadata. Logical record identity does not imply real-world identity equivalence." ;
+    fop:elementKind "abstract" ;
+    fop:modelMaturity "proposed extension" .
+

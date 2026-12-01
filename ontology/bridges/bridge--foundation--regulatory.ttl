@@ -1,0 +1,44 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:disclosureDeliveredTo a owl:ObjectProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range fop:Party ;
+    skos:definition "Recipient." .
+
+fop:idIssuingJurisdiction a owl:ObjectProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range fop:Jurisdiction ;
+    skos:definition "Issuing jurisdiction of the ID document." .
+
+fop:screenedParty a owl:ObjectProperty ;
+    rdfs:domain fop:ScreeningResult ;
+    rdfs:range fop:Party ;
+    skos:definition "Party screened." .
+
+fop:suitabilityApprovedBy a owl:ObjectProperty ;
+    rdfs:domain fop:SuitabilityDetermination ;
+    rdfs:range fop:StaffMember ;
+    skos:definition "Advisor or supervisor who approved the determination." .
+
+fop:suitabilityForAccount a owl:ObjectProperty ;
+    rdfs:domain fop:SuitabilityDetermination ;
+    rdfs:range fop:Account ;
+    skos:definition "Account assessed." .
+
+fop:verificationOfParty a owl:ObjectProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range fop:Party ;
+    skos:definition "Party verified." .
+
+<https://finopspartners.io/ontology/wdm/bridge--foundation--regulatory> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/regulatory> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--foundation--regulatory> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,31 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:agreementProductLine a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range fop:ProductLine ;
+    skos:definition "Product line of the service agreement." .
+
+fop:eventEntity a owl:ObjectProperty ;
+    rdfs:label "event entity" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity that books the event: the entity that owns the fee schedule's product line." .
+
+fop:forProductLine a owl:ObjectProperty ;
+    rdfs:label "for product line" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range fop:ProductLine ;
+    skos:definition "The service the fee is charged for. Determines the booking entity." .
+
+<https://finopspartners.io/ontology/wdm/bridge--organization--revenue> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/organization>,
+        <https://finopspartners.io/ontology/wdm/revenue> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--organization--revenue> ;
+    owl:versionInfo "1.0.0" .
+

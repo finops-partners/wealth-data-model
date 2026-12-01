@@ -1,0 +1,32 @@
+[
+  {
+    "id": "PB-01",
+    "name": "Advisor Services",
+    "outcome": "Prepare advisors to deepen relationships, identify supported opportunities and follow through.",
+    "status": "proposed thematic catalog"
+  },
+  {
+    "id": "PB-02",
+    "name": "Revenue Operations",
+    "outcome": "Make billing, collections, revenue attribution and compensation explainable and reconcilable.",
+    "status": "proposed thematic catalog"
+  },
+  {
+    "id": "PB-03",
+    "name": "Client Onboarding and Records",
+    "outcome": "Take a new client from signed engagement to a funded, invested, oriented relationship with reusable client data, and resolve service exceptions.",
+    "status": "proposed thematic catalog"
+  },
+  {
+    "id": "PB-04",
+    "name": "Finance and Reporting",
+    "outcome": "Connect revenue events to financial results and management measures.",
+    "status": "proposed thematic catalog"
+  },
+  {
+    "id": "PB-05",
+    "name": "Risk and Supervision",
+    "outcome": "Provide evidence and review inputs for supervised processes; later module depth.",
+    "status": "proposed thematic catalog"
+  }
+]

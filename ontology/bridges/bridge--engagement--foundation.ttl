@@ -1,0 +1,54 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:actionAffects a owl:ObjectProperty ;
+    rdfs:domain fop:AdvisorAction ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Subject affected by the advisor action." .
+
+fop:actionByAdvisor a owl:ObjectProperty ;
+    rdfs:domain fop:AdvisorAction ;
+    rdfs:range fop:Advisor ;
+    skos:definition "Advisor to whom the recorded action is attributed." .
+
+fop:caseFor a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceCase ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Subject of a service case." .
+
+fop:enrollmentForParty a owl:ObjectProperty ;
+    rdfs:domain fop:DigitalAccessEnrollment ;
+    rdfs:range fop:Party ;
+    skos:definition "Party enrolled." .
+
+fop:interactionWith a owl:ObjectProperty ;
+    rdfs:domain fop:Interaction ;
+    rdfs:range fop:Party ;
+    skos:definition "Party participating in an interaction; roles require additional qualification." .
+
+fop:milestoneAssignedTo a owl:ObjectProperty ;
+    rdfs:domain fop:CaseMilestone ;
+    rdfs:range fop:StaffMember ;
+    skos:definition "Staff member responsible for completing the step." .
+
+fop:opportunityFor a owl:ObjectProperty ;
+    rdfs:domain fop:Opportunity ;
+    rdfs:range fop:CanonicalRecord ;
+    skos:definition "Subject of a candidate opportunity." .
+
+fop:servicePlanForHousehold a owl:ObjectProperty ;
+    rdfs:domain fop:ServicePlan ;
+    rdfs:range fop:Household ;
+    skos:definition "Household served. A household has one service plan at a time, so household plus validFrom identifies the plan." .
+
+<https://finopspartners.io/ontology/wdm/bridge--engagement--foundation> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/engagement>,
+        <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--engagement--foundation> ;
+    owl:versionInfo "1.0.0" .
+

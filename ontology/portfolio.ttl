@@ -1,0 +1,293 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:allocationAssetClass a owl:ObjectProperty ;
+    rdfs:domain fop:TargetAllocation ;
+    rdfs:range fop:AssetClass ;
+    skos:definition "Asset class targeted." .
+
+fop:asOfDate a owl:DatatypeProperty ;
+    rdfs:label "as-of date" ;
+    rdfs:domain fop:Position ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the holding is reported as of." .
+
+fop:assetClassName a owl:DatatypeProperty ;
+    rdfs:label "asset class name" ;
+    rdfs:domain fop:AssetClass ;
+    rdfs:range xsd:string ;
+    skos:definition "Firm name of the asset class, such as US large cap equity or core fixed income." .
+
+fop:classificationValue a owl:DatatypeProperty ;
+    rdfs:domain fop:HoldingClassification ;
+    rdfs:range xsd:string ;
+    skos:definition "Source product or registration label; not a security master identity." .
+
+fop:cusip a owl:DatatypeProperty ;
+    rdfs:label "CUSIP" ;
+    rdfs:domain fop:Security ;
+    rdfs:range xsd:string ;
+    skos:definition "9-character CUSIP identifier of the security." .
+
+fop:figi a owl:DatatypeProperty ;
+    rdfs:label "FIGI" ;
+    rdfs:domain fop:Security ;
+    rdfs:range xsd:string ;
+    skos:definition "12-character Financial Instrument Global Identifier of the security." .
+
+fop:inAssetClass a owl:ObjectProperty ;
+    rdfs:label "in asset class" ;
+    rdfs:domain fop:Security ;
+    rdfs:range fop:AssetClass ;
+    skos:definition "Asset class the security rolls up to for reporting." ;
+    fop:rollUp "Product roll-up" .
+
+fop:inKindTransferEligible a owl:DatatypeProperty ;
+    rdfs:domain fop:Position ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Whether the holding can transfer in kind." .
+
+fop:isin a owl:DatatypeProperty ;
+    rdfs:label "ISIN" ;
+    rdfs:domain fop:Security ;
+    rdfs:range xsd:string ;
+    skos:definition "12-character ISIN of the security." .
+
+fop:lotAcquisitionDate a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range xsd:date ;
+    skos:definition "Acquisition date of the lot." .
+
+fop:lotCostBasis a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Cost basis of the lot." .
+
+fop:lotHoldingPeriod a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range xsd:string ;
+    skos:definition "Holding period of the lot for tax purposes. Allowed values: code set holding_period." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/holding_period> .
+
+fop:lotOfPosition a owl:ObjectProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range fop:Position ;
+    skos:definition "Position the lot belongs to." .
+
+fop:lotQuantity a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Quantity in the lot." .
+
+fop:lotUnrealizedGainLoss a owl:DatatypeProperty ;
+    rdfs:domain fop:TaxLot ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Unrealized gain or loss on the lot as of the position date, as the custodian or PMS reports it. The model may recompute it (lot market value minus cost basis) as a check." .
+
+fop:marketValue a owl:DatatypeProperty ;
+    rdfs:label "market value" ;
+    rdfs:domain fop:Position ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Market value of the holding as of the position date, in the account's base currency, as the custodian or PMS reports it." .
+
+fop:maxWeight a owl:DatatypeProperty ;
+    rdfs:domain fop:TargetAllocation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Highest allowed weight of the asset class before rebalancing, as a fraction from 0 to 1." .
+
+fop:minWeight a owl:DatatypeProperty ;
+    rdfs:domain fop:TargetAllocation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Lowest allowed weight of the asset class before rebalancing, as a fraction from 0 to 1." .
+
+fop:positionInSecurity a owl:ObjectProperty ;
+    rdfs:label "position in security" ;
+    rdfs:domain fop:Position ;
+    rdfs:range fop:Security ;
+    skos:definition "Security held." .
+
+fop:quantity a owl:DatatypeProperty ;
+    rdfs:label "quantity" ;
+    rdfs:domain fop:Position ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Number of shares or units held as of the date." .
+
+fop:securityName a owl:DatatypeProperty ;
+    rdfs:label "security name" ;
+    rdfs:domain fop:Security ;
+    rdfs:range xsd:string ;
+    skos:definition "Name or description of the security as the PMS reports it." .
+
+fop:strategyCode a owl:DatatypeProperty ;
+    rdfs:label "strategy code" ;
+    rdfs:domain fop:Strategy ;
+    rdfs:range xsd:string ;
+    skos:definition "The PMS code for the strategy or model." .
+
+fop:strategyName a owl:DatatypeProperty ;
+    rdfs:label "strategy name" ;
+    rdfs:domain fop:Strategy ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the strategy or model." .
+
+fop:targetWeight a owl:DatatypeProperty ;
+    rdfs:domain fop:TargetAllocation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Target weight of the asset class, as a fraction from 0 to 1." .
+
+fop:tradeDate a owl:DatatypeProperty ;
+    rdfs:label "trade date" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the transaction was executed or, for non-trade movements, the date it was effective in the account." .
+
+fop:transactionAmount a owl:DatatypeProperty ;
+    rdfs:label "transaction amount" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Net amount of the transaction in the account's base currency. Sign convention: positive for money into the account, negative for money out." .
+
+fop:transactionId a owl:DatatypeProperty ;
+    rdfs:label "transaction ID" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range xsd:string ;
+    skos:definition "The custodian's or PMS's identifier for the transaction." .
+
+fop:transactionInSecurity a owl:ObjectProperty ;
+    rdfs:label "transaction in security" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range fop:Security ;
+    skos:definition "Security traded or paying income. Empty for cash-only movements." .
+
+fop:transactionType a owl:DatatypeProperty ;
+    rdfs:label "transaction type" ;
+    rdfs:domain fop:Transaction ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of movement. Allowed values: code set transaction_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/transaction_type> .
+
+fop:valuationAmount a owl:DatatypeProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Monetary value measured, in whole currency units of valuationCurrency." .
+
+fop:valuationCurrency a owl:DatatypeProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range xsd:string ;
+    skos:definition "ISO 4217 currency supplied or confirmed by source; never infer from a dollar symbol alone." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/currency> .
+
+fop:valuationDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range xsd:date ;
+    skos:definition "As-of date of the valuation." .
+
+fop:valuationMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range xsd:string ;
+    skos:definition "Inclusion policy and aggregation rule behind the value, with its version, such as the firm AUM policy v3. Free text. The measure itself is in valuationType." .
+
+fop:valuationType a owl:DatatypeProperty ;
+    rdfs:domain fop:Valuation ;
+    rdfs:range xsd:string ;
+    skos:definition "Governed measure type such as account_aum, household_aum, net_worth or taxable_estate_estimate." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/valuation_type> .
+
+<https://finopspartners.io/ontology/wdm/portfolio> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/portfolio> ;
+    owl:versionInfo "1.0.0" .
+
+fop:HoldingClassification a owl:Class ;
+    rdfs:label "Holding Classification" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Source-reported product or registration classification, retained without inventing securities, positions or balances." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "recordedAt" .
+
+fop:Strategy a owl:Class ;
+    rdfs:label "Strategy" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "The investment strategy or model an account follows. Links accounts to a product line." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "1 Client" .
+
+fop:AssetClass a owl:Class ;
+    rdfs:label "Asset class" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Firm-defined asset class for security roll-up." ;
+    fop:elementKind "reference" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:ManagementReporting ;
+    fop:sensitivity "Reference" ;
+    fop:tier "Reference" .
+
+fop:TargetAllocation a owl:Class ;
+    rdfs:label "Target Allocation" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Target weight for an asset class within a strategy, model portfolio or account, with optional tolerance bands." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "validFrom" .
+
+fop:Transaction a owl:Class ;
+    rdfs:label "Transaction" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A movement in an account: contribution, withdrawal, trade, income or fee debit. Source of flows and of custodian fee debits." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Collect" ;
+    fop:recordTimeAnchor "tradeDate" ;
+    fop:requiredBy fop:ManagementReporting,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "1 Client" .
+
+fop:Valuation a owl:Class ;
+    rdfs:label "Valuation" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Dated monetary measure of a record with currency, methodology, scope and measure type. AUM, RAUM, net worth and market value are not interchangeable." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "valuationDate" .
+
+fop:Position a owl:Class ;
+    rdfs:label "Position" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Holding of a security in an account as of a date. Source of billable value and RAUM." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:recordTimeAnchor "asOfDate" ;
+    fop:requiredBy fop:FormADV_RAUM,
+        fop:ManagementReporting ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "1 Client" .
+
+fop:TaxLot a owl:Class ;
+    rdfs:label "Tax Lot" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A tax lot of a position with acquisition date, quantity and cost basis, used for tax-aware transition and gain analysis." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "lotAcquisitionDate" .
+
+fop:Security a owl:Class ;
+    rdfs:label "Security" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A financial instrument held in an account, identified by CUSIP, ISIN or FIGI." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:ManagementReporting ;
+    fop:sensitivity "Reference" ;
+    fop:tier "1 Client" .
+

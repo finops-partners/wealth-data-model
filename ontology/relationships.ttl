@@ -1,0 +1,58 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:accessScope a owl:DatatypeProperty ;
+    rdfs:label "access scope" ;
+    rdfs:domain fop:AdvisorAssignment ;
+    rdfs:range xsd:string ;
+    skos:definition "What the assignee can see for the household. Allowed values: code set access_scope." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/access_scope> .
+
+fop:assignmentRole a owl:DatatypeProperty ;
+    rdfs:label "assignment role" ;
+    rdfs:domain fop:AdvisorAssignment ;
+    rdfs:range xsd:string ;
+    skos:definition "Role of the assignee on the household. Allowed values: code set assignment_role." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/assignment_role> .
+
+fop:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:label "effective from" ;
+    rdfs:domain fop:AdvisorAssignment ;
+    rdfs:range xsd:date ;
+    skos:definition "First date the assignment applies, inclusive." .
+
+fop:effectiveTo a owl:DatatypeProperty ;
+    rdfs:label "effective to" ;
+    rdfs:domain fop:AdvisorAssignment ;
+    rdfs:range xsd:date ;
+    skos:definition "Last date the assignment applies, inclusive. Empty while the assignment is current." .
+
+fop:splitShare a owl:DatatypeProperty ;
+    rdfs:label "split share" ;
+    rdfs:domain fop:AdvisorAssignment ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Share of the household's revenue credited to this assignment for the product line, as a fraction from 0 to 1. Shares for a household and product line total 1; specialists with no credit carry 0." .
+
+<https://finopspartners.io/ontology/wdm/relationships> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/relationships> ;
+    owl:versionInfo "1.0.0" .
+
+fop:AdvisorAssignment a owl:Class ;
+    rdfs:label "Advisor assignment" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Assigns a person to a household in a role. Target model: exactly one lead advisor per household with access to all its parties, accounts, holdings and products; co-advisors and specialists (tax, trust officer, CFO services) have a limited access scope. Carries the revenue credit split. Account-level credit is an exception flagged in the gap analysis." ;
+    fop:elementKind "relationship" ;
+    fop:lifecycleStage "Bill" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "1 Client" .
+

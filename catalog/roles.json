@@ -1,0 +1,32 @@
+[
+  {
+    "id": "client_operations",
+    "name": "Client Operations",
+    "scope": "Runs client service, onboarding, billing operations (Billing Ops) and cash collections."
+  },
+  {
+    "id": "advisor_team",
+    "name": "Advisor team",
+    "scope": "Advisors and their service teams."
+  },
+  {
+    "id": "ar_accounting",
+    "name": "A/R accounting",
+    "scope": "Owns the receivable, cash application in the ERP and proposed revenue and cash entries."
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "scope": "Owns posting rules, period close, entity allocation and management reporting."
+  },
+  {
+    "id": "compliance_legal",
+    "name": "Compliance & Legal",
+    "scope": "Supervisory review, regulatory sign-off (RAUM), KYC/AML and suitability approval."
+  },
+  {
+    "id": "hr",
+    "name": "HR",
+    "scope": "Owns staff records, organization structure and compensation plans; reviews advisor compensation with Finance."
+  }
+]

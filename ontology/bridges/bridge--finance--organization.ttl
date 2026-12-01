@@ -1,0 +1,75 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:balanceEntity a owl:ObjectProperty ;
+    rdfs:domain fop:AccountBalance ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity the balance is reported for." .
+
+fop:budgetCostCenter a owl:ObjectProperty ;
+    rdfs:label "budget cost center" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range fop:CostCenter ;
+    skos:definition "Cost center the budget amount is set for." .
+
+fop:budgetEntity a owl:ObjectProperty ;
+    rdfs:label "budget entity" ;
+    rdfs:domain fop:BudgetLine ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity the budget amount is set for." .
+
+fop:chartOfEntity a owl:ObjectProperty ;
+    rdfs:domain fop:ChartOfAccounts ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity that keeps this chart of accounts." .
+
+fop:dimensionMapForEntity a owl:ObjectProperty ;
+    rdfs:domain fop:LedgerDimensionMap ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity whose ERP this dimension map describes." .
+
+fop:lineCostCenter a owl:ObjectProperty ;
+    rdfs:label "line cost center" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:CostCenter ;
+    skos:definition "Cost center the line posts to." .
+
+fop:lineEntity a owl:ObjectProperty ;
+    rdfs:label "line entity" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity whose books the line posts to." .
+
+fop:lineOffice a owl:ObjectProperty ;
+    rdfs:label "line office" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:Office ;
+    skos:definition "Office the line's revenue or expense is attributed to, where the posting rule carries attribution." .
+
+fop:lineProductLine a owl:ObjectProperty ;
+    rdfs:label "line product line" ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:ProductLine ;
+    skos:definition "Product line the line's revenue or expense is attributed to, where the posting rule carries attribution." .
+
+fop:lineProfitCenter a owl:ObjectProperty ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:ProfitCenter ;
+    skos:definition "Profit center the line is reported under. Filled by rule from the line's product line (ProductLine.inProfitCenter) unless the firm's posting overlay routes by office and product line." .
+
+fop:lineRegion a owl:ObjectProperty ;
+    rdfs:domain fop:JournalLine ;
+    rdfs:range fop:Region ;
+    skos:definition "Region the line is reported under. Filled by rule from the line's office (Office.inRegion); never entered on its own." .
+
+<https://finopspartners.io/ontology/wdm/bridge--finance--organization> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/finance>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/organization> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--finance--organization> ;
+    owl:versionInfo "1.0.0" .
+

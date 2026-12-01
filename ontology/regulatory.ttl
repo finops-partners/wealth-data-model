@@ -1,0 +1,141 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:disclosureAcknowledgedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the recipient acknowledged receipt, if captured." .
+
+fop:disclosureDeliveryDate a owl:DatatypeProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range xsd:date ;
+    skos:definition "Date delivered." .
+
+fop:disclosureDeliveryMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range xsd:string ;
+    skos:definition "How the disclosure was delivered. Allowed values: code set delivery_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/delivery_method> .
+
+fop:disclosureType a owl:DatatypeProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range xsd:string ;
+    skos:definition "Regulatory disclosure delivered to a client. Allowed values: code set disclosure_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/disclosure_type> .
+
+fop:disclosureVersion a owl:DatatypeProperty ;
+    rdfs:domain fop:DisclosureDelivery ;
+    rdfs:range xsd:string ;
+    skos:definition "Version or filing date of the disclosure delivered." .
+
+fop:idDocumentNumber a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:string ;
+    skos:definition "Document number. Restricted personal data." ;
+    fop:dataSensitivity "restricted-PII" .
+
+fop:idDocumentType a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:string ;
+    skos:definition "Type of ID document checked. Allowed values: code set id_document_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/id_document_type> .
+
+fop:idExpiryDate a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:date ;
+    skos:definition "Document expiry date." ;
+    fop:dataSensitivity "PII" .
+
+fop:screeningDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ScreeningResult ;
+    rdfs:range xsd:date ;
+    skos:definition "Date screened." .
+
+fop:screeningProvider a owl:DatatypeProperty ;
+    rdfs:domain fop:ScreeningResult ;
+    rdfs:range xsd:string ;
+    skos:definition "Screening service or system used." .
+
+fop:screeningResult a owl:DatatypeProperty ;
+    rdfs:domain fop:ScreeningResult ;
+    rdfs:range xsd:string ;
+    skos:definition "Outcome of the screening. Allowed values: code set screening_result." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/screening_result> .
+
+fop:screeningType a owl:DatatypeProperty ;
+    rdfs:domain fop:ScreeningResult ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of screening. Allowed values: code set screening_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/screening_type> .
+
+fop:suitabilityDeterminationDate a owl:DatatypeProperty ;
+    rdfs:domain fop:SuitabilityDetermination ;
+    rdfs:range xsd:date ;
+    skos:definition "Date of determination." .
+
+fop:suitabilityResult a owl:DatatypeProperty ;
+    rdfs:domain fop:SuitabilityDetermination ;
+    rdfs:range xsd:string ;
+    skos:definition "Outcome of the determination. Allowed values: code set suitability_result." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/suitability_result> .
+
+fop:verificationDate a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:date ;
+    skos:definition "Date verification completed." .
+
+fop:verificationMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:string ;
+    skos:definition "How identity was verified. Allowed values: code set verification_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/verification_method> .
+
+fop:verificationResult a owl:DatatypeProperty ;
+    rdfs:domain fop:IdentityVerification ;
+    rdfs:range xsd:string ;
+    skos:definition "Outcome of verification. Allowed values: code set verification_result." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/verification_result> .
+
+<https://finopspartners.io/ontology/wdm/regulatory> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/regulatory> ;
+    owl:versionInfo "1.0.0" .
+
+fop:SuitabilityDetermination a owl:Class ;
+    rdfs:label "Suitability Determination" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Documented determination that an account strategy fits the client profile, with basis, result, approver and date." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "suitabilityDeterminationDate" .
+
+fop:ScreeningResult a owl:Class ;
+    rdfs:label "Screening Result" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Result of a sanctions, PEP or adverse-media screening of a party, with provider and date." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "screeningDate" .
+
+fop:DisclosureDelivery a owl:Class ;
+    rdfs:label "Disclosure Delivery" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Dated delivery of a regulatory disclosure (Form ADV Part 2A/2B, Form CRS, Privacy Notice) to a party, with method, version and acknowledgment." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "disclosureDeliveryDate" .
+
+fop:IdentityVerification a owl:Class ;
+    rdfs:label "Identity Verification" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Customer identification (CIP) evidence: identity document checked, method, result and date. Does not store document images." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "verificationDate" .
+

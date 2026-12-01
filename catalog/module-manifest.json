@@ -1,0 +1,490 @@
+{
+  "version": "1.0.0",
+  "external_import_policy": "Offline local imports only. No automatic network import. FIBO alignment review file excluded from default closure.",
+  "modules": [
+    {
+      "id": "bridge--compensation--finance",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--compensation--finance",
+      "path": "ontology/bridges/bridge--compensation--finance.ttl",
+      "requires": [
+        "compensation",
+        "finance",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--compensation--foundation",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--compensation--foundation",
+      "path": "ontology/bridges/bridge--compensation--foundation.ttl",
+      "requires": [
+        "compensation",
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--compensation--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--compensation--revenue",
+      "path": "ontology/bridges/bridge--compensation--revenue.ttl",
+      "requires": [
+        "compensation",
+        "metadata",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--engagement--foundation",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--engagement--foundation",
+      "path": "ontology/bridges/bridge--engagement--foundation.ttl",
+      "requires": [
+        "engagement",
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--engagement--planning",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--engagement--planning",
+      "path": "ontology/bridges/bridge--engagement--planning.ttl",
+      "requires": [
+        "engagement",
+        "metadata",
+        "planning"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--evidence--foundation",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--evidence--foundation",
+      "path": "ontology/bridges/bridge--evidence--foundation.ttl",
+      "requires": [
+        "evidence",
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--evidence--regulatory",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--evidence--regulatory",
+      "path": "ontology/bridges/bridge--evidence--regulatory.ttl",
+      "requires": [
+        "evidence",
+        "metadata",
+        "regulatory"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--evidence--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--evidence--revenue",
+      "path": "ontology/bridges/bridge--evidence--revenue.ttl",
+      "requires": [
+        "evidence",
+        "metadata",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--evidence--servicing",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--evidence--servicing",
+      "path": "ontology/bridges/bridge--evidence--servicing.ttl",
+      "requires": [
+        "evidence",
+        "metadata",
+        "servicing"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--finance--foundation",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--finance--foundation",
+      "path": "ontology/bridges/bridge--finance--foundation.ttl",
+      "requires": [
+        "finance",
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--finance--organization",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--finance--organization",
+      "path": "ontology/bridges/bridge--finance--organization.ttl",
+      "requires": [
+        "finance",
+        "metadata",
+        "organization"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--finance--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--finance--revenue",
+      "path": "ontology/bridges/bridge--finance--revenue.ttl",
+      "requires": [
+        "finance",
+        "metadata",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--organization",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--organization",
+      "path": "ontology/bridges/bridge--foundation--organization.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "organization"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--planning",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--planning",
+      "path": "ontology/bridges/bridge--foundation--planning.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "planning"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--portfolio",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--portfolio",
+      "path": "ontology/bridges/bridge--foundation--portfolio.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "portfolio"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--regulatory",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--regulatory",
+      "path": "ontology/bridges/bridge--foundation--regulatory.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "regulatory"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--relationships",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--relationships",
+      "path": "ontology/bridges/bridge--foundation--relationships.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "relationships"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--revenue",
+      "path": "ontology/bridges/bridge--foundation--revenue.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--foundation--servicing",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--foundation--servicing",
+      "path": "ontology/bridges/bridge--foundation--servicing.ttl",
+      "requires": [
+        "foundation",
+        "metadata",
+        "servicing"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--organization--portfolio",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--organization--portfolio",
+      "path": "ontology/bridges/bridge--organization--portfolio.ttl",
+      "requires": [
+        "metadata",
+        "organization",
+        "portfolio"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--organization--relationships",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--organization--relationships",
+      "path": "ontology/bridges/bridge--organization--relationships.ttl",
+      "requires": [
+        "metadata",
+        "organization",
+        "relationships"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--organization--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--organization--revenue",
+      "path": "ontology/bridges/bridge--organization--revenue.ttl",
+      "requires": [
+        "metadata",
+        "organization",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--planning--regulatory",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--planning--regulatory",
+      "path": "ontology/bridges/bridge--planning--regulatory.ttl",
+      "requires": [
+        "metadata",
+        "planning",
+        "regulatory"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--portfolio--regulatory",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--portfolio--regulatory",
+      "path": "ontology/bridges/bridge--portfolio--regulatory.ttl",
+      "requires": [
+        "metadata",
+        "portfolio",
+        "regulatory"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "bridge--portfolio--revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/bridge--portfolio--revenue",
+      "path": "ontology/bridges/bridge--portfolio--revenue.ttl",
+      "requires": [
+        "metadata",
+        "portfolio",
+        "revenue"
+      ],
+      "default": false,
+      "kind": "bridge"
+    },
+    {
+      "id": "compensation",
+      "iri": "https://finopspartners.io/ontology/wdm/compensation",
+      "path": "ontology/compensation.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "engagement",
+      "iri": "https://finopspartners.io/ontology/wdm/engagement",
+      "path": "ontology/engagement.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "evidence",
+      "iri": "https://finopspartners.io/ontology/wdm/evidence",
+      "path": "ontology/evidence.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "finance",
+      "iri": "https://finopspartners.io/ontology/wdm/finance",
+      "path": "ontology/finance.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "foundation",
+      "iri": "https://finopspartners.io/ontology/wdm/foundation",
+      "path": "ontology/foundation.ttl",
+      "requires": [
+        "metadata"
+      ],
+      "default": true,
+      "kind": "domain"
+    },
+    {
+      "id": "governance",
+      "iri": "https://finopspartners.io/ontology/wdm/governance",
+      "path": "ontology/governance.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "metadata",
+      "iri": "https://finopspartners.io/ontology/wdm/metadata",
+      "path": "ontology/metadata.ttl",
+      "requires": [],
+      "default": true,
+      "kind": "domain"
+    },
+    {
+      "id": "organization",
+      "iri": "https://finopspartners.io/ontology/wdm/organization",
+      "path": "ontology/organization.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "planning",
+      "iri": "https://finopspartners.io/ontology/wdm/planning",
+      "path": "ontology/planning.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "portfolio",
+      "iri": "https://finopspartners.io/ontology/wdm/portfolio",
+      "path": "ontology/portfolio.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "reference-seeds",
+      "iri": "https://finopspartners.io/ontology/wdm/reference-seeds",
+      "path": "ontology/reference-seeds.ttl",
+      "requires": [
+        "compensation",
+        "engagement",
+        "evidence",
+        "finance",
+        "foundation",
+        "governance",
+        "metadata",
+        "organization",
+        "planning",
+        "portfolio",
+        "regulatory",
+        "relationships",
+        "revenue",
+        "servicing"
+      ],
+      "default": false,
+      "kind": "reference"
+    },
+    {
+      "id": "regulatory",
+      "iri": "https://finopspartners.io/ontology/wdm/regulatory",
+      "path": "ontology/regulatory.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "relationships",
+      "iri": "https://finopspartners.io/ontology/wdm/relationships",
+      "path": "ontology/relationships.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "revenue",
+      "iri": "https://finopspartners.io/ontology/wdm/revenue",
+      "path": "ontology/revenue.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "servicing",
+      "iri": "https://finopspartners.io/ontology/wdm/servicing",
+      "path": "ontology/servicing.ttl",
+      "requires": [
+        "foundation",
+        "metadata"
+      ],
+      "default": false,
+      "kind": "domain"
+    },
+    {
+      "id": "requirements",
+      "iri": "https://finopspartners.io/ontology/wdm/requirements",
+      "path": "ontology/requirements.ttl",
+      "requires": [
+        "metadata"
+      ],
+      "default": false,
+      "kind": "requirements"
+    }
+  ],
+  "overlays": []
+}

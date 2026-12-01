@@ -1,0 +1,20 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:settledByTransaction a owl:ObjectProperty ;
+    rdfs:label "settled by transaction" ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range fop:Transaction ;
+    skos:definition "Links a custodian fee remittance to the fee-debit transactions in client accounts." .
+
+<https://finopspartners.io/ontology/wdm/bridge--portfolio--revenue> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/portfolio>,
+        <https://finopspartners.io/ontology/wdm/revenue> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--portfolio--revenue> ;
+    owl:versionInfo "1.0.0" .
+

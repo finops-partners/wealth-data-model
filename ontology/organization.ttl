@@ -1,0 +1,184 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:costCenterCode a owl:DatatypeProperty ;
+    rdfs:label "cost center code" ;
+    rdfs:domain fop:CostCenter ;
+    rdfs:range xsd:string ;
+    skos:definition "The ERP's code for the cost center." .
+
+fop:costCenterOfEntity a owl:ObjectProperty ;
+    rdfs:label "cost center of entity" ;
+    rdfs:domain fop:CostCenter ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity the cost center belongs to." .
+
+fop:costCenterOffice a owl:ObjectProperty ;
+    rdfs:label "cost center office" ;
+    rdfs:domain fop:CostCenter ;
+    rdfs:range fop:Office ;
+    skos:definition "Office the cost center belongs to, where cost centers are set up by office." .
+
+fop:entityName a owl:DatatypeProperty ;
+    rdfs:label "entity name" ;
+    rdfs:domain fop:ReportingEntity ;
+    rdfs:range xsd:string ;
+    skos:definition "Legal name of the reporting entity." .
+
+fop:entityRole a owl:DatatypeProperty ;
+    rdfs:label "entity role" ;
+    rdfs:domain fop:ReportingEntity ;
+    rdfs:range xsd:string ;
+    skos:definition "Business role of the entity in the firm. Allowed values: code set entity_role." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/entity_role> .
+
+fop:inProfitCenter a owl:ObjectProperty ;
+    rdfs:domain fop:ProductLine ;
+    rdfs:range fop:ProfitCenter ;
+    skos:definition "Default profit center for the product line's revenue. A firm that routes by office and product line records that routing in its posting overlay instead." .
+
+fop:inRegion a owl:ObjectProperty ;
+    rdfs:label "in region" ;
+    rdfs:domain fop:Office ;
+    rdfs:range fop:Region ;
+    skos:definition "Management region the office belongs to." ;
+    fop:rollUp "Organization roll-up" .
+
+fop:modelStatus a owl:DatatypeProperty ;
+    rdfs:label "model status",
+        "modelStatus" ;
+    rdfs:domain fop:ProductLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Whether the product line is core, an extension or a candidate in the model." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/model_status> .
+
+fop:officeCode a owl:DatatypeProperty ;
+    rdfs:label "office code" ;
+    rdfs:domain fop:Office ;
+    rdfs:range xsd:string ;
+    skos:definition "The firm's code for the office." .
+
+fop:ownedByEntity a owl:ObjectProperty ;
+    rdfs:label "owned by entity" ;
+    rdfs:domain fop:ProductLine ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "The legal entity that books revenue for the product line." ;
+    fop:rollUp "Product roll-up" .
+
+fop:parentEntity a owl:ObjectProperty ;
+    rdfs:label "parent entity" ;
+    rdfs:domain fop:ReportingEntity ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Parent entity in the corporate hierarchy. Empty for the holding company." ;
+    fop:rollUp "Legal entity roll-up" .
+
+fop:productLineName a owl:DatatypeProperty ;
+    rdfs:label "product line name" ;
+    rdfs:domain fop:ProductLine ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the product line, such as wealth advisory or trust services." .
+
+fop:profitCenterCode a owl:DatatypeProperty ;
+    rdfs:domain fop:ProfitCenter ;
+    rdfs:range xsd:string ;
+    skos:definition "Code of the profit center as the firm's ERP or management reporting holds it." .
+
+fop:profitCenterName a owl:DatatypeProperty ;
+    rdfs:domain fop:ProfitCenter ;
+    rdfs:range xsd:string ;
+    skos:definition "Display name of the profit center." .
+
+fop:profitCenterOfEntity a owl:ObjectProperty ;
+    rdfs:domain fop:ProfitCenter ;
+    rdfs:range fop:ReportingEntity ;
+    skos:definition "Reporting entity whose books the profit center belongs to." .
+
+fop:regionName a owl:DatatypeProperty ;
+    rdfs:label "region name" ;
+    rdfs:domain fop:Region ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the management region." .
+
+fop:secFileNumber a owl:DatatypeProperty ;
+    rdfs:label "SEC file number" ;
+    rdfs:domain fop:ReportingEntity ;
+    rdfs:range xsd:string ;
+    skos:definition "SEC file number of the entity's adviser registration (801-xxxxx). Empty for entities that are not SEC registrants." .
+
+<https://finopspartners.io/ontology/wdm/organization> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/organization> ;
+    owl:versionInfo "1.0.0" .
+
+fop:Region a owl:Class ;
+    rdfs:label "Region" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Management geography grouping offices. Independent of legal entity: one region can serve several entities and one entity can span many regions." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Report" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:CostCenter a owl:Class ;
+    rdfs:label "Cost center" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Ledger dimension for expense ownership and budgeting." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Record" ;
+    fop:requiredBy fop:BudgetVsActual,
+        fop:IncomeStatement ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:Office a owl:Class ;
+    rdfs:label "Office" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A physical or virtual branch. Advisors belong to one office." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Report" ;
+    fop:requiredBy fop:BudgetVsActual,
+        fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+
+fop:ProductLine a owl:Class ;
+    rdfs:label "Product line" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Top of the product roll-up and the driver of the booking entity. Core: wealth advisory, trust services, tax and CFO services. Each product line is owned by one reporting entity." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:ManagementReporting ;
+    fop:sensitivity "Reference" ;
+    fop:tier "Reference" .
+
+fop:ProfitCenter a owl:Class ;
+    rdfs:label "Profit Center" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A management unit whose revenue and margin the firm reports, owned by one reporting entity. The firm sets its profit centers; codes come from the firm's ERP or management reporting." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:ReportingEntity a owl:Class ;
+    rdfs:label "Reporting entity" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A firm legal entity that keeps books: the SEC-registered adviser for wealth fees, a trust company, a tax and CFO services entity, alternatives or insurance entities, and the holding company they roll up to. Corporate hierarchy only, never a client hierarchy." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Report" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:BudgetVsActual,
+        fop:FormADV_RAUM,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "3 Enterprise" .
+

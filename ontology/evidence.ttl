@@ -1,0 +1,94 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:assessedDocument a owl:ObjectProperty ;
+    rdfs:domain fop:DocumentAssessment ;
+    rdfs:range fop:ClientDocument ;
+    skos:definition "Available document, when identified; missing document observations need no fabricated document." .
+
+fop:assessedDocumentType a owl:DatatypeProperty ;
+    rdfs:domain fop:DocumentAssessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Document category being assessed. Allowed values: code set document_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/document_type> .
+
+fop:documentAssessmentDate a owl:DatatypeProperty ;
+    rdfs:domain fop:DocumentAssessment ;
+    rdfs:range xsd:date ;
+    skos:definition "Date evidence about document availability was assessed." .
+
+fop:documentAvailability a owl:DatatypeProperty ;
+    rdfs:domain fop:DocumentAssessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Whether evidence of a document was found. Allowed values: code set document_availability." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/document_availability> .
+
+fop:documentDate a owl:DatatypeProperty ;
+    rdfs:label "document date" ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:date ;
+    skos:definition "Date shown on the document itself, such as a statement date or the date a tax return covers. Distinct from the executed and received dates." .
+
+fop:documentExecutedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the document was signed or executed, if applicable." .
+
+fop:documentId a owl:DatatypeProperty ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:string ;
+    skos:definition "The document system's identifier for the document; the business key." .
+
+fop:documentReceivedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the firm received the document." .
+
+fop:documentStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the document. Allowed values: code set document_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/document_status> .
+
+fop:documentType a owl:DatatypeProperty ;
+    rdfs:label "document type" ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:string ;
+    skos:definition "Governed document type. Allowed values: code set document_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/document_type> .
+
+fop:retainUntil a owl:DatatypeProperty ;
+    rdfs:label "retain until" ;
+    rdfs:domain fop:ClientDocument ;
+    rdfs:range xsd:date ;
+    skos:definition "Rule 204-2 retention end date." .
+
+<https://finopspartners.io/ontology/wdm/evidence> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/evidence> ;
+    owl:versionInfo "1.0.0" .
+
+fop:DocumentAssessment a owl:Class ;
+    rdfs:label "Document Assessment" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Dated assertion about availability of a document of a specified type; found, not found and unknown differ from legal validity." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "documentAssessmentDate" .
+
+fop:ClientDocument a owl:Class ;
+    rdfs:label "Client document" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A client record such as an advisory agreement, investment policy statement, trust agreement or tax return. Access follows the assignment scope; retention follows Rule 204-2." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Foundation" ;
+    fop:requiredBy fop:SECCompliance ;
+    fop:sensitivity "Client PII" ;
+    fop:tier "1 Client" .
+

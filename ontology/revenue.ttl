@@ -1,0 +1,622 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:adjustmentAmount a owl:DatatypeProperty ;
+    rdfs:label "adjustment amount" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Net adjustment to the calculated fee for the period, such as credits, waivers or prorations for flows and terminations. Negative reduces the fee." .
+
+fop:adjustmentApprovalDate a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the fee adjustment was approved. Required when adjustmentAmount is present and not zero; an adjustment counts toward the expected fee only when approved on or before the calculation." .
+
+fop:agreedFeeSchedule a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range fop:FeeSchedule ;
+    skos:definition "Fee terms the client agreed to (mechanic, tiers, minimum), captured as structured fields on the CRM agreement at signing and held as a fee schedule record. The signed document is evidence." .
+
+fop:agreementExecutedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the agreement was fully executed." .
+
+fop:agreementFeeMechanic a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range fop:FeeMechanic ;
+    skos:definition "Governed mechanic for non-AUM service fees." .
+
+fop:agreementStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the agreement. Allowed values: code set agreement_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/agreement_status> .
+
+fop:appliedAmount a owl:DatatypeProperty ;
+    rdfs:label "applied amount" ;
+    rdfs:domain fop:CashApplication ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Portion of the cash receipt applied to the fee calculation or invoice." .
+
+fop:appliedToFee a owl:ObjectProperty ;
+    rdfs:label "applied to fee" ;
+    rdfs:domain fop:CashApplication ;
+    rdfs:range fop:FeeCalculation ;
+    skos:definition "Fee calculation the cash is applied to, for custodian-debited fees." .
+
+fop:appliedToInvoice a owl:ObjectProperty ;
+    rdfs:label "applied to invoice" ;
+    rdfs:domain fop:CashApplication ;
+    rdfs:range fop:Invoice ;
+    skos:definition "Invoice the cash is applied to, for invoiced fees." .
+
+fop:appliesReceipt a owl:ObjectProperty ;
+    rdfs:label "applies receipt" ;
+    rdfs:domain fop:CashApplication ;
+    rdfs:range fop:CashReceipt ;
+    skos:definition "Cash receipt being applied." .
+
+fop:assignedFeeSchedule a owl:ObjectProperty ;
+    rdfs:domain fop:FeeScheduleAssignment ;
+    rdfs:range fop:FeeSchedule ;
+    skos:definition "Schedule assigned." .
+
+fop:assignmentEffectiveFrom a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeScheduleAssignment ;
+    rdfs:range xsd:date ;
+    skos:definition "First date the schedule applies to the billing group, inclusive." .
+
+fop:assignmentEffectiveTo a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeScheduleAssignment ;
+    rdfs:range xsd:date ;
+    skos:definition "Last date the schedule applies to the billing group, inclusive. Empty while the assignment is current." .
+
+fop:assignmentReason a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeScheduleAssignment ;
+    rdfs:range xsd:string ;
+    skos:definition "Why a schedule was assigned. Allowed values: code set assignment_reason." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/assignment_reason> .
+
+fop:billableValue a owl:DatatypeProperty ;
+    rdfs:label "billable value" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Asset value the fee was calculated on for this account and period, as the billing system reports it, after exclusions and on the schedule's valuation basis." .
+
+fop:billingAuthorizationDate a owl:DatatypeProperty ;
+    rdfs:domain fop:BillingAuthorization ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the authorization was signed." .
+
+fop:billingAuthorizationStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:BillingAuthorization ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of a standing authorization or instruction. Allowed values: code set authorization_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/authorization_status> .
+
+fop:billingAuthorizationType a owl:DatatypeProperty ;
+    rdfs:domain fop:BillingAuthorization ;
+    rdfs:range xsd:string ;
+    skos:definition "How the client authorized fees to be collected. Allowed values: code set payment_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/payment_method> .
+
+fop:billingFrequency a owl:DatatypeProperty ;
+    rdfs:label "billing frequency" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:string ;
+    skos:definition "How often fees are billed. Allowed values: code set frequency." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/frequency> .
+
+fop:billingGroupId a owl:DatatypeProperty ;
+    rdfs:label "billing group ID" ;
+    rdfs:domain fop:BillingGroup ;
+    rdfs:range xsd:string ;
+    skos:definition "The billing system's identifier for the billing group." .
+
+fop:billingPeriodEnd a owl:DatatypeProperty ;
+    rdfs:label "billing period end" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:date ;
+    skos:definition "Last day of the billing period the fee covers, inclusive. The calculation's time anchor." .
+
+fop:billingPeriodStart a owl:DatatypeProperty ;
+    rdfs:label "billing period start" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:date ;
+    skos:definition "First day of the billing period the fee covers, inclusive." .
+
+fop:billingTiming a owl:DatatypeProperty ;
+    rdfs:label "billing timing" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:string ;
+    skos:definition "When a fee is billed relative to the service period. Allowed values: code set billing_timing." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/billing_timing> .
+
+fop:bundleAllocationShare a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceScopeItem ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Share of a bundled fee allocated to this service as stated in the agreement, as a fraction from 0 to 1." .
+
+fop:calcStatus a owl:DatatypeProperty ;
+    rdfs:label "calculation status" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:string ;
+    skos:definition "Approval status of the calculation. Allowed values: code set calc_status. Whether the fee was invoiced is tracked on the invoice." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/calc_status> .
+
+fop:calculatedForGroup a owl:ObjectProperty ;
+    rdfs:label "calculated for group" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range fop:BillingGroup ;
+    skos:definition "Billing group whose aggregated value set the breakpoints for this calculation." .
+
+fop:calculatedUsingSchedule a owl:ObjectProperty ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range fop:FeeSchedule ;
+    skos:definition "Fee schedule applied in this calculation: the one assigned to the billing group for the billing period." .
+
+fop:chargeCurrency a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range xsd:string ;
+    skos:definition "Currency of the service charge." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/currency> .
+
+fop:chargeInBundle a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range fop:FeeBundle ;
+    skos:definition "Fee bundle containing this charge." .
+
+fop:chargeUnderAgreement a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range fop:ServiceAgreement ;
+    skos:definition "Agreement under which the service charge arises." .
+
+fop:collectionStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:string ;
+    skos:definition "Collection status of the invoice as the billing system or ERP reports it. The model checks it against cash applied; it does not set it." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/collection_status> .
+
+fop:convergedFeeStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeBundle ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-reported combined-fee arrangement status; does not prove reconciliation." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/converged_fee_status> .
+
+fop:engagementType a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of engagement. Allowed values: code set engagement_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/engagement_type> .
+
+fop:eventAmount a owl:DatatypeProperty ;
+    rdfs:label "event amount" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Amount of the business event to be booked, in the event's currency, before it is split into debit and credit lines." .
+
+fop:eventDate a owl:DatatypeProperty ;
+    rdfs:label "event date" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the business event occurred, such as the billing date, the earning date or the cash receipt date." .
+
+fop:eventFromCash a owl:ObjectProperty ;
+    rdfs:label "event from cash" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range fop:CashApplication ;
+    skos:definition "Cash application that gave rise to this event, for fee-collected events." .
+
+fop:eventFromCharge a owl:ObjectProperty ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range fop:ServiceCharge ;
+    skos:definition "Non-AUM service charge (for example tax, trust, estate or insurance) the accounting event books." .
+
+fop:eventFromFee a owl:ObjectProperty ;
+    rdfs:label "event from fee" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range fop:FeeCalculation ;
+    skos:definition "Fee calculation that gave rise to this event, for fee billed, earned or adjusted events." .
+
+fop:eventType a owl:DatatypeProperty ;
+    rdfs:label "event type" ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range xsd:string ;
+    skos:definition "Type of business event to be booked. Allowed values: code set accounting_event_type. Must match a posting rule event type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/accounting_event_type> .
+
+fop:feeAmount a owl:DatatypeProperty ;
+    rdfs:label "fee amount" ;
+    rdfs:domain fop:FeeCalculation ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Fee charged for the account and period, as the billing system calculated it, after the minimum and adjustments." .
+
+fop:feeBundleId a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeBundle ;
+    rdfs:range xsd:string ;
+    skos:definition "Identifier of the fee bundle arrangement." .
+
+fop:feeMechanic a owl:ObjectProperty ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range fop:FeeMechanic ;
+    skos:definition "Governed calculation mechanic of this schedule. This, not the source label in feeMethod, drives the expected fee." .
+
+fop:feeMechanicCode a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeMechanic ;
+    rdfs:range xsd:string ;
+    skos:definition "Stable code of the governed mechanic." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/fee_mechanic> .
+
+fop:feeMethod a owl:DatatypeProperty ;
+    rdfs:label "fee method" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:string ;
+    skos:definition "Fee method label as the source system reports it, kept as evidence only. Calculations use feeMechanic; source labels map to mechanics in the crosswalk (for example, \"AUM_Tiered\" can mean whole balance at tier reached)." .
+
+fop:fixedFeeAmount a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Annual fee amount for a fixed_amount schedule, converted to each billing period by the billing frequency, the same way rateBps is." .
+
+fop:invoiceAmount a owl:DatatypeProperty ;
+    rdfs:label "invoice amount" ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Total amount billed on the invoice." .
+
+fop:invoiceDate a owl:DatatypeProperty ;
+    rdfs:label "invoice date" ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the invoice was issued." .
+
+fop:invoiceDueDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:date ;
+    skos:definition "Date payment is due; basis for aging." .
+
+fop:invoiceForGroup a owl:ObjectProperty ;
+    rdfs:label "invoice for group" ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range fop:BillingGroup ;
+    skos:definition "Billing group the invoice is issued for." .
+
+fop:invoiceIncludes a owl:ObjectProperty ;
+    rdfs:label "invoice includes" ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range fop:FeeCalculation ;
+    skos:definition "Fee calculations billed on the invoice." .
+
+fop:invoiceNumber a owl:DatatypeProperty ;
+    rdfs:label "invoice number" ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:string ;
+    skos:definition "Invoice number as the billing system or ERP issued it." .
+
+fop:invoiceServiceCharge a owl:ObjectProperty ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range fop:ServiceCharge ;
+    skos:definition "Service charge included in an invoice." .
+
+fop:isAssetBased a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeMechanic ;
+    rdfs:range xsd:boolean ;
+    skos:definition "True when the fee is computed from an asset value." .
+
+fop:lowerBound a owl:DatatypeProperty ;
+    rdfs:label "lower bound" ;
+    rdfs:domain fop:FeeTier ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Lowest asset value in the band, inclusive." .
+
+fop:matchStatus a owl:DatatypeProperty ;
+    rdfs:label "match status" ;
+    rdfs:domain fop:CashApplication ;
+    rdfs:range xsd:string ;
+    skos:definition "How the receipt was matched. Allowed values: code set match_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/match_status> .
+
+fop:minimumFee a owl:DatatypeProperty ;
+    rdfs:label "minimum fee" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Minimum fee charged per billing period, applied when the calculated fee is lower." .
+
+fop:openAmount a owl:DatatypeProperty ;
+    rdfs:domain fop:Invoice ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Amount still unpaid as reported by the billing system or ERP; not calculated by the canonical model." .
+
+fop:paymentMethod a owl:DatatypeProperty ;
+    rdfs:label "payment method" ;
+    rdfs:domain fop:BillingGroup ;
+    rdfs:range xsd:string ;
+    skos:definition "How the group's fees are paid. Allowed values: code set payment_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/payment_method> .
+
+fop:paymentSubmittedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the payer submitted payment, distinct from settlement (receiptDate)." .
+
+fop:rateBps a owl:DatatypeProperty ;
+    rdfs:label "rate (bps)" ;
+    rdfs:domain fop:FeeTier ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Annual rate in basis points." .
+
+fop:receiptAmount a owl:DatatypeProperty ;
+    rdfs:label "receipt amount" ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Amount of cash received, before it is applied to fees or invoices." .
+
+fop:receiptDate a owl:DatatypeProperty ;
+    rdfs:label "receipt date" ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the cash settled in the firm's account." .
+
+fop:receiptMethod a owl:DatatypeProperty ;
+    rdfs:label "receipt method" ;
+    rdfs:domain fop:CashReceipt ;
+    rdfs:range xsd:string ;
+    skos:definition "How the cash arrived. Allowed values: code set receipt_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/receipt_method> .
+
+fop:routingRuleVersion a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountingEvent ;
+    rdfs:range xsd:string ;
+    skos:definition "Version of the approved legal entity routing rule; unmapped routes must be exceptions." .
+
+fop:scheduleAssignedTo a owl:ObjectProperty ;
+    rdfs:domain fop:FeeScheduleAssignment ;
+    rdfs:range fop:BillingGroup ;
+    skos:definition "Billing group the schedule is assigned to." .
+
+fop:scheduleId a owl:DatatypeProperty ;
+    rdfs:label "schedule ID" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:string ;
+    skos:definition "The billing system's identifier for the fee schedule." .
+
+fop:scopeInclusion a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceScopeItem ;
+    rdfs:range xsd:string ;
+    skos:definition "Whether the service is included in or excluded from the agreement." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/scope_inclusion> .
+
+fop:scopeItemOf a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceScopeItem ;
+    rdfs:range fop:ServiceAgreement ;
+    skos:definition "Agreement this scope item belongs to." .
+
+fop:scopeServiceName a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceScopeItem ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the service, such as financial planning or tax preparation." .
+
+fop:serviceAgreementId a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:string ;
+    skos:definition "Identifier of a service agreement; source qualification still required." .
+
+fop:serviceChargeAmount a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Amount charged for the service and period, in chargeCurrency. Separate from collected or recognized amounts." .
+
+fop:serviceChargePeriodEnd a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range xsd:date ;
+    skos:definition "Inclusive end of the service period the charge covers." .
+
+fop:serviceChargePeriodStart a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceCharge ;
+    rdfs:range xsd:date ;
+    skos:definition "Inclusive start of the service period the charge covers." .
+
+fop:serviceFeeMechanism a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:string ;
+    skos:definition "Fee mechanism label as the source reports it, kept as evidence only. Checks use the governed agreementFeeMechanic." .
+
+fop:standalonePrice a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceScopeItem ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Annual price of this service when sold on its own; used to split a bundled fee when the agreement states no allocation." .
+
+fop:terminationNoticeDays a owl:DatatypeProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range xsd:integer ;
+    skos:definition "Notice period for termination, in days." .
+
+fop:tierLabel a owl:DatatypeProperty ;
+    rdfs:domain fop:FeeTier ;
+    rdfs:range xsd:string ;
+    skos:definition "Source fee tier label; retain thresholds and marginal versus blended method separately." .
+
+fop:tierOf a owl:ObjectProperty ;
+    rdfs:label "tier of" ;
+    rdfs:domain fop:FeeTier ;
+    rdfs:range fop:FeeSchedule ;
+    skos:definition "Fee schedule the band belongs to." .
+
+fop:upperBound a owl:DatatypeProperty ;
+    rdfs:label "upper bound" ;
+    rdfs:domain fop:FeeTier ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Highest asset value in the band, exclusive. Empty for the top band." .
+
+fop:usesFeeSchedule a owl:ObjectProperty ;
+    rdfs:label "uses fee schedule" ;
+    rdfs:domain fop:BillingGroup ;
+    rdfs:range fop:FeeSchedule ;
+    skos:definition "Fee schedule in force for the billing group today. A derived view of the current FeeScheduleAssignment; calculations use the assignment in force for the billing period." ;
+    fop:derivedView "FeeScheduleAssignment: the assignment in force today" .
+
+fop:valuationBasis a owl:DatatypeProperty ;
+    rdfs:label "valuation basis" ;
+    rdfs:domain fop:FeeSchedule ;
+    rdfs:range xsd:string ;
+    skos:definition "Which asset value the fee is calculated on. Allowed values: code set valuation_basis." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/valuation_basis> .
+
+<https://finopspartners.io/ontology/wdm/revenue> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/revenue> ;
+    owl:versionInfo "1.0.0" .
+
+fop:BillingAuthorization a owl:Class ;
+    rdfs:label "Billing Authorization" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Client authorization for how fees are collected, such as custodian fee deduction from an account." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "billingAuthorizationDate" .
+
+fop:FeeBundle a owl:Class ;
+    rdfs:label "Fee Bundle" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Grouping of service charges for a combined fee arrangement; allocation rules and legal entities remain explicit." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:FeeMechanic a owl:Class ;
+    rdfs:label "Fee Mechanic" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Governed calculation mechanic for a fee, independent of source labels: graduated bands, whole balance at tier reached, flat rate, fixed amount, retainer, flat project, percent of corpus, commission or hourly." ;
+    fop:elementKind "reference" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:CashReceipt a owl:Class ;
+    rdfs:label "Cash receipt" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Cash received: a custodian fee remittance or a client payment by ACH, wire or check." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Collect" ;
+    fop:recordTimeAnchor "receiptDate" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:FeeScheduleAssignment a owl:Class ;
+    rdfs:label "Fee Schedule Assignment" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Effective-dated assignment of a fee schedule to a billing group, supporting grandfathering and schedule changes." ;
+    fop:elementKind "relationship" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:FeeTier a owl:Class ;
+    rdfs:label "Fee tier" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "One breakpoint band of a fee schedule with its rate in basis points." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Bill" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:ServiceScopeItem a owl:Class ;
+    rdfs:label "Service Scope Item" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A service explicitly included in or excluded from a service agreement." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:BillingGroup a owl:Class ;
+    rdfs:label "Billing group" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Accounts billed together for breakpoint aggregation, under one fee schedule and one payment method." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Bill" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:CashApplication a owl:Class ;
+    rdfs:label "Cash application" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Matches a cash receipt to fee calculations or invoices. Unapplied cash and open receivables come from here." ;
+    fop:elementKind "relationship" ;
+    fop:lifecycleStage "Collect" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:AccountingEvent a owl:Class ;
+    rdfs:label "Accounting event" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A business event that must be booked: fee billed, fee earned, fee collected, fee adjusted, refund, advisor compensation accrued or paid. Its entity is the owner of the fee schedule's product line. The hand-off from the client grain to the ledger; client keys stop here." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Record" ;
+    fop:recordTimeAnchor "eventDate" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:ServiceCharge a owl:Class ;
+    rdfs:label "Service Charge" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    owl:disjointWith fop:Account ;
+    skos:definition "A charge for an agreed service and observation period; distinct from a custodial account and from payment or revenue recognition." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "observedInPeriod>ObservationPeriod.observationEnd" .
+
+fop:Invoice a owl:Class ;
+    rdfs:label "Invoice" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A bill sent to a client for a billing group whose fees are not debited at the custodian." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Bill" ;
+    fop:recordTimeAnchor "invoiceDate" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:ServiceAgreement a owl:Class ;
+    rdfs:label "Service Agreement" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Agreement for a household service, including product line and fee mechanism; service fees need not attach to a custodial account." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:FeeCalculation a owl:Class ;
+    rdfs:label "Fee calculation" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "The calculated fee for one account for one billing period: billable value, fee, adjustments and approval status." ;
+    fop:elementKind "record" ;
+    fop:lifecycleStage "Bill" ;
+    fop:recordTimeAnchor "billingPeriodEnd" ;
+    fop:requiredBy fop:BalanceSheet,
+        fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Client financial" ;
+    fop:tier "2 Revenue lifecycle" .
+
+fop:FeeSchedule a owl:Class ;
+    rdfs:label "Fee schedule" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Agreed fee terms: method (tiered, blended, flat), frequency, advance or arrears, valuation basis and minimum." ;
+    fop:elementKind "entity" ;
+    fop:lifecycleStage "Bill" ;
+    fop:requiredBy fop:IncomeStatement,
+        fop:SECCompliance ;
+    fop:sensitivity "Firm confidential" ;
+    fop:tier "2 Revenue lifecycle" .
+

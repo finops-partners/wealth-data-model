@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealth Data Model</title>
+<meta name="description" content="Interactive ontology explorer for the Wealth Data Model, a proposed open standard for wealth-management operations data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 22L16 9l7 13z' fill='none' stroke='%23898781' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='9' r='4.5' fill='%232a78d6'/%3E%3Ccircle cx='9' cy='22' r='4.5' fill='%23eb6834'/%3E%3Ccircle cx='23' cy='22' r='4.5' fill='%231baf7a'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --hairline: #e1e0d9;
+  --edge: #c3c2b7;
+  --edge-hl: #52514e;
+  --border: rgba(11, 11, 11, 0.10);
+  --wash: rgba(11, 11, 11, 0.035);
+  --hull: rgba(11, 11, 11, 0.022);
+  --hull-line: rgba(11, 11, 11, 0.07);
+  --k-entity: #2a78d6;
+  --k-record: #eb6834;
+  --k-relationship: #1baf7a;
+  --k-other: #a3a19a;
+  --focus: #2a78d6;
+  --shadow: 0 1px 2px rgba(11, 11, 11, 0.06), 0 8px 24px rgba(11, 11, 11, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #898781;
+    --hairline: #2c2c2a;
+    --edge: #43423f;
+    --edge-hl: #c3c2b7;
+    --border: rgba(255, 255, 255, 0.10);
+    --wash: rgba(255, 255, 255, 0.05);
+    --hull: rgba(255, 255, 255, 0.025);
+    --hull-line: rgba(255, 255, 255, 0.07);
+    --k-entity: #3987e5;
+    --k-record: #d95926;
+    --k-relationship: #199e70;
+    --k-other: #6f6e69;
+    --focus: #3987e5;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --muted: #898781;
+  --hairline: #2c2c2a;
+  --edge: #43423f;
+  --edge-hl: #c3c2b7;
+  --border: rgba(255, 255, 255, 0.10);
+  --wash: rgba(255, 255, 255, 0.05);
+  --hull: rgba(255, 255, 255, 0.025);
+  --hull-line: rgba(255, 255, 255, 0.07);
+  --k-entity: #3987e5;
+  --k-record: #d95926;
+  --k-relationship: #199e70;
+  --k-other: #6f6e69;
+  --focus: #3987e5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+button, input, select { font: inherit; color: inherit; }
+code { font: 12px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+
+/* Header */
+.top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+  flex-wrap: wrap; padding: 18px 24px 10px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.version {
+  font-size: 12px; color: var(--ink-2); padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.status { font-size: 12px; color: var(--muted); }
+.stats { display: flex; gap: 18px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; }
+.stats b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+
+/* Controls */
+.controls {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 24px 12px;
+}
+.field {
+  height: 32px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); padding: 0 10px; outline: none;
+}
+.field:focus-visible, .btn:focus-visible, .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.search { width: 220px; }
+.select { max-width: 360px; padding-right: 6px; }
+.btn {
+  height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  padding: 0 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2);
+}
+.btn:hover { background: var(--wash); color: var(--ink); }
+.btn[aria-pressed="true"] { color: var(--ink); background: var(--wash); }
+.btn svg { width: 15px; height: 15px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; height: 30px; padding: 0 12px; cursor: pointer; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--wash); color: var(--ink); font-weight: 500; }
+.spacer { flex: 1; }
+
+/* Stage */
+.stage {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px;
+  padding: 0 24px 24px;
+}
+.canvas, .panel, .tablewrap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; min-height: 0;
+}
+.canvas { position: relative; overflow: hidden; }
+.canvas svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.canvas svg:active { cursor: grabbing; }
+.panel { overflow: auto; padding: 20px 20px 24px; }
+.tablewrap { overflow: auto; }
+[hidden] { display: none !important; }
+
+/* Graph marks */
+.hull { fill: var(--hull); stroke: var(--hull-line); stroke-width: 1; }
+.hull-label {
+  fill: var(--muted); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+  font-weight: 500; cursor: pointer; paint-order: stroke; stroke: var(--surface); stroke-width: 3px;
+}
+.hull-label:hover, .hull-label.on { fill: var(--ink); }
+.link { fill: none; stroke: var(--edge); stroke-width: 1; transition: opacity .18s, stroke .18s; }
+.link.sub { stroke-width: 1.25; }
+.link.hl { stroke: var(--edge-hl); stroke-width: 1.5; }
+.link.dim { opacity: 0.12; }
+.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: help; }
+.node { cursor: pointer; outline: none; transition: opacity .18s; }
+.node circle.dot { stroke: var(--surface); stroke-width: 2; }
+.node circle.ring { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: 0; }
+.node.sel circle.ring, .node:focus-visible circle.ring { opacity: 1; }
+.node .hitc { fill: transparent; }
+.node text {
+  font-size: 11px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface);
+  stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none;
+}
+.node.hub text { fill: var(--ink); font-weight: 500; }
+.node.dim { opacity: 0.14; }
+.node.lit text { fill: var(--ink); }
+svg.far .node:not(.hub):not(.lit):not(.sel) text { display: none; }
+
+/* Legend */
+.legend {
+  position: absolute; left: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px;
+  font-size: 12px; color: var(--ink-2); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 10px; max-width: calc(100% - 28px);
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; cursor: default; white-space: nowrap; }
+.legend .sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend .n { color: var(--muted); }
+.legend svg { width: 20px; height: 9px; }
+.zoombar { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zoombar .btn { width: 32px; padding: 0; justify-content: center; }
+
+/* Tooltip */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; max-width: 300px; padding: 9px 11px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow); font-size: 12px; line-height: 1.4; opacity: 0; transition: opacity .12s;
+}
+.tip.on { opacity: 1; }
+.tip .t { font-weight: 600; }
+.tip .m { color: var(--ink-2); font-size: 12px; margin-top: 1px; }
+.tip .d { color: var(--ink-2); margin-top: 6px; }
+.tip .d.none { color: var(--muted); font-style: italic; }
+
+/* Panel content */
+.eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.panel h2 { font-size: 20px; margin: 4px 0 6px; font-weight: 600; letter-spacing: -0.01em; word-break: break-word; }
+.panel h3 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 22px 0 8px; }
+.panel p { margin: 0 0 8px; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2);
+  border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; background: none; line-height: 20px;
+}
+button.chip { cursor: pointer; }
+button.chip:hover { background: var(--wash); color: var(--ink); }
+.chip .sw { width: 8px; height: 8px; border-radius: 50%; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0;
+  border-top: 1px solid var(--hairline); font-size: 14px;
+}
+.rows li:first-child { border-top: 0; }
+.rows .k { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.rows .v { color: var(--muted); text-align: right; flex-shrink: 0; font-size: 12px; }
+.rows .v.c, .rows .k.c { overflow-wrap: anywhere; flex-shrink: 1; }
+.link-btn {
+  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font: inherit;
+}
+.link-btn:hover { text-decoration-color: var(--ink); }
+.arrow { color: var(--muted); margin: 0 4px; }
+.note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.kindbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 8px 0 10px; }
+.kindbar i { display: block; height: 100%; }
+.hint { margin-top: 20px; padding: 12px; border-radius: 10px; background: var(--wash); color: var(--ink-2); font-size: 12px; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: 500; color: var(--muted);
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 14px 8px; border-bottom: 1px solid var(--hairline);
+  cursor: pointer; white-space: nowrap; user-select: none;
+}
+thead th[aria-sort="ascending"]::after { content: " ↑"; }
+thead th[aria-sort="descending"]::after { content: " ↓"; }
+tbody td { padding: 8px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; color: var(--ink-2); }
+tbody td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+tbody td.num { font-variant-numeric: tabular-nums; text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--wash); }
+tbody td.def { min-width: 280px; }
+
+.err { margin: auto; max-width: 460px; padding: 40px 24px; color: var(--ink-2); text-align: center; }
+
+@media (max-width: 900px) {
+  .top, .controls { padding-left: 16px; padding-right: 16px; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 64dvh auto; padding: 0 16px 16px; }
+  .panel { max-height: none; }
+  .controls > * { min-width: 0; }
+  .search { width: 100%; flex: 1 1 100%; }
+  .select { flex: 1 1 100%; width: 100%; max-width: none; }
+  .stats { gap: 4px 14px; }
+  .spacer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link, .node, .tip { transition: none; }
+}
+@media (forced-colors: active) {
+  .node circle.dot { stroke: CanvasText; }
+  .link { stroke: CanvasText; }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Wealth Data Model</h1>
+    <span class="version" id="version">loading…</span>
+    <span class="status" id="status"></span>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<div class="controls" role="toolbar" aria-label="Graph controls">
+  <input class="field search" id="search" type="search" placeholder="Find a class…" list="class-list" autocomplete="off" aria-label="Find a class">
+  <datalist id="class-list"></datalist>
+  <select class="field select" id="motion" aria-label="Highlight the classes a motion requires">
+    <option value="">All playbooks and motions</option>
+  </select>
+  <button class="btn" id="inherit" aria-pressed="true" title="Show subclass links between business classes">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13V5"/><path d="M4.5 7.5 8 3.5l3.5 4z"/></svg>Inheritance
+  </button>
+  <span class="spacer"></span>
+  <div class="seg" role="group" aria-label="View">
+    <button id="view-graph" aria-pressed="true">Graph</button>
+    <button id="view-table" aria-pressed="false">Table</button>
+  </div>
+  <button class="btn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<main class="stage">
+  <section class="canvas" id="canvas" aria-label="Ontology graph">
+    <svg id="svg" role="img" aria-label="Ontology graph of model classes grouped by module"></svg>
+    <div class="zoombar">
+      <button class="btn" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></button>
+      <button class="btn" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10"/></svg></button>
+      <button class="btn" id="zoom-fit" aria-label="Fit to view" title="Fit to view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="tablewrap" id="tablewrap" hidden aria-label="Class table"></section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Data sources ----------
+   Deployed: the Pages workflow copies the catalogs into ./data/.
+   Local preview: serve the repository root and open /site/ — the ../ paths resolve. */
+const SOURCES = {
+  model:     ['data/logical-model.json', '../../model/logical-model.json'],
+  motions:   ['data/motions.json',       '../../catalog/motions.json'],
+  playbooks: ['data/playbooks.json',     '../../catalog/playbooks.json'],
+  kinds:     ['data/element-kinds.json', '../../catalog/element-kinds.json'],
+};
+const COLORED_KINDS = ['entity', 'record', 'relationship'];   // validated 3-slot palette; others share a neutral
+// Ring order around the foundation keeps bridged modules adjacent.
+const RING = ['revenue', 'compensation', 'finance', 'organization', 'relationships', 'governance', 'evidence', 'engagement', 'planning', 'portfolio'];
+const ROOT_CLASS = 'CanonicalRecord';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const short = (iri) => String(iri).split('#').pop();
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kindVar = (k) => COLORED_KINDS.includes(k) ? `var(--k-${k})` : 'var(--k-other)';
+
+async function loadJSON(candidates) {
+  for (const url of candidates) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (r.ok) return await r.json();
+    } catch (_) { /* try next */ }
+  }
+  throw new Error(`Could not load ${candidates[0]}`);
+}
+
+/* ---------- Theme ---------- */
+const THEME_KEY = 'wdm-theme';
+try { const t = localStorage.getItem(THEME_KEY); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+$('theme').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+});
+
+/* ---------- Model processing ---------- */
+function buildModel(lm, motionsRaw, playbooks, kindsCfg) {
+  const classes = lm.entities.map((e) => ({
+    id: e.name,
+    iri: e.iri,
+    module: e.module,
+    kind: e.element_kind,
+    def: e.definition,
+    anchor: e.record_time_anchor,
+    supers: (e.superclasses || []).map(short),
+    attrs: e.properties.filter((p) => p.kind === 'attribute'),
+    relProps: e.properties.filter((p) => p.kind === 'relationship'),
+    out: [], inc: [], motions: [], deg: 0,
+  }));
+  const byId = new Map(classes.map((c) => [c.id, c]));
+
+  const links = [];
+  const pairCount = new Map();
+  const addLink = (l) => {
+    const key = [l.s, l.t].sort().join('|');
+    l.idx = pairCount.get(key) || 0;
+    pairCount.set(key, l.idx + 1);
+    links.push(l);
+  };
+  for (const c of classes) {
+    for (const p of c.relProps) {
+      for (const r of p.ranges) {
+        const t = short(r);
+        if (!byId.has(t)) continue;
+        const l = { type: 'rel', s: c.id, t, name: p.name, def: p.definition };
+        addLink(l);
+        c.out.push(l); byId.get(t).inc.push(l);
+        c.deg++; if (t !== c.id) byId.get(t).deg++;
+      }
+    }
+    for (const sup of c.supers) {
+      if (sup === ROOT_CLASS || !byId.has(sup)) continue;
+      addLink({ type: 'sub', s: c.id, t: sup, name: 'subclass of', def: '' });
+      c.deg++; byId.get(sup).deg++;
+    }
+  }
+  links.forEach((l, i) => { l.id = i; l.source = l.s; l.target = l.t; });
+
+  const pbById = new Map(playbooks.map((p) => [p.id, p]));
+  const motions = motionsRaw.map((m) => ({
+    ...m,
+    playbook: pbById.get(m.playbook_id),
+    classSet: new Set(m.required_terms.filter((t) => byId.has(t))),
+  }));
+  for (const m of motions) for (const id of m.classSet) byId.get(id).motions.push(m);
+
+  const modules = [...new Set(classes.map((c) => c.module))];
+  const attrIris = new Set(classes.flatMap((c) => c.attrs.map((a) => a.iri)));
+  const relIris = new Set(classes.flatMap((c) => c.relProps.map((a) => a.iri)));
+  const rootSubs = classes.filter((c) => c.supers.includes(ROOT_CLASS)).length;
+  const root = byId.get(ROOT_CLASS);
+  return {
+    version: lm.version, status: lm.status, classes, byId, links, motions, playbooks, modules,
+    kindDefs: kindsCfg.kinds || {}, attrCount: attrIris.size, relCount: relIris.size, rootSubs,
+    rootAttrs: root ? root.attrs.length : 0,
+  };
+}
+
+/* ---------- Boot ---------- */
+Promise.all([loadJSON(SOURCES.model), loadJSON(SOURCES.motions), loadJSON(SOURCES.playbooks), loadJSON(SOURCES.kinds)])
+  .then(([lm, mo, pb, kd]) => init(buildModel(lm, mo, pb, kd)))
+  .catch((err) => {
+    $('version').textContent = 'unavailable';
+    $('canvas').innerHTML = `<div class="err"><p><b>The model catalogs could not be loaded.</b></p><p>${esc(err.message)}. If you opened this file directly from disk, serve the repository root instead (for example <code>python -m http.server</code>) and open <code>/site/</code>.</p></div>`;
+    $('panel').hidden = true;
+  });
+
+function init(M) {
+  const state = { hover: null, sel: null, motion: null, module: null, kind: null, query: '', inherit: true, view: 'graph' };
+
+  /* Header */
+  $('version').textContent = M.version;
+  $('status').textContent = cap(M.status);
+  $('stats').innerHTML = [
+    [M.classes.length, 'classes'], [M.relCount, 'relationships'], [M.attrCount, 'attributes'],
+    [M.modules.length, 'modules'], [M.motions.length, 'motions'],
+  ].map(([n, l]) => `<span><b>${n}</b>${l}</span>`).join('');
+
+  /* Controls */
+  $('class-list').innerHTML = M.classes.map((c) => `<option value="${esc(c.id)}">`).join('');
+  const sel = $('motion');
+  for (const pb of M.playbooks) {
+    const g = document.createElement('optgroup');
+    g.label = pb.name;
+    for (const m of M.motions.filter((x) => x.playbook_id === pb.id)) {
+      const o = document.createElement('option');
+      o.value = m.id; o.textContent = `${m.id} · ${m.name}`;
+      g.appendChild(o);
+    }
+    sel.appendChild(g);
+  }
+
+  /* Legend */
+  const kindCounts = d3.rollup(M.classes, (v) => v.length, (c) => c.kind);
+  const otherKinds = [...kindCounts.keys()].filter((k) => !COLORED_KINDS.includes(k)).sort((a, b) => kindCounts.get(b) - kindCounts.get(a));
+  const otherN = d3.sum(otherKinds, (k) => kindCounts.get(k));
+  $('legend').innerHTML =
+    COLORED_KINDS.map((k) => `<span data-kind="${k}" title="${esc(M.kindDefs[k] || '')}"><i class="sw" style="background:${kindVar(k)}"></i>${cap(k)} <span class="n">${kindCounts.get(k) || 0}</span></span>`).join('') +
+    `<span data-kind="__other" title="${esc(otherKinds.map((k) => `${k} ${kindCounts.get(k)}`).join(' · '))}"><i class="sw" style="background:var(--k-other)"></i>Other kinds <span class="n">${otherN}</span></span>` +
+    `<span title="Object property: domain → range"><svg viewBox="0 0 20 9"><path d="M1 4.5h14" stroke="var(--edge-hl)" stroke-width="1.2"/><path d="M14 1.5l4.5 3-4.5 3z" fill="var(--edge-hl)"/></svg>Relationship</span>` +
+    `<span title="rdfs:subClassOf"><svg viewBox="0 0 20 9"><path d="M1 4.5h12" stroke="var(--edge-hl)" stroke-width="1.2"/><path d="M13 1.2l5.5 3.3-5.5 3.3z" fill="var(--surface)" stroke="var(--edge-hl)" stroke-width="1.1"/></svg>Subclass of</span>`;
+  $('legend').querySelectorAll('[data-kind]').forEach((el) => {
+    el.addEventListener('pointerenter', () => { state.kind = el.dataset.kind; applyFocus(); });
+    el.addEventListener('pointerleave', () => { state.kind = null; applyFocus(); });
+  });
+
+  /* ---------- Layout ---------- */
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const nodes = M.classes;
+  for (const n of nodes) {
+    n.r = 4.5 + Math.sqrt(n.deg) * 1.9;
+    n.hub = n.deg >= 7;
+    n.lw = measure.measureText(n.id).width * (n.hub ? 1.06 : 1);
+  }
+  const ring = [...RING.filter((m) => M.modules.includes(m)), ...M.modules.filter((m) => m !== 'foundation' && !RING.includes(m))];
+  const centers = { foundation: { x: 0, y: 0 } };
+  ring.forEach((m, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / ring.length;
+    centers[m] = { x: Math.cos(a) * 470, y: Math.sin(a) * 330 };
+  });
+  nodes.forEach((n, i) => {
+    const c = centers[n.module] || { x: 0, y: 0 };
+    const a = i * 2.39996, rr = 14 * Math.sqrt(i % 12 + 1);
+    n.x = c.x + Math.cos(a) * rr; n.y = c.y + Math.sin(a) * rr;
+  });
+  const sameMod = (l) => l.source.module === l.target.module;
+  const sim = d3.forceSimulation(nodes)
+    .randomSource(d3.randomLcg(0.42))
+    .force('link', d3.forceLink(M.links).id((d) => d.id)
+      .distance((l) => (sameMod(l) ? 58 : 150)).strength((l) => (sameMod(l) ? 0.35 : 0.025)))
+    .force('charge', d3.forceManyBody().strength(-210).distanceMax(360))
+    .force('x', d3.forceX((d) => (centers[d.module] || { x: 0 }).x).strength(0.16))
+    .force('y', d3.forceY((d) => (centers[d.module] || { y: 0 }).y).strength(0.2))
+    .force('collide', d3.forceCollide((d) => d.r + 7).iterations(2))
+    .force('labels', forceLabels())
+    .stop();
+  for (let i = 0; i < 600; i++) sim.tick();
+
+  // Labels sit to the right of each point, so overlap is a box test, not a circle test.
+  function forceLabels() {
+    let ns = [];
+    function force() {
+      for (let i = 0; i < ns.length; i++) {
+        for (let j = i + 1; j < ns.length; j++) {
+          const a = ns[i], b = ns[j];
+          const [L, R] = a.x <= b.x ? [a, b] : [b, a];
+          const need = L.r + 5 + L.lw + 8 + R.r;
+          const dx = R.x - L.x, dy = R.y - L.y;
+          const vh = 13 + Math.max(L.r, R.r) * 0.6;
+          if (dx >= need || Math.abs(dy) >= vh) continue;
+          const ox = need - dx, oy = vh - Math.abs(dy);
+          if (oy < ox) {
+            const s = (dy >= 0 ? 1 : -1) * oy * 0.25;
+            R.vy += s; L.vy -= s;
+          } else {
+            const s = ox * 0.25;
+            R.vx += s; L.vx -= s;
+          }
+        }
+      }
+    }
+    force.initialize = (n) => { ns = n; };
+    return force;
+  }
+
+  /* ---------- Render ---------- */
+  const svg = d3.select('#svg');
+  const defs = svg.append('defs');
+  defs.append('marker').attr('id', 'arr').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+    .attr('markerWidth', 6).attr('markerHeight', 6).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto')
+    .append('path').attr('d', 'M0,1 L9,5 L0,9 z').attr('fill', 'context-stroke');
+  defs.append('marker').attr('id', 'tri').attr('viewBox', '0 0 12 12').attr('refX', 11).attr('refY', 6)
+    .attr('markerWidth', 9).attr('markerHeight', 9).attr('markerUnits', 'userSpaceOnUse').attr('orient', 'auto')
+    .append('path').attr('d', 'M1,1.5 L11,6 L1,10.5 z').attr('fill', 'var(--surface)').attr('stroke', 'context-stroke').attr('stroke-width', 1.2);
+
+  const root = svg.append('g');
+  const gHull = root.append('g');
+  const gLink = root.append('g');
+  const gHit = root.append('g');
+  const gNode = root.append('g');
+  const gHullLabel = root.append('g');
+
+  const byModule = d3.group(nodes, (n) => n.module);
+  const hullData = [...byModule].map(([module, members]) => ({ module, members }));
+
+  function hullPath(members) {
+    const pts = [];
+    for (const n of members) {
+      const pad = n.r + 16;
+      for (let k = 0; k < 10; k++) {
+        const a = (k * Math.PI) / 5;
+        pts.push([n.x + Math.cos(a) * pad, n.y + Math.sin(a) * pad]);
+      }
+      pts.push([n.x + n.r + 10 + n.lw, n.y - 10], [n.x + n.r + 10 + n.lw, n.y + 10]);
+    }
+    const h = d3.polygonHull(pts);
+    return d3.line().curve(d3.curveCatmullRomClosed.alpha(0.6))(h);
+  }
+  const hulls = gHull.selectAll('path').data(hullData).join('path').attr('class', 'hull');
+  const hullLabels = gHullLabel.selectAll('text').data(hullData).join('text')
+    .attr('class', 'hull-label').attr('text-anchor', 'middle').text((d) => d.module)
+    .attr('role', 'button').attr('tabindex', 0)
+    .on('click', (ev, d) => { state.module = state.module === d.module ? null : d.module; state.sel = null; render(); })
+    .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.currentTarget.dispatchEvent(new MouseEvent('click')); } });
+
+  function linkPath(l) {
+    const s = l.source, t = l.target;
+    if (s === t) {
+      const x = s.x, y = s.y, r = s.r;
+      return `M${x + r * 0.6},${y - r * 0.8} C${x + r + 30},${y - r - 34} ${x + r + 38},${y + r} ${x + r + 3},${y + r * 0.45}`;
+    }
+    const dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy) || 1;
+    const curv = (l.type === 'sub' ? 0.0 : 0.13) + l.idx * 0.26;
+    const k = curv * d;
+    const mx = (s.x + t.x) / 2 - (dy / d) * k, my = (s.y + t.y) / 2 + (dx / d) * k;
+    const sx = mx - s.x, sy = my - s.y, sl = Math.hypot(sx, sy) || 1;
+    const ex = t.x - mx, ey = t.y - my, el = Math.hypot(ex, ey) || 1;
+    const x1 = s.x + (sx / sl) * (s.r + 1.5), y1 = s.y + (sy / sl) * (s.r + 1.5);
+    const x2 = t.x - (ex / el) * (t.r + 3), y2 = t.y - (ey / el) * (t.r + 3);
+    return `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+  }
+
+  const linkSel = gLink.selectAll('path').data(M.links).join('path')
+    .attr('class', (l) => `link ${l.type}`)
+    .attr('marker-end', (l) => (l.type === 'sub' ? 'url(#tri)' : 'url(#arr)'));
+  const hitSel = gHit.selectAll('path').data(M.links).join('path').attr('class', 'hit')
+    .on('pointerenter', (ev, l) => showTip(ev, linkTip(l)))
+    .on('pointermove', moveTip)
+    .on('pointerleave', hideTip);
+
+  const nodeSel = gNode.selectAll('g').data(nodes, (d) => d.id).join('g')
+    .attr('class', (d) => `node${d.hub ? ' hub' : ''}`)
+    .attr('tabindex', 0).attr('role', 'button')
+    .attr('aria-label', (d) => `${d.id}, ${d.kind}, ${d.module} module`);
+  nodeSel.append('circle').attr('class', 'hitc').attr('r', (d) => Math.max(d.r + 6, 12));
+  nodeSel.append('circle').attr('class', 'ring').attr('r', (d) => d.r + 3.5);
+  nodeSel.append('circle').attr('class', 'dot').attr('r', (d) => d.r).attr('fill', (d) => kindVar(d.kind));
+  nodeSel.append('text').attr('x', (d) => d.r + 5).attr('dy', '0.34em').text((d) => d.id);
+
+  nodeSel
+    .on('pointerenter', (ev, d) => { state.hover = d; applyFocus(); showTip(ev, nodeTip(d)); })
+    .on('pointermove', moveTip)
+    .on('pointerleave', () => { state.hover = null; applyFocus(); hideTip(); })
+    .on('focus', (ev, d) => { state.hover = d; applyFocus(); })
+    .on('blur', () => { state.hover = null; applyFocus(); })
+    .on('click', (ev, d) => { ev.stopPropagation(); selectClass(d.id === state.sel ? null : d.id); })
+    .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectClass(d.id); } });
+
+  nodeSel.call(d3.drag()
+    .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.15).restart(); d.fx = d.x; d.fy = d.y; hideTip(); })
+    .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+    .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+  sim.on('tick', positions);
+
+  function positions() {
+    nodeSel.attr('transform', (d) => `translate(${d.x},${d.y})`);
+    linkSel.attr('d', linkPath);
+    hitSel.attr('d', linkPath);
+    hulls.attr('d', (d) => hullPath(d.members));
+    hullLabels.each(function (d) {
+      const top = d3.min(d.members, (n) => n.y - n.r);
+      const cx = d3.mean(d.members, (n) => n.x + n.lw / 2);
+      d3.select(this).attr('x', cx).attr('y', top - 22);
+    });
+  }
+  positions();
+
+  /* Zoom */
+  const zoom = d3.zoom().scaleExtent([0.25, 4]).on('zoom', (ev) => {
+    root.attr('transform', ev.transform);
+    svg.classed('far', ev.transform.k < 0.62);
+  });
+  svg.call(zoom).on('dblclick.zoom', null);
+  svg.on('click', () => { if (state.sel || state.module) { state.sel = null; state.module = null; render(); } });
+  const dur = reduceMotion ? 0 : 450;
+
+  function fit(subset, animate = true) {
+    const el = svg.node();
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    const pts = subset && subset.length ? subset : nodes;
+    const x0 = d3.min(pts, (n) => n.x - n.r) - 40, x1 = d3.max(pts, (n) => n.x + n.r + n.lw + 10) + 40;
+    const y0 = d3.min(pts, (n) => n.y - n.r) - 50, y1 = d3.max(pts, (n) => n.y + n.r) + 70;
+    const k = Math.min(2, 0.94 * Math.min(W / (x1 - x0), H / (y1 - y0)));
+    const t = d3.zoomIdentity.translate(W / 2, H / 2 - 10).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    (animate && dur ? svg.transition().duration(dur) : svg).call(zoom.transform, t);
+  }
+  $('zoom-in').onclick = () => svg.transition().duration(dur).call(zoom.scaleBy, 1.35);
+  $('zoom-out').onclick = () => svg.transition().duration(dur).call(zoom.scaleBy, 1 / 1.35);
+  $('zoom-fit').onclick = () => fit(null);
+  // Re-frame on size changes (including the observer's first callback) without losing the current focus.
+  let lastSize = '';
+  new ResizeObserver(() => {
+    const el = svg.node(), size = `${el.clientWidth}x${el.clientHeight}`;
+    if (state.view !== 'graph' || size === lastSize || !el.clientWidth) return;
+    lastSize = size;
+    reframe(false);
+  }).observe($('canvas'));
+
+  /* ---------- Focus / highlight ---------- */
+  function focusSet() {
+    const n = state.hover || (state.sel && M.byId.get(state.sel));
+    if (n) {
+      const ids = new Set([n.id]);
+      const edges = new Set();
+      for (const l of M.links) {
+        if (!state.inherit && l.type === 'sub') continue;
+        if (l.source === n || l.target === n) { ids.add(l.source.id); ids.add(l.target.id); edges.add(l.id); }
+      }
+      return { ids, edges, mode: 'node' };
+    }
+    let ids = null;
+    if (state.kind) ids = new Set(nodes.filter((c) => (state.kind === '__other' ? !COLORED_KINDS.includes(c.kind) : c.kind === state.kind)).map((c) => c.id));
+    else if (state.motion) ids = M.motions.find((m) => m.id === state.motion).classSet;
+    else if (state.module) ids = new Set(byModule.get(state.module).map((c) => c.id));
+    else if (state.query) {
+      const q = state.query.toLowerCase();
+      ids = new Set(nodes.filter((c) => c.id.toLowerCase().includes(q)).map((c) => c.id));
+    }
+    if (!ids) return null;
+    const edges = new Set(M.links.filter((l) => ids.has(l.source.id) && ids.has(l.target.id)).map((l) => l.id));
+    return { ids, edges, mode: 'set' };
+  }
+  function applyFocus() {
+    const f = focusSet();
+    nodeSel.classed('dim', (d) => !!f && !f.ids.has(d.id))
+      .classed('lit', (d) => !!f && f.ids.has(d.id))
+      .classed('sel', (d) => d.id === state.sel);
+    linkSel.classed('dim', (l) => !!f && !f.edges.has(l.id))
+      .classed('hl', (l) => !!f && f.mode === 'node' && f.edges.has(l.id));
+    hullLabels.classed('on', (d) => d.module === state.module);
+  }
+  function applyInherit() {
+    linkSel.attr('display', (l) => (l.type === 'sub' && !state.inherit ? 'none' : null));
+    hitSel.attr('display', (l) => (l.type === 'sub' && !state.inherit ? 'none' : null));
+  }
+
+  /* ---------- Tooltip ---------- */
+  const tip = $('tip');
+  function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); moveTip(ev); }
+  function moveTip(ev) {
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+    tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
+  }
+  function hideTip() { tip.classList.remove('on'); }
+  const trunc = (s, n = 170) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+  function nodeTip(d) {
+    return `<div class="t">${esc(d.id)}</div><div class="m">${esc(cap(d.kind))} · ${esc(d.module)} · ${d.attrs.length} attributes</div>` +
+      (d.def ? `<div class="d">${esc(trunc(d.def))}</div>` : '');
+  }
+  function linkTip(l) {
+    if (l.type === 'sub') return `<div class="t">${esc(l.source.id)} <span class="arrow">is a</span> ${esc(l.target.id)}</div><div class="m">rdfs:subClassOf</div>`;
+    return `<div class="t">${esc(l.source.id)}<span class="arrow">—</span>${esc(l.name)}<span class="arrow">→</span>${esc(l.target.id)}</div>` +
+      (l.def ? `<div class="d">${esc(trunc(l.def))}</div>` : '<div class="d none">No definition stated in the source model.</div>');
+  }
+
+  /* ---------- Panel ---------- */
+  const panel = $('panel');
+  const kindChip = (k) => `<span class="chip"><i class="sw" style="background:${kindVar(k)}"></i>${esc(cap(k))}</span>`;
+  const classBtn = (id) => `<button class="link-btn" data-class="${esc(id)}">${esc(id)}</button>`;
+  const typeName = (r) => short(r);
+
+  function overviewHTML() {
+    const total = M.classes.length;
+    const kinds = [...kindCounts].sort((a, b) => b[1] - a[1]);
+    const bar = kinds.map(([k, n]) => `<i style="width:${(n / total) * 100}%;background:${kindVar(k)}" title="${esc(k)} ${n}"></i>`).join('');
+    const mods = [...byModule].sort((a, b) => b[1].length - a[1].length);
+    return `<div class="eyebrow">Overview</div><h2>Canonical ontology</h2>
+      <p>Classes are drawn as points, grouped by module; arcs are object properties from domain to range. Colour shows each class's element kind.</p>
+      <h3>Element kinds</h3><div class="kindbar">${bar}</div>
+      <ul class="rows">${kinds.map(([k, n]) => `<li><span class="k">${kindChip(k)}</span><span class="v">${n}</span></li>`).join('')}</ul>
+      <h3>Modules</h3>
+      <ul class="rows">${mods.map(([m, v]) => `<li><span class="k"><button class="link-btn" data-module="${esc(m)}">${esc(cap(m))}</button></span><span class="v">${v.length} classes</span></li>`).join('')}</ul>
+      <p class="note">${M.rootSubs} business classes specialise <button class="link-btn" data-class="${ROOT_CLASS}">${ROOT_CLASS}</button> and inherit its ${M.rootAttrs} attributes; those links are folded out of the graph for clarity.</p>
+      <div class="hint">Select a class to see its definition, attributes and relationships. Choose a motion above to see the slice of the model it requires. Drag to rearrange; scroll to zoom.</div>`;
+  }
+
+  function classHTML(c) {
+    const motionChips = c.motions.map((m) => `<button class="chip" data-motion="${esc(m.id)}" title="${esc(m.name)}">${esc(m.id)}</button>`).join('');
+    const outRows = c.out.map((l) => `<li><span class="k c">${esc(l.name)}<span class="arrow">→</span>${classBtn(l.target.id)}</span></li>`).join('');
+    const inRows = c.inc.filter((l) => l.source !== c).map((l) => `<li><span class="k c">${classBtn(l.source.id)}<span class="arrow">·</span>${esc(l.name)}</span></li>`).join('');
+    const attrRows = c.attrs.map((a) => `<li title="${esc(a.definition || 'No definition stated in the source model.')}"><span class="k">${esc(a.name)}</span><span class="v">${esc(a.ranges.map(typeName).join(', '))}</span></li>`).join('');
+    const supers = c.supers.map(classBtn).join(', ');
+    const subs = M.classes.filter((x) => x.supers.includes(c.id));
+    const kindDef = M.kindDefs[c.kind];
+    return `<div class="eyebrow">${esc(cap(c.module))} module</div><h2>${esc(c.id)}</h2>
+      <div class="chips">${kindChip(c.kind)}${c.anchor ? `<span class="chip" title="Record time anchor">dated by <code>${esc(c.anchor)}</code></span>` : ''}</div>
+      <p>${esc(c.def || 'No definition stated.')}</p>
+      ${supers ? `<p class="note">Specialises ${supers}</p>` : ''}
+      ${subs.length ? `<p class="note">${c.id === ROOT_CLASS ? `Specialised by ${subs.length} classes` : `Specialised by ${subs.map((s) => classBtn(s.id)).join(', ')}`}</p>` : ''}
+      ${c.out.length ? `<h3>Relationships out · ${c.out.length}</h3><ul class="rows">${outRows}</ul>` : ''}
+      ${inRows ? `<h3>Referenced by · ${c.inc.filter((l) => l.source !== c).length}</h3><ul class="rows">${inRows}</ul>` : ''}
+      <h3>Attributes · ${c.attrs.length}</h3>
+      ${c.attrs.length ? `<ul class="rows">${attrRows}</ul>` : '<p class="note">No attributes declared directly.</p>'}
+      ${c.supers.includes(ROOT_CLASS) ? `<p class="note">Plus ${M.rootAttrs} inherited from ${classBtn(ROOT_CLASS)}.</p>` : ''}
+      ${motionChips ? `<h3>Required by motions · ${c.motions.length}</h3><div class="chips">${motionChips}</div>` : ''}
+      ${kindDef ? `<h3>${esc(cap(c.kind))}</h3><p class="note">${esc(kindDef)}</p>` : ''}`;
+  }
+
+  function motionHTML(m) {
+    const ids = [...m.classSet].sort();
+    const fields = m.required_terms.length - ids.length;
+    return `<div class="eyebrow">${esc(m.playbook ? m.playbook.name : m.playbook_id)}</div><h2>${esc(m.id)} · ${esc(m.name)}</h2>
+      <div class="chips"><span class="chip">${esc(m.priority)} priority</span></div>
+      ${m.playbook ? `<p>${esc(m.playbook.outcome)}</p>` : ''}
+      ${m.output_contract ? `<h3>Output contract</h3><p>${esc(m.output_contract)}</p>` : ''}
+      <h3>Classes required · ${ids.length}</h3>
+      <ul class="rows">${ids.map((id) => { const c = M.byId.get(id); return `<li><span class="k">${classBtn(id)}</span><span class="v">${esc(c.kind)}</span></li>`; }).join('')}</ul>
+      <p class="note">Plus ${fields} required properties.</p>
+      ${m.evidence_sources && m.evidence_sources.length ? `<h3>Evidence sources</h3><div class="chips">${m.evidence_sources.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+      ${m.maturity ? `<h3>Maturity</h3><p class="note">${esc(m.maturity)}. ${esc(cap(m.execution_owner))}.</p>` : ''}`;
+  }
+
+  function moduleHTML(mod) {
+    const members = byModule.get(mod).slice().sort((a, b) => a.id.localeCompare(b.id));
+    return `<div class="eyebrow">Module</div><h2>${esc(cap(mod))}</h2>
+      <ul class="rows">${members.map((c) => `<li><span class="k">${classBtn(c.id)}</span><span class="v">${esc(c.kind)}</span></li>`).join('')}</ul>
+      <p class="note"><button class="link-btn" data-clear="1">Back to overview</button></p>`;
+  }
+
+  function renderPanel() {
+    let html;
+    if (state.sel) html = classHTML(M.byId.get(state.sel));
+    else if (state.motion) html = motionHTML(M.motions.find((m) => m.id === state.motion));
+    else if (state.module) html = moduleHTML(state.module);
+    else html = overviewHTML();
+    panel.innerHTML = html;
+    panel.scrollTop = 0;
+  }
+  panel.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-class],[data-motion],[data-module],[data-clear]');
+    if (!b) return;
+    if (b.dataset.class) selectClass(b.dataset.class, true);
+    else if (b.dataset.motion) { $('motion').value = b.dataset.motion; state.motion = b.dataset.motion; state.sel = null; render(); fitFocus(); }
+    else if (b.dataset.module) { state.module = b.dataset.module; state.sel = null; render(); fitFocus(); }
+    else if (b.dataset.clear) { state.module = null; state.sel = null; render(); }
+  });
+
+  /* ---------- Table ---------- */
+  const tableCols = [
+    { key: 'id', label: 'Class', get: (c) => c.id },
+    { key: 'kind', label: 'Kind', get: (c) => c.kind },
+    { key: 'module', label: 'Module', get: (c) => c.module },
+    { key: 'attrs', label: 'Attributes', get: (c) => c.attrs.length, num: true },
+    { key: 'out', label: 'Rel. out', get: (c) => c.out.length, num: true },
+    { key: 'inc', label: 'Rel. in', get: (c) => c.inc.length, num: true },
+    { key: 'motions', label: 'Motions', get: (c) => c.motions.length, num: true },
+    { key: 'def', label: 'Definition', get: (c) => c.def },
+  ];
+  const tsort = { key: 'module', dir: 1 };
+  function renderTable() {
+    const col = tableCols.find((c) => c.key === tsort.key);
+    const f = focusSet();
+    const rows = M.classes.filter((c) => !f || f.ids.has(c.id)).slice().sort((a, b) => {
+      const x = col.get(a), y = col.get(b);
+      const r = col.num ? x - y : String(x).localeCompare(String(y));
+      return (r || a.id.localeCompare(b.id)) * tsort.dir;
+    });
+    $('tablewrap').innerHTML = `<table><thead><tr>${tableCols.map((c) => `<th data-key="${c.key}" scope="col" ${c.key === tsort.key ? `aria-sort="${tsort.dir > 0 ? 'ascending' : 'descending'}"` : ''} ${c.num ? 'style="text-align:right"' : ''}>${c.label}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map((c) => `<tr data-class="${esc(c.id)}" tabindex="0">${tableCols.map((col) => {
+        const v = col.get(c);
+        if (col.key === 'kind') return `<td><span class="chip" style="border:0;padding:0">${`<i class="sw" style="background:${kindVar(v)}"></i>`}${esc(v)}</span></td>`;
+        return `<td class="${col.num ? 'num' : col.key === 'def' ? 'def' : ''}">${esc(v)}</td>`;
+      }).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  $('tablewrap').addEventListener('click', (ev) => {
+    const th = ev.target.closest('th');
+    if (th) { tsort.dir = tsort.key === th.dataset.key ? -tsort.dir : 1; tsort.key = th.dataset.key; renderTable(); return; }
+    const tr = ev.target.closest('tr[data-class]');
+    if (tr) { setView('graph'); selectClass(tr.dataset.class, true); }
+  });
+  $('tablewrap').addEventListener('keydown', (ev) => {
+    const tr = ev.target.closest('tr[data-class]');
+    if (tr && ev.key === 'Enter') { setView('graph'); selectClass(tr.dataset.class, true); }
+  });
+
+  function setView(v) {
+    state.view = v;
+    $('view-graph').setAttribute('aria-pressed', v === 'graph');
+    $('view-table').setAttribute('aria-pressed', v === 'table');
+    $('canvas').hidden = v !== 'graph';
+    $('tablewrap').hidden = v !== 'table';
+    if (v === 'table') renderTable(); else requestAnimationFrame(() => reframe(false));
+  }
+  $('view-graph').onclick = () => setView('graph');
+  $('view-table').onclick = () => setView('table');
+
+  /* ---------- State changes ---------- */
+  function syncHash() {
+    const h = state.sel ? `#class=${encodeURIComponent(state.sel)}` : state.motion ? `#motion=${encodeURIComponent(state.motion)}` : state.module ? `#module=${encodeURIComponent(state.module)}` : ' ';
+    try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (_) {}
+  }
+  function render() { applyFocus(); renderPanel(); syncHash(); if (state.view === 'table') renderTable(); }
+  function fitFocus() {
+    const f = focusSet();
+    if (f) fit(nodes.filter((n) => f.ids.has(n.id)));
+  }
+  function centerOn(n, animate = true) {
+    const el = svg.node();
+    const k = Math.max(d3.zoomTransform(el).k, 1.1);
+    const t = d3.zoomIdentity.translate(el.clientWidth / 2, el.clientHeight / 2).scale(k).translate(-n.x, -n.y);
+    (animate && dur ? svg.transition().duration(dur) : svg).call(zoom.transform, t);
+  }
+  function reframe(animate) {
+    if (state.sel) centerOn(M.byId.get(state.sel), animate);
+    else if (state.motion || state.module) { const f = focusSet(); fit(nodes.filter((n) => f.ids.has(n.id)), animate); }
+    else fit(null, animate);
+  }
+  function selectClass(id, recenter) {
+    state.sel = id && M.byId.has(id) ? id : null;
+    render();
+    if (state.sel && recenter) centerOn(M.byId.get(state.sel));
+  }
+
+  $('motion').addEventListener('change', (ev) => { state.motion = ev.target.value || null; state.sel = null; state.module = null; render(); if (state.motion) fitFocus(); else fit(null); });
+  $('search').addEventListener('input', (ev) => {
+    state.query = ev.target.value.trim();
+    if (M.byId.has(state.query)) { selectClass(state.query, true); return; }
+    applyFocus(); if (state.view === 'table') renderTable();
+  });
+  $('search').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Enter') return;
+    const q = state.query.toLowerCase();
+    const hit = nodes.find((c) => c.id.toLowerCase() === q) || nodes.find((c) => c.id.toLowerCase().startsWith(q)) || nodes.find((c) => c.id.toLowerCase().includes(q));
+    if (hit) selectClass(hit.id, true);
+  });
+  $('inherit').addEventListener('click', (ev) => {
+    state.inherit = !state.inherit;
+    ev.currentTarget.setAttribute('aria-pressed', state.inherit);
+    applyInherit(); applyFocus();
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    if (state.sel) state.sel = null;
+    else if (state.module) state.module = null;
+    else if (state.motion) { state.motion = null; $('motion').value = ''; }
+    else if (state.query) { state.query = ''; $('search').value = ''; }
+    render();
+  });
+
+  /* Deep links: #class=Account, #motion=M-05, #module=revenue */
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('motion') && M.motions.some((m) => m.id === h.get('motion'))) { state.motion = h.get('motion'); $('motion').value = state.motion; }
+  if (h.get('module') && byModule.has(h.get('module'))) state.module = h.get('module');
+  if (h.get('class') && M.byId.has(h.get('class'))) state.sel = h.get('class');
+
+  applyInherit();
+  render();
+  reframe(false);
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:agreementDocument a owl:ObjectProperty ;
+    rdfs:domain fop:ServiceAgreement ;
+    rdfs:range fop:ClientDocument ;
+    skos:definition "Executed agreement document." .
+
+<https://finopspartners.io/ontology/wdm/bridge--evidence--revenue> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/evidence>,
+        <https://finopspartners.io/ontology/wdm/metadata>,
+        <https://finopspartners.io/ontology/wdm/revenue> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/bridge--evidence--revenue> ;
+    owl:versionInfo "1.0.0" .
+

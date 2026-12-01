@@ -1,0 +1,73 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:allowedRangeClass a owl:AnnotationProperty ;
+    skos:definition "Class the value of a broadly ranged relationship must belong to; enforced by SHACL, not by OWL range." .
+
+fop:assertion a owl:AnnotationProperty ;
+    rdfs:label "assertion" ;
+    skos:definition "Testable statement a truth contract checks." .
+
+fop:checkedIn a owl:AnnotationProperty ;
+    rdfs:label "checkedIn" ;
+    skos:definition "Done-test this contract belongs to." .
+
+fop:codeSet a owl:AnnotationProperty ;
+    skos:definition "Concept scheme that governs the allowed values of this attribute." .
+
+fop:controlClass a owl:AnnotationProperty ;
+    skos:definition "Governance and security control class that applies to this term" .
+
+fop:dataSensitivity a owl:AnnotationProperty ;
+    skos:definition "Data sensitivity class: PII or restricted-PII. Restricted values must be masked and not copied downstream without approval." .
+
+fop:derivedView a owl:AnnotationProperty ;
+    skos:definition "This property is a convenience view derived from the named authoritative record; it is not a separate source of truth." .
+
+fop:elementKind a owl:AnnotationProperty ;
+    rdfs:label "element kind" ;
+    skos:definition "What a class represents, independent of OWL typing: abstract = Base class supplying shared identity, provenance and time attributes; never instantiated on its own.; entity = Exists on its own and has its own identity, independent of any one relationship or date.; relationship = Exists only to link two or more other classes, and carries facts about the link (role, share, dates, amount applied). Must declare at least two object properties to other classes.; record = A dated fact, event, measure or observation about other classes. Must have a time anchor.; reference = A controlled classification, code or period that other classes point to.; identifier = A qualified source identifier that keys canonical records across systems: source system, tenant, object type and native value.; provenance = Evidence and context about how a fact is known: source records, field-level assertions and scenarios.; rule = Firm-governed configuration that turns one kind of record into another, such as a posting rule.; governance = Retained definitions of reports and truth contracts the model must support." .
+
+fop:lifecycleStage a owl:AnnotationProperty ;
+    rdfs:label "lifecycleStage" ;
+    skos:definition "Bill, Collect, Record, Report, or Foundation." .
+
+fop:modelMaturity a owl:AnnotationProperty ;
+    skos:definition "Design maturity annotation carried from the source model: core or extension." .
+
+fop:physicalMapping a owl:AnnotationProperty ;
+    rdfs:label "physicalMapping" ;
+    skos:definition "Where the element lives in a physical model (partner platform or ERP). Filled during crosswalk." .
+
+fop:recordTimeAnchor a owl:AnnotationProperty ;
+    rdfs:label "record time anchor" ;
+    skos:definition "Attribute, or relationship>Class.attribute path, that dates instances of a record class." .
+
+fop:requiredBy a owl:AnnotationProperty ;
+    rdfs:label "requiredBy" ;
+    skos:definition "Report that needs this element. Every class must be required by at least one report." .
+
+fop:rollUp a owl:AnnotationProperty ;
+    rdfs:label "rollUp" ;
+    skos:definition "Named aggregation hierarchy this relationship belongs to." .
+
+fop:sensitivity a owl:AnnotationProperty ;
+    rdfs:label "sensitivity" ;
+    skos:definition "Access classification: Client PII, Client financial, Firm confidential, Firm financial, Reference." .
+
+fop:sourceSystem a owl:AnnotationProperty ;
+    rdfs:label "sourceSystem" ;
+    skos:definition "Expected system of origin in a client environment." .
+
+fop:tier a owl:AnnotationProperty ;
+    rdfs:label "tier" ;
+    skos:definition "Model tier: 1 Client, 2 Revenue lifecycle, 3 Enterprise, or Reference." .
+
+<https://finopspartners.io/ontology/wdm/metadata> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/metadata> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,431 @@
+@prefix cmnscls: <https://www.omg.org/spec/Commons/Classifiers/> .
+@prefix cmnscol: <https://www.omg.org/spec/Commons/Collections/> .
+@prefix cmnscxtid: <https://www.omg.org/spec/Commons/ContextualIdentifiers/> .
+@prefix cmnsdoc: <https://www.omg.org/spec/Commons/Documents/> .
+@prefix cmnsdsg: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix cmnsdt: <https://www.omg.org/spec/Commons/DatesAndTimes/> .
+@prefix cmnsid: <https://www.omg.org/spec/Commons/Identifiers/> .
+@prefix cmnsloc: <https://www.omg.org/spec/Commons/Locations/> .
+@prefix cmnsorg: <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix cmnspts: <https://www.omg.org/spec/Commons/PartiesAndSituations/> .
+@prefix cmnsrga: <https://www.omg.org/spec/Commons/RegulatoryAgencies/> .
+@prefix cmnsrlcmp: <https://www.omg.org/spec/Commons/RolesAndCompositions/> .
+@prefix cmnssf: <https://www.omg.org/spec/Commons/SitesAndFacilities/> .
+@prefix fibobeoaccctl: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+@prefix fibobeoaccown: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+@prefix fibofbcfctbreg: <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/> .
+@prefix fibofbcfctfse: <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/> .
+@prefix fibofbcfifi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix fibofbcpascaa: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/> .
+@prefix fibofbcpasfpas: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/> .
+@prefix fibofndaapppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibofndacccur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibofndagrctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix fibofndarrasmt: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Assessments/> .
+@prefix fibofndarrrep: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Reporting/> .
+@prefix fibofnddtfd: <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+@prefix fibofnddtoc: <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/Occurrences/> .
+@prefix fibofndgaoobj: <https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/> .
+@prefix fibofndlawlcap: <https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity/> .
+@prefix fibofndoacown: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibofndorgfm: <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/> .
+@prefix fibofndpaspas: <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/> .
+@prefix fibofndpaspsch: <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/PaymentsAndSchedules/> .
+@prefix fibofndplcadr: <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/> .
+@prefix fibofndptypty: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+@prefix fibofndrelrel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix fiboseceqeq: <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/> .
+@prefix fibosecfundciv: <https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/CollectiveInvestmentVehicles/> .
+@prefix fibosecseccls: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesClassification/> .
+@prefix fibosecsecid: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/> .
+@prefix fibosecsecidind: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+fop:Account rdfs:subClassOf fibofbcpascaa:InvestmentAccount .
+
+fop:AccountBalance skos:relatedMatch fibofbcpascaa:Balance .
+
+fop:AccountRole skos:broadMatch cmnspts:PartyRole ;
+    skos:relatedMatch fibofbcpascaa:AccountOwnership .
+
+fop:AccountingEvent skos:relatedMatch fibofbcpascaa:AccountingTransaction .
+
+fop:AccountingPeriod skos:broadMatch cmnsdt:ExplicitDatePeriod ;
+    skos:closeMatch fibofnddtfd:CalendarPeriod .
+
+fop:Address skos:closeMatch fibofndplcadr:Address .
+
+fop:Advisor skos:closeMatch fibofbcpascaa:RelationshipManager ;
+    skos:relatedMatch fibofndorgfm:Employee .
+
+fop:AdvisorAction skos:broadMatch fibofnddtoc:Occurrence .
+
+fop:AdvisorAssignment skos:broadMatch cmnspts:PartyRole ;
+    skos:relatedMatch fibofbcpascaa:RelationshipManager .
+
+fop:AdvisorCompensation skos:relatedMatch fibofndorgfm:Employment .
+
+fop:Assessment rdfs:subClassOf fibofndarrasmt:AssessmentEvent .
+
+fop:AssetClass rdfs:subClassOf fibosecseccls:FinancialInstrumentClassifier ;
+    skos:closeMatch fibosecseccls:AssetClass .
+
+fop:BillingGroup skos:broadMatch cmnscol:Collection .
+
+fop:CanonicalRecord skos:closeMatch cmnsdoc:Record .
+
+fop:CaseMilestone skos:relatedMatch fibofndagrctr:MilestoneEvent .
+
+fop:CashApplication skos:relatedMatch fibofndpaspsch:Payment .
+
+fop:CashReceipt rdfs:subClassOf fibofndpaspsch:Payment .
+
+fop:ChartOfAccounts skos:closeMatch fibofbcpascaa:ChartOfAccounts .
+
+fop:ClientDocument rdfs:subClassOf cmnsdoc:Document ;
+    skos:relatedMatch fibofndagrctr:ContractDocument .
+
+fop:CompensationPlan skos:relatedMatch fibofndorgfm:Employment .
+
+fop:ContactPoint skos:relatedMatch fibofndplcadr:VirtualAddress .
+
+fop:CostCenter skos:broadMatch cmnscls:Classifier ;
+    skos:relatedMatch fibofbcpascaa:LedgerAccountClassifier .
+
+fop:Custodian skos:closeMatch fiboseceqeq:Custodian .
+
+fop:DependentRelationship skos:broadMatch cmnspts:Situation .
+
+fop:DocumentAssessment rdfs:subClassOf fibofndarrasmt:AssessmentEvent .
+
+fop:FeeBundle skos:broadMatch cmnscol:Collection ;
+    skos:relatedMatch fibofbcfctfse:WealthManagementService .
+
+fop:FeeCalculation skos:closeMatch fibofnddtoc:Calculation ;
+    skos:relatedMatch fibofbcpascaa:Fee .
+
+fop:FeeSchedule skos:broadMatch fibofndagrctr:ContractualElement ;
+    skos:relatedMatch fibofbcpascaa:Fee .
+
+fop:FeeTier skos:broadMatch fibofndagrctr:ContractualElement .
+
+fop:FinancialGoal skos:closeMatch fibofndgaoobj:FinancialObjective .
+
+fop:GLAccount rdfs:subClassOf fibofbcpascaa:LedgerAccount .
+
+fop:HoldingClassification skos:broadMatch cmnscls:Classifier .
+
+fop:Household rdfs:subClassOf fibofndorgfm:Group .
+
+fop:HouseholdMembership skos:broadMatch cmnspts:Situation ;
+    skos:relatedMatch cmnsorg:Membership .
+
+fop:IdentityVerification skos:relatedMatch fibofndaapppl:IdentityDocument .
+
+fop:Interaction skos:broadMatch fibofnddtoc:Occurrence .
+
+fop:Invoice skos:relatedMatch fibofndpaspsch:PaymentObligation .
+
+fop:JournalEntry skos:closeMatch fibofbcpascaa:AccountingTransaction .
+
+fop:JournalLine skos:closeMatch fibofbcpascaa:IndividualTransaction .
+
+fop:Jurisdiction skos:closeMatch cmnsloc:GeopoliticalEntity .
+
+fop:LifeEvent skos:broadMatch fibofnddtoc:Occurrence .
+
+fop:ObservationPeriod skos:closeMatch cmnsdt:ExplicitDatePeriod .
+
+fop:Office skos:closeMatch cmnsorg:OrganizationalSubUnit ;
+    skos:relatedMatch cmnssf:Site .
+
+fop:Organization rdfs:subClassOf cmnsorg:Organization .
+
+fop:Party rdfs:subClassOf cmnspts:Party .
+
+fop:Person rdfs:subClassOf fibofndaapppl:Person .
+
+fop:PersonProfile skos:relatedMatch fibofndgaoobj:InvestmentObjective .
+
+fop:PlanReview skos:broadMatch fibofnddtoc:Occurrence ;
+    skos:relatedMatch fibofndarrasmt:AssessmentEvent .
+
+fop:Position skos:closeMatch fibofbcpasfpas:Position ;
+    skos:relatedMatch fibofndoacown:Holding .
+
+fop:PostingRule skos:broadMatch fibofndlawlcap:Policy .
+
+fop:ProductLine skos:broadMatch cmnscls:Classifier ;
+    skos:relatedMatch fibofbcpasfpas:FinancialService .
+
+fop:Report skos:relatedMatch fibofndarrrep:Report .
+
+fop:ReportingEntity rdfs:subClassOf cmnsorg:LegalEntity ;
+    skos:relatedMatch fibofbcfctfse:RegisteredInvestmentAdvisor,
+        fibofbcfctfse:TrustCompany .
+
+fop:Security rdfs:subClassOf fibofbcfifi:FinancialInstrument ;
+    skos:closeMatch fibofbcfifi:Security .
+
+fop:ServiceAgreement rdfs:subClassOf fibofndpaspas:ServiceAgreement .
+
+fop:ServiceCase skos:closeMatch fibofndarrrep:Request .
+
+fop:ServiceCharge skos:closeMatch fibofbcpascaa:Fee .
+
+fop:SourceIdentifier rdfs:subClassOf cmnscxtid:ContextualIdentifier .
+
+fop:SourceRecord skos:closeMatch cmnsdoc:Record .
+
+fop:Strategy rdfs:subClassOf fibofndgaoobj:Strategy ;
+    skos:closeMatch fibosecfundciv:InvestmentStrategy .
+
+fop:SuitabilityDetermination skos:broadMatch fibofndarrasmt:AssessmentEvent .
+
+fop:TaxIdentifier skos:closeMatch fibofndptypty:TaxIdentifier .
+
+fop:TaxLot skos:closeMatch fibobeoaccown:TaxLot .
+
+fop:Transaction rdfs:subClassOf fibofbcpascaa:IndividualTransaction .
+
+fop:Valuation skos:closeMatch fibofndarrasmt:ValueAssessment ;
+    skos:relatedMatch fibofndarrasmt:MarketValue .
+
+fop:accountCode skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:accountDisplayName skos:closeMatch cmnsdsg:hasName .
+
+fop:accountId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:accountJurisdiction skos:relatedMatch cmnsrga:isApplicableInJurisdiction .
+
+fop:accountName skos:closeMatch cmnsdsg:hasName .
+
+fop:actionAffects skos:relatedMatch cmnsdoc:isAbout .
+
+fop:actionRecordedDate skos:closeMatch cmnsdt:hasDate .
+
+fop:addressOf skos:closeMatch fibofndplcadr:hasAddress .
+
+fop:adjustmentAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:advisorId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:agreementForHousehold skos:relatedMatch fibofndagrctr:hasContractParty .
+
+fop:amountCurrency skos:closeMatch fibofndacccur:hasCurrency .
+
+fop:appliedAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:asOfDate skos:closeMatch cmnsdt:hasDate .
+
+fop:assertionSubject skos:relatedMatch cmnsdoc:isAbout .
+
+fop:assessmentDate skos:closeMatch cmnsdt:hasDate .
+
+fop:assessmentOf skos:closeMatch fibofndrelrel:evaluates .
+
+fop:assetClassName skos:closeMatch cmnsdsg:hasName .
+
+fop:baseCurrency skos:closeMatch fibofndacccur:hasCurrency .
+
+fop:billableValue skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:billingFrequency skos:closeMatch fibofnddtfd:hasRecurrenceInterval .
+
+fop:billingGroupId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:billingPeriodEnd skos:closeMatch cmnsdt:hasEndDate .
+
+fop:billingPeriodStart skos:closeMatch cmnsdt:hasStartDate .
+
+fop:birthYear skos:relatedMatch fibofndaapppl:hasDateOfBirth .
+
+fop:budgetAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:canonicalId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:caseFor skos:relatedMatch cmnsdoc:isAbout .
+
+fop:chargeCurrency skos:closeMatch fibofndacccur:hasCurrency .
+
+fop:chargeInBundle skos:closeMatch cmnscol:isMemberOf .
+
+fop:classificationOf skos:relatedMatch cmnscls:classifies .
+
+fop:closeDate skos:closeMatch fibofbcpascaa:hasCloseDate .
+
+fop:costCenterCode skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:creditAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:creditedRevenue skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:cusip skos:relatedMatch fibosecsecidind:CommitteeOnUniformSecuritiesIdentificationProceduresNumber .
+
+fop:custodianCode skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:debitAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:documentAssessmentDate skos:closeMatch cmnsdt:hasDate .
+
+fop:documentAssessmentOf skos:closeMatch fibofndrelrel:evaluates .
+
+fop:documentDate skos:closeMatch cmnsdt:hasDate .
+
+fop:documentForHousehold skos:relatedMatch cmnsdoc:isAbout .
+
+fop:documentForParty skos:relatedMatch cmnsdoc:isAbout .
+
+fop:domiciledIn skos:relatedMatch cmnsorg:isDomiciledIn .
+
+fop:effectiveFrom skos:closeMatch cmnsdt:hasStartDate .
+
+fop:effectiveTo skos:closeMatch cmnsdt:hasEndDate .
+
+fop:employedBy skos:closeMatch fibofndorgfm:isEmployedBy .
+
+fop:entityName skos:closeMatch fibofndrelrel:hasLegalName .
+
+fop:entryId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:eventAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:eventDate skos:closeMatch cmnsdt:hasDate .
+
+fop:feeAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:feeBundleId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:figi skos:relatedMatch fibosecsecidind:FinancialInstrumentGlobalIdentifier .
+
+fop:followsStrategy skos:closeMatch fibofndgaoobj:hasStrategy .
+
+fop:goalFor skos:relatedMatch fibofndgaoobj:hasObjective .
+
+fop:heldAtCustodian skos:closeMatch cmnsorg:isProvidedBy .
+
+fop:householdId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:householdName skos:closeMatch cmnsdsg:hasName .
+
+fop:idExpiryDate skos:relatedMatch fibofbcfctbreg:hasExpiryDate .
+
+fop:identifiesRecord skos:closeMatch cmnsid:identifies .
+
+fop:inAssetClass skos:closeMatch cmnscls:isClassifiedBy .
+
+fop:inBillingGroup skos:closeMatch cmnscol:isMemberOf .
+
+fop:interactionDate skos:closeMatch cmnsdt:hasDate .
+
+fop:invoiceAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:invoiceDate skos:closeMatch cmnsdt:hasDate .
+
+fop:invoiceNumber skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:isin skos:relatedMatch fibosecsecid:InternationalSecuritiesIdentificationNumber .
+
+fop:lifeEventAffects skos:relatedMatch cmnsdoc:isAbout .
+
+fop:lifeEventDate skos:closeMatch cmnsdt:hasDate .
+
+fop:lineOf skos:closeMatch cmnscol:isConstituentOf .
+
+fop:lotAcquisitionDate skos:closeMatch fibofnddtfd:hasAcquisitionDate .
+
+fop:marketValue skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:memberOfHousehold skos:closeMatch cmnscol:isMemberOf .
+
+fop:membershipParty skos:relatedMatch cmnscol:hasMember .
+
+fop:minimumFee skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:observationEnd skos:closeMatch cmnsdt:hasEndDate .
+
+fop:observationStart skos:closeMatch cmnsdt:hasStartDate .
+
+fop:officeCode skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:openDate skos:closeMatch fibofbcpascaa:hasOpenDate .
+
+fop:opportunityFor skos:relatedMatch cmnsdoc:isAbout .
+
+fop:parentEntity skos:closeMatch fibobeoaccctl:isSubsidiaryOf .
+
+fop:partyId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:partyName skos:closeMatch cmnsdsg:hasName .
+
+fop:payoutAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:periodEnd skos:closeMatch cmnsdt:hasEndDate .
+
+fop:periodName skos:closeMatch cmnsdsg:hasName .
+
+fop:periodStart skos:closeMatch cmnsdt:hasStartDate .
+
+fop:planName skos:closeMatch cmnsdsg:hasName .
+
+fop:postingDate skos:closeMatch fibofbcpascaa:hasPostingDate .
+
+fop:productLineName skos:closeMatch cmnsdsg:hasName .
+
+fop:receiptAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:receiptDate skos:closeMatch cmnsdt:hasDate .
+
+fop:recordedAt skos:relatedMatch cmnsdt:hasObservedDateTime .
+
+fop:regionName skos:closeMatch cmnsdsg:hasName .
+
+fop:registeredIn skos:closeMatch cmnsrga:isOrganizedIn .
+
+fop:reviewDate skos:closeMatch cmnsdt:hasDate .
+
+fop:reviewOf skos:relatedMatch cmnsdoc:isAbout .
+
+fop:rolePlayedBy skos:closeMatch cmnsrlcmp:isPlayedBy .
+
+fop:scheduleId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:securityName skos:closeMatch cmnsdsg:hasName .
+
+fop:serviceAgreementId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:serviceChargeAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:strategyCode skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:strategyName skos:closeMatch cmnsdsg:hasName .
+
+fop:tierOf skos:closeMatch cmnscol:isConstituentOf .
+
+fop:tradeDate skos:closeMatch fibofbcpasfpas:hasTradeDate .
+
+fop:transactionAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:transactionId skos:relatedMatch cmnsid:isIdentifiedBy .
+
+fop:transactionOnAccount skos:closeMatch fibofbcpascaa:appliesToAccount .
+
+fop:validFrom skos:closeMatch cmnsdt:hasStartDate .
+
+fop:validTo skos:closeMatch cmnsdt:hasEndDate .
+
+fop:valuationAmount skos:closeMatch fibofndacccur:hasMonetaryAmount .
+
+fop:valuationCurrency skos:closeMatch fibofndacccur:hasCurrency .
+
+fop:valuationDate skos:closeMatch cmnsdt:hasDate .
+
+fop:valuationOf skos:relatedMatch cmnsdoc:isAbout .
+
+<https://finopspartners.io/ontology/wdm/external-alignment> a owl:Ontology ;
+    rdfs:comment "Proposed FIBO master_2026Q3 / OMG Commons 20250801 alignment for review. rdfs:subClassOf rows are candidate axioms; SKOS rows are mapping annotations. Excluded from the default import closure until approved." .
+

@@ -1,0 +1,180 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:DependentRelationship a owl:Class ;
+    rdfs:label "Dependent Relationship" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Relationship between a person and dependent person. Legal dependency, identity, birth precision and valid time require qualification." ;
+    fop:elementKind "relationship" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:assessmentDate a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:date ;
+    skos:definition "As-of date of the assessment." .
+
+fop:assessmentInstrument a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Questionnaire or tool used, such as a named risk questionnaire." .
+
+fop:assessmentInstrumentVersion a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Version of the instrument." .
+
+fop:assessmentMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Methodology used to reach the result, such as a scoring model and its version. Free text. The questionnaire or tool used is in assessmentInstrument." .
+
+fop:assessmentResult a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Outcome of the assessment, such as a risk tolerance score or band, as the instrument reports it. Free text or a score; not a code set." .
+
+fop:assessmentType a owl:DatatypeProperty ;
+    rdfs:domain fop:Assessment ;
+    rdfs:range xsd:string ;
+    skos:definition "Governed type of client assessment. Allowed values: code set assessment_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/assessment_type> .
+
+fop:goalDescription a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:string ;
+    skos:definition "Client description of the goal." ;
+    fop:dataSensitivity "PII" .
+
+fop:goalId a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:string ;
+    skos:definition "The planning tool's identifier for the goal; the business key." .
+
+fop:goalPriority a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:integer ;
+    skos:definition "Relative priority, 1 highest." .
+
+fop:goalTargetAmount a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Target amount in the goal currency." .
+
+fop:goalTargetDate a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:date ;
+    skos:definition "Target date." .
+
+fop:goalType a owl:DatatypeProperty ;
+    rdfs:domain fop:FinancialGoal ;
+    rdfs:range xsd:string ;
+    skos:definition "Category of the goal. Allowed values: code set goal_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/goal_type> .
+
+fop:lifeEventDate a owl:DatatypeProperty ;
+    rdfs:domain fop:LifeEvent ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the event occurred, if known." .
+
+fop:lifeEventType a owl:DatatypeProperty ;
+    rdfs:domain fop:LifeEvent ;
+    rdfs:range xsd:string ;
+    skos:definition "Category of life event. Allowed values: code set life_event_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/life_event_type> .
+
+fop:modeledAge a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:integer ;
+    skos:definition "Modeled age; requires a modeled assertion and scenario. Not an observed date of birth." ;
+    fop:dataSensitivity "PII" .
+
+fop:modeledAgeBand a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "Band derived from modeled age using an explicit boundary policy." .
+
+fop:reportedDependentCount a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:integer ;
+    skos:definition "Source-reported dependent count; compare with qualified relationships without silently reconciling differences." .
+
+fop:reportedEmploymentStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-reported employment status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/employment_status> .
+
+fop:reportedMaritalStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-reported marital status with effective time and provenance." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/marital_status> ;
+    fop:dataSensitivity "PII" .
+
+fop:reportedRetirementStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:PersonProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "Source-reported retirement status; not sufficient to infer exact age." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/retirement_status> .
+
+fop:reviewDate a owl:DatatypeProperty ;
+    rdfs:domain fop:PlanReview ;
+    rdfs:range xsd:date ;
+    skos:definition "Date of the recorded review." .
+
+fop:reviewType a owl:DatatypeProperty ;
+    rdfs:domain fop:PlanReview ;
+    rdfs:range xsd:string ;
+    skos:definition "Planning review category such as estate or insurance." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/review_type> .
+
+<https://finopspartners.io/ontology/wdm/planning> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/planning> ;
+    owl:versionInfo "1.0.0" .
+
+fop:LifeEvent a owl:Class ;
+    rdfs:label "Life Event" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Identified event affecting a party or household, including occurrence date, type and evidence; event type is not an event identifier." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "lifeEventDate" .
+
+fop:PlanReview a owl:Class ;
+    rdfs:label "Plan Review" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Recorded review occurrence for a specified planning subject and review type; absence of a record does not prove no review occurred." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "reviewDate" .
+
+fop:Assessment a owl:Class ;
+    rdfs:label "Assessment" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Dated assessment of a record, with type, result, methodology and evidence. A risk or coverage label is not a recommendation." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "assessmentDate" .
+
+fop:FinancialGoal a owl:Class ;
+    rdfs:label "Financial Goal" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A client goal with type, target amount, target date and priority, as captured in discovery. Not a projection or advice." ;
+    fop:elementKind "entity" ;
+    fop:modelMaturity "proposed extension" .
+
+fop:PersonProfile a owl:Class ;
+    rdfs:label "Person Profile" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "Time-bounded client profile observation, including reported or modeled personal circumstances with field-level assertions." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "validFrom" .
+

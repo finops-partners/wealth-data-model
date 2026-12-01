@@ -1,0 +1,42 @@
+name: Publish lineage map
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    # Set the repository variable PUBLISH_PAGES to anything but 'true' to stop publishing.
+    if: ${{ vars.PUBLISH_PAGES == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Site layout: the lineage map at the root (the address shared on LinkedIn) and at /lineage-map/ for
+      # earlier links; the model explorer at /explorer/, reading its catalogs from /explorer/data/.
+      # The worked example is not published, so its link is removed.
+      - name: Assemble site
+        run: |
+          mkdir -p _site/lineage-map _site/explorer/data
+          sed '/id="example-link"/d' docs/lineage-map/index.html > _site/index.html
+          cp _site/index.html _site/lineage-map/index.html
+          cp docs/explorer/index.html _site/explorer/index.html
+          cp model/logical-model.json catalog/motions.json catalog/playbooks.json catalog/element-kinds.json _site/explorer/data/
+          if grep -q 'example-link"' _site/index.html; then echo "example link still present"; exit 1; fi
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,139 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fop: <https://finopspartners.io/ontology/wdm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fop:applicationStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountApplication ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the account application. Allowed values: code set application_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/application_status> .
+
+fop:applicationSubmittedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountApplication ;
+    rdfs:range xsd:date ;
+    skos:definition "Date submitted to the custodian." .
+
+fop:cedingInstitutionName a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the delivering institution." .
+
+fop:contraAccountLast4 a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:string ;
+    skos:definition "Last four digits of the delivering account." ;
+    fop:dataSensitivity "PII" .
+
+fop:custodianDecisionDate a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountApplication ;
+    rdfs:range xsd:date ;
+    skos:definition "Date the custodian accepted or rejected." .
+
+fop:instructionAmountLimit a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Maximum amount per movement, if any." .
+
+fop:instructionFrequency a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:string ;
+    skos:definition "How often money moves under the instruction. Allowed values: code set frequency." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/frequency> .
+
+fop:instructionPayeeName a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:string ;
+    skos:definition "Name of the payee." ;
+    fop:dataSensitivity "PII" .
+
+fop:instructionSignedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:date ;
+    skos:definition "Date signed." .
+
+fop:instructionStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of a standing authorization or instruction. Allowed values: code set authorization_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/authorization_status> .
+
+fop:instructionType a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:string ;
+    skos:definition "Kind of instruction. Allowed values: code set instruction_type." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/instruction_type> .
+
+fop:nigoReason a owl:DatatypeProperty ;
+    rdfs:domain fop:AccountApplication ;
+    rdfs:range xsd:string ;
+    skos:definition "Reason the custodian returned the application not in good order. Allowed values: code set nigo_reason." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/nigo_reason> .
+
+fop:payeeBankAccountLast4 a owl:DatatypeProperty ;
+    rdfs:domain fop:MoneyMovementInstruction ;
+    rdfs:range xsd:string ;
+    skos:definition "Last four digits of the payee account." ;
+    fop:dataSensitivity "PII" .
+
+fop:transferCompletedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:date ;
+    skos:definition "Date completed." .
+
+fop:transferMethod a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:string ;
+    skos:definition "How the assets move. Allowed values: code set transfer_method." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/transfer_method> .
+
+fop:transferRejectReason a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:string ;
+    skos:definition "Reason the transfer was rejected, if any. Allowed values: code set transfer_reject_reason." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/transfer_reject_reason> .
+
+fop:transferStatus a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:string ;
+    skos:definition "Status of the transfer. Allowed values: code set transfer_status." ;
+    fop:codeSet <https://finopspartners.io/ontology/wdm/codes/transfer_status> .
+
+fop:transferSubmittedDate a owl:DatatypeProperty ;
+    rdfs:domain fop:AssetTransfer ;
+    rdfs:range xsd:date ;
+    skos:definition "Date submitted." .
+
+<https://finopspartners.io/ontology/wdm/servicing> a owl:Ontology ;
+    dcterms:description "Review candidate. Import resolution is provided by catalog/module-manifest.json; external FIBO alignment is separately opt-in." ;
+    owl:imports <https://finopspartners.io/ontology/wdm/foundation>,
+        <https://finopspartners.io/ontology/wdm/metadata> ;
+    owl:versionIRI <https://finopspartners.io/ontology/wdm/1.0.0/servicing> ;
+    owl:versionInfo "1.0.0" .
+
+fop:AccountApplication a owl:Class ;
+    rdfs:label "Account Application" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "An account application submitted to a custodian, with status, dates and not-in-good-order reasons." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "applicationSubmittedDate" .
+
+fop:AssetTransfer a owl:Class ;
+    rdfs:label "Asset Transfer" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A request to transfer assets into an account from another institution (ACAT or non-ACAT), with method, status and dates." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "transferSubmittedDate" .
+
+fop:MoneyMovementInstruction a owl:Class ;
+    rdfs:label "Money Movement Instruction" ;
+    rdfs:subClassOf fop:CanonicalRecord ;
+    skos:definition "A standing instruction for moving money from an account (SLOA, ACH, wire or journal), with payee, limits and status." ;
+    fop:elementKind "record" ;
+    fop:modelMaturity "proposed extension" ;
+    fop:recordTimeAnchor "instructionSignedDate" .
+
