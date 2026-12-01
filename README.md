@@ -18,7 +18,7 @@ Registered investment advisers and wealth managers run their businesses across a
 
 This model gives that data one end-to-end definition: what each concept means, how concepts relate, which system is the source of record, and how key figures are calculated and checked. It doesn't replace the platforms a firm already runs. Where a client-lifecycle platform, CRM, portfolio management system or custodian covers part of the line, the model uses it as a source and carries the same records through billing, the ledger and supervision. It is open, and firms can adopt it one business process at a time.
 
-![Point solutions cover the front part or individual motions; the WDM carries motions across the enterprise](docs/images/lifecycle.png)
+![Point solutions cover the front part or individual motions; the WDM carries motions across the enterprise](docs/images/lifecycle-diagram.png)
 
 ### Why it matters
 
